@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAALGYA समाधान केंद्र | ज्योतिष, वास्तु, दोष निवारण एवं अनुष्ठान मार्गदर्शन</title>
+    <title>KAALGYA समाधान केंद्र | Ancient Wisdom • Modern Intelligence</title>
     <meta name="description" content="करियर, व्यापार बंधन, धन रुकावट, घर-ऑफिस-फैक्ट्री वास्तु दोष, कालसर्प व पितृ दोष, तथा तंत्र बाधा के शास्त्रीय और व्यावहारिक समाधान — KAALGYA द्वारा विस्तृत परामर्श।">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://kaalgya.com/samadhan/">
@@ -16,15 +16,16 @@
                 extend: {
                     colors: {
                         obsidian: {
-                            950: '#050507',
-                            900: '#0B0B10',
-                            800: '#14141D'
+                            950: '#030305',
+                            900: '#090A0F',
+                            800: '#12141E'
                         },
                         gold: {
+                            200: '#FCE79C',
                             300: '#F5D061',
-                            400: '#E6B83A',
+                            400: '#E5B636',
                             500: '#D4AF37',
-                            600: '#AA8722'
+                            600: '#A6831E'
                         }
                     },
                     fontFamily: {
@@ -39,7 +40,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- AI & Search Engine Structured Data (FAQPage + Service) -->
     <script type="application/ld+json">
@@ -54,7 +55,7 @@
           "telephone": "+91-9506795756",
           "email": "kaalgya@gmail.com",
           "areaServed": "IN",
-          "description": "ज्योतिषीय कुंडली विश्लेषण, वास्तु शास्त्र एवं दिशात्मक विश्लेषण, दोष निवारण, तंत्र सुरक्षा कवच एवं शास्त्रोक्त अनुष्ठान समाधान।"
+          "description": "Ancient Wisdom • Modern Intelligence — ज्योतिषीय कुंडली विश्लेषण, वास्तु शास्त्र एवं दिशात्मक विश्लेषण, दोष निवारण, तंत्र सुरक्षा कवच एवं शास्त्रोक्त अनुष्ठान समाधान।"
         },
         {
           "@type": "FAQPage",
@@ -108,18 +109,26 @@
 
     <style>
         body {
-            background-color: #050507;
+            background: radial-gradient(circle at 50% 0%, #191306 0%, #06070B 45%, #030305 100%);
             color: #F3F4F6;
             font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
         }
-        .cosmic-glass {
-            background: rgba(14, 14, 20, 0.82);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF9E6 0%, #F5D061 35%, #D4AF37 68%, #A67C1E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .gold-border-glow {
-            box-shadow: 0 0 35px rgba(212, 175, 55, 0.12);
+        .sanctuary-card {
+            background: linear-gradient(155deg, rgba(16, 17, 25, 0.92), rgba(7, 8, 12, 0.96));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(245, 208, 97, 0.16);
+        }
+        .gold-shimmer-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.68), transparent);
         }
         .faq-answer {
             max-height: 0;
@@ -128,101 +137,128 @@
             opacity: 0;
         }
         .faq-item.open .faq-answer {
-            max-height: 750px;
+            max-height: 850px;
             opacity: 1;
         }
         .faq-item.open .faq-chevron {
             transform: rotate(180deg);
         }
+        @keyframes auraPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.25); }
+            50% { box-shadow: 0 0 32px 5px rgba(212, 175, 55, 0.15); }
+        }
+        .form-aura {
+            animation: auraPulse 4.5s infinite ease-in-out;
+        }
     </style>
 </head>
 <body class="min-h-screen relative selection:bg-gold-500 selection:text-black">
 
-    <!-- LIVE OCCULT SACRED GEOMETRY CANVAS -->
-    <canvas id="occult-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-65"></canvas>
+    <!-- ANIMATED CELESTIAL MANDALA & COSMIC FIELD CANVAS -->
+    <canvas id="occult-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-85"></canvas>
 
-    <!-- MINIMAL TOP BAR (No Distractions for Ad Traffic) -->
-    <header class="relative z-20 border-b border-gold-500/20 bg-obsidian-950/85 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-            <a href="https://kaalgya.com/" class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-full border border-gold-500/60 bg-obsidian-900 flex items-center justify-center text-gold-400 font-cinzel font-bold text-sm">ॐ</span>
+    <!-- HEADER WITH ALIGNED LOGO & TAGLINE -->
+    <header class="relative z-20 border-b border-gold-500/25 bg-obsidian-950/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="https://kaalgya.com/" class="flex items-center gap-3">
+                <div class="relative w-11 h-11 rounded-full border-2 border-gold-400/80 bg-black overflow-hidden flex-shrink-0 shadow-[0_0_18px_rgba(212,175,55,0.35)]">
+                    <img src="https://kaalgya.com/guruji.jpg" onerror="this.style.display='none'" alt="KAALGYA Emblem" class="w-full h-full object-cover object-top opacity-90">
+                    <span class="absolute inset-0 flex items-center justify-center bg-black/55 text-gold-300 font-cinzel font-extrabold text-sm">ॐ</span>
+                </div>
                 <div>
-                    <div class="font-cinzel font-extrabold tracking-widest text-gold-400 text-base leading-none">KAALGYA</div>
-                    <div class="text-[10px] text-gray-400 tracking-wider uppercase mt-0.5">Samadhan & Spatial Science</div>
+                    <span class="font-cinzel font-black text-lg sm:text-xl gold-gradient-text block leading-none tracking-wider">KAALGYA</span>
+                    <span class="text-[9px] sm:text-[10px] font-cinzel tracking-[0.16em] text-gold-300/90 uppercase block mt-1">ANCIENT WISDOM • MODERN INTELLIGENCE</span>
                 </div>
             </a>
 
-            <div class="flex items-center gap-2.5">
-                <a href="#samadhan-faq-hub" class="hidden sm:inline-block text-xs text-gray-300 hover:text-gold-300 px-3 py-1.5 rounded-lg border border-gold-500/25">
-                    समस्या समाधान FAQ
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <a href="#samadhan-faq-hub" class="hidden sm:inline-block text-xs text-gold-200 hover:text-gold-400 px-3.5 py-2 rounded-xl border border-gold-500/30 bg-obsidian-900/80">
+                    समाधान FAQ
                 </a>
-                <a href="https://kaalgya.com/" class="text-xs text-gold-300 hover:text-white px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/35">
+                <a href="https://kaalgya.com/" class="text-xs text-black font-extrabold px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 shadow-md">
                     मुख्य वेबसाइट →
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- SECTION 1: AD LANDING HERO + INSTANT LEAD CAPTURE ("Submit First, Explore After") -->
-    <main class="relative z-10 max-w-6xl mx-auto px-4 pt-8 pb-16">
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 pt-7 pb-16">
+
+        <!-- 3:1 RATIO BANNER SLOT (Matches Homepage Ratio) -->
+        <div class="relative w-full rounded-3xl overflow-hidden border border-gold-500/40 shadow-[0_12px_35px_rgba(0,0,0,0.85)] mb-8 bg-obsidian-950">
+            <div class="w-full aspect-[3/1] relative flex items-end justify-center pb-3 sm:pb-6">
+                <img src="https://kaalgya.com/banner-brahmastra.jpg" onerror="this.src='https://kaalgya.com/banner-panchang.jpg'" alt="KAALGYA Samadhan Sanctuary" class="absolute inset-0 w-full h-full object-cover object-center opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/35 to-transparent"></div>
+                <div class="relative z-10 px-5 py-2 sm:px-9 sm:py-2.5 rounded-full bg-obsidian-950/90 border border-gold-400/75 shadow-2xl text-center max-w-[92%]">
+                    <span class="text-xs sm:text-lg md:text-xl font-bold font-cinzel gold-gradient-text tracking-wide whitespace-nowrap">
+                        ANCIENT WISDOM • MODERN INTELLIGENCE
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO + FAST AD LEAD CAPTURE ("Submit First, Explore After") -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-            <!-- Left Column: High-Authority Problem Hook -->
-            <div class="lg:col-span-6 space-y-5 pt-2">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/35 text-gold-300 text-xs font-semibold">
+            <!-- LEFT COLUMN: AUTHORITY & ASSURANCE -->
+            <div class="lg:col-span-6 space-y-5 pt-1">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/40 text-gold-300 text-xs font-semibold">
                     <span>✦</span>
-                    <span>ज्योतिष • वास्तु • दोष निवारण • तंत्र सुरक्षा • अनुष्ठान</span>
+                    <span>ज्योतिष • वास्तु विज्ञान • दोष निवारण • तंत्र सुरक्षा • अनुष्ठान</span>
                 </div>
 
                 <h1 class="text-2xl sm:text-4xl font-extrabold font-cinzel text-white leading-snug">
-                    हर जटिल समस्या का <span class="text-gold-400">शास्त्रोक्त एवं सटीक समाधान</span>
+                    हर जटिल समस्या का <span class="gold-gradient-text">स्पष्ट एवं शास्त्रोक्त समाधान</span>
                 </h1>
 
-                <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
-                    चाहे करियर व व्यापार में रुकावट हो, धन का न टिकना, घर-ऑफिस-फैक्ट्री का वास्तु असंतुलन, कुंडली के पितृ/कालसर्प दोष या नकारात्मक ऊर्जा की बाधा — पहले अपनी समस्या दर्ज करें, तुरंत समाधान विश्लेषण और परामर्श स्लॉट प्राप्त करें।
+                <p class="text-sm sm:text-[15px] text-gray-200 leading-relaxed">
+                    15+ वर्षों के गहन अनुभव और 5,000+ कुंडलियों के परीक्षण के आधार पर — जहाँ अनुमान नहीं, गणितीय गणना, वास्तु संतुलन और प्रमाणिक विधान मिलता है। पहले अपनी समस्या दर्ज करें; सबमिट होते ही नीचे के समाधान उत्तर और संपूर्ण पृष्ठ खुलेंगे।
                 </p>
 
-                <!-- 3-Step Trust Strip -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                    <div class="p-3.5 rounded-2xl cosmic-glass border border-gold-500/25">
-                        <div class="text-gold-400 font-bold text-xs mb-1">01. सटीक परीक्षण</div>
-                        <p class="text-[11px] text-gray-300 leading-relaxed">अनुमान नहीं — जन्म कुंडली, दिशा व परिस्थिति के आधार पर स्पष्ट कारण।</p>
+                <!-- 3 Trust Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-2xl sanctuary-card">
+                        <div class="text-gold-300 font-bold text-xs mb-1">01. सटीक परीक्षण</div>
+                        <p class="text-[11px] text-gray-300 leading-relaxed">कुंडली, दशा व दिशा के आधार पर वास्तविक कारण का स्पष्ट निर्धारण।</p>
                     </div>
-                    <div class="p-3.5 rounded-2xl cosmic-glass border border-gold-500/25">
-                        <div class="text-gold-400 font-bold text-xs mb-1">02. व्यावहारिक उपाय</div>
-                        <p class="text-[11px] text-gray-300 leading-relaxed">स्पष्ट Do's & Don'ts और केवल आवश्यक शास्त्रोक्त विधान।</p>
+                    <div class="p-4 rounded-2xl sanctuary-card">
+                        <div class="text-gold-300 font-bold text-xs mb-1">02. व्यावहारिक उपाय</div>
+                        <p class="text-[11px] text-gray-300 leading-relaxed">स्पष्ट Do's & Don'ts और परिस्थिति के अनुरूप शास्त्रोक्त मार्ग।</p>
                     </div>
-                    <div class="p-3.5 rounded-2xl cosmic-glass border border-gold-500/25">
-                        <div class="text-gold-400 font-bold text-xs mb-1">03. 100% गोपनीय</div>
-                        <p class="text-[11px] text-gray-300 leading-relaxed">आपका व्यक्तिगत विवरण और संकल्प पूर्णतः सुरक्षित रहता है।</p>
+                    <div class="p-4 rounded-2xl sanctuary-card">
+                        <div class="text-gold-300 font-bold text-xs mb-1">03. पूर्ण गोपनीयता</div>
+                        <p class="text-[11px] text-gray-300 leading-relaxed">आपका हर विवरण और संकल्प पूर्ण सम्मान व गोपनीयता के साथ सुरक्षित।</p>
                     </div>
                 </div>
 
-                <!-- Quick Jump Pills -->
-                <div class="pt-2">
-                    <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-2">सीधे समस्या चुनें:</div>
+                <!-- Quick Category Presets -->
+                <div class="pt-1">
+                    <div class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold mb-2">त्वरित विषय चुनें:</div>
                     <div class="flex flex-wrap gap-2 text-xs">
-                        <button type="button" onclick="selectProblemPreset('single_question', 'एकल प्रश्न समाधान (₹1,100)', '1100')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 hover:border-gold-400 border border-gold-500/30 text-gray-200 cursor-pointer">एकल प्रश्न (₹1,100)</button>
-                        <button type="button" onclick="selectProblemPreset('complete_analysis', 'संपूर्ण कुंडली विश्लेषण (₹5,100)', '5100')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 hover:border-gold-400 border border-gold-500/30 text-gray-200 cursor-pointer">संपूर्ण विश्लेषण (₹5,100)</button>
-                        <button type="button" onclick="selectProblemPreset('vastu', 'महावास्तु शोधन (₹21,000 Onwards)', '21000')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 hover:border-gold-400 border border-gold-500/30 text-gray-200 cursor-pointer">वास्तु विश्लेषण</button>
-                        <button type="button" onclick="selectProblemPreset('tantra_siddhi', 'दोष निवारण / तंत्र व सिद्धि (₹11,000)', '11000')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 hover:border-gold-400 border border-gold-500/30 text-gray-200 cursor-pointer">दोष / तंत्र बाधा</button>
-                        <button type="button" onclick="selectProblemPreset('anushthan', 'शास्त्रोक्त अनुष्ठान संकल्प', '0')" class="px-3 py-1.5 rounded-xl bg-obsidian-900 hover:border-gold-400 border border-gold-500/30 text-gray-200 cursor-pointer">अनुष्ठान संकल्प</button>
+                        <button type="button" onclick="selectProblemPreset('single_question')" class="px-3.5 py-2 rounded-xl bg-obsidian-900/90 hover:bg-gold-500/20 border border-gold-500/35 text-gold-200 cursor-pointer transition-colors">एकल प्रश्न (₹1,100)</button>
+                        <button type="button" onclick="selectProblemPreset('complete_analysis')" class="px-3.5 py-2 rounded-xl bg-obsidian-900/90 hover:bg-gold-500/20 border border-gold-500/35 text-gold-200 cursor-pointer transition-colors">संपूर्ण विश्लेषण (₹5,100)</button>
+                        <button type="button" onclick="selectProblemPreset('vastu')" class="px-3.5 py-2 rounded-xl bg-obsidian-900/90 hover:bg-gold-500/20 border border-gold-500/35 text-gold-200 cursor-pointer transition-colors">महावास्तु / Custom</button>
+                        <button type="button" onclick="selectProblemPreset('tantra_siddhi')" class="px-3.5 py-2 rounded-xl bg-obsidian-900/90 hover:bg-gold-500/20 border border-gold-500/35 text-gold-200 cursor-pointer transition-colors">दोष / तंत्र (₹11,000)</button>
+                        <button type="button" onclick="selectProblemPreset('anushthan')" class="px-3.5 py-2 rounded-xl bg-obsidian-900/90 hover:bg-gold-500/20 border border-gold-500/35 text-gold-200 cursor-pointer transition-colors">अनुष्ठान संकल्प</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column: Fast Lead Capture Form (Primary Focus for Ads) -->
-            <div id="ad-fast-form-card" class="lg:col-span-6 cosmic-glass gold-border-glow rounded-3xl p-6 sm:p-8 border border-gold-500/45">
+            <!-- RIGHT COLUMN: FAST AD CAPTURE FORM -->
+            <div id="ad-fast-form-card" class="lg:col-span-6 sanctuary-card form-aura rounded-3xl p-6 sm:p-8">
                 <div class="mb-4">
                     <span class="text-[11px] font-mono uppercase tracking-widest text-gold-400 block mb-1">PRIORITY CONSULTATION & SAMADHAN</span>
-                    <h2 class="text-xl sm:text-2xl font-bold font-cinzel text-white">अपनी समस्या दर्ज करें</h2>
-                    <p class="text-xs text-gray-300 mt-1">विवरण सबमिट करने के बाद आप नीचे सभी समस्याओं के विस्तृत उत्तर और संपूर्ण वेबसाइट देख सकते हैं।</p>
+                    <h2 class="text-xl sm:text-2xl font-bold font-cinzel text-white">अपनी समस्या व विवरण भरें</h2>
+                    <p class="text-xs text-gray-300 mt-1">पहले विवरण दर्ज करें — सबमिट करते ही नीचे के समाधान उत्तर और सभी पृष्ठ खुलेंगे।</p>
                 </div>
+
+                <div class="gold-shimmer-line mb-4"></div>
 
                 <form id="samadhan-lead-form" onsubmit="submitSamadhanLead(event)" class="space-y-3 text-xs">
                     <div>
-                        <label class="block text-gold-300 font-semibold mb-1">आपका मुख्य विषय / समस्या चुनें *</label>
-                        <select id="sm-service-select" onchange="onSamadhanServiceChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/40 text-white font-semibold focus:outline-none focus:border-gold-400">
+                        <label class="block text-gold-300 font-semibold mb-1">मुख्य विषय / सेवा चुनें *</label>
+                        <select id="sm-service-select" onchange="onSamadhanServiceChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/40 text-white font-semibold focus:outline-none focus:border-gold-300">
                             <option value="complete_analysis|संपूर्ण जीवन चक्र एवं कुंडली विश्लेषण (₹5,100)|5100">संपूर्ण कुंडली एवं जीवन चक्र विश्लेषण (₹5,100)</option>
                             <option value="single_question|एकल प्रश्न समाधान (₹1,100)|1100">एकल प्रश्न समाधान — करियर / विवाह / धन (₹1,100)</option>
                             <option value="vastu|महावास्तु शोधन एवं स्थानिक विश्लेषण|21000">महावास्तु शोधन — घर / ऑफिस / फैक्ट्री / कमर्शियल</option>
@@ -236,26 +272,27 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-gold-300 font-semibold mb-1">आपका नाम / Name *</label>
-                            <input id="sm-name" type="text" required placeholder="पूरा नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                            <input id="sm-name" type="text" required placeholder="पूरा नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white focus:outline-none focus:border-gold-300">
                         </div>
                         <div>
                             <label class="block text-gold-300 font-semibold mb-1">व्हाट्सएप नंबर / WhatsApp *</label>
-                            <input id="sm-phone" type="tel" required placeholder="10-digit mobile / WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                            <input id="sm-phone" type="tel" required placeholder="10-digit mobile / WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white focus:outline-none focus:border-gold-300">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-gold-300 font-semibold mb-1">ईमेल आईडी / Email *</label>
-                        <input id="sm-email" type="email" required placeholder="name@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                        <input id="sm-email" type="email" required placeholder="name@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white focus:outline-none focus:border-gold-300">
                     </div>
 
                     <!-- Dynamic Vastu Sub-Block -->
-                    <div id="sm-vastu-block" class="hidden space-y-3 p-3.5 rounded-2xl bg-obsidian-900/90 border border-gold-500/35">
-                        <div class="text-[11px] text-gold-300 font-semibold">KAALGYA Vastu Science & Spatial Analysis</div>
-                        <p class="text-[11px] text-gray-300 leading-relaxed">वास्तु शास्त्र • दिशात्मक विश्लेषण • स्थानिक ऊर्जा व्यवस्था — प्रत्येक संपत्ति की संरचना, दिशा, उपयोग एवं वास्तु संबंधी विशेषताओं के आधार पर विस्तृत परामर्श।</p>
+                    <div id="sm-vastu-block" class="hidden space-y-3 p-4 rounded-2xl bg-obsidian-950/90 border border-gold-500/35">
+                        <div class="font-cinzel text-xs text-gold-300 font-bold">KAALGYA Vastu Science & Spatial Analysis</div>
+                        <div class="text-[11px] text-amber-200 font-medium">वास्तु शास्त्र • दिशात्मक विश्लेषण • स्थानिक ऊर्जा व्यवस्था</div>
+                        <p class="text-[11px] text-gray-300 leading-relaxed">स्थान का अध्ययन। दिशाओं का विश्लेषण। संतुलित वास्तु का मार्गदर्शन। प्रत्येक संपत्ति की संरचना, दिशा, उपयोग एवं वास्तु संबंधी विशेषताओं के आधार पर विस्तृत परामर्श।</p>
                         <div>
                             <label class="block text-gold-300 font-semibold mb-1">प्रॉपर्टी प्रकार / Property Type *</label>
-                            <select id="sm-vastu-tier" onchange="onSamadhanVastuTierChange()" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-500/35 text-white font-semibold">
+                            <select id="sm-vastu-tier" onchange="onSamadhanVastuTierChange()" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white font-semibold">
                                 <option value="घर / Residence (Standard)|21000|₹21,000 Onwards">घर / Residence (Standard) — ₹21,000 Onwards</option>
                                 <option value="ऑफिस / Commercial Space|21000|₹21,000 Onwards">ऑफिस / Commercial Space — ₹21,000 Onwards</option>
                                 <option value="डबल स्टोरी घर / Double Storey|35000|₹35,000 Onwards">डबल स्टोरी घर / Double Storey — ₹35,000 Onwards</option>
@@ -267,19 +304,19 @@
                         <div id="sm-vastu-note" class="text-[11px] text-amber-200 leading-relaxed"></div>
                         <div>
                             <label class="block text-gold-300 font-semibold mb-1">संपत्ति का स्थान, जिला/राज्य व दिशा *</label>
-                            <input id="sm-vastu-loc" type="text" placeholder="जैसे: लखनऊ, उत्तर प्रदेश — पूर्व मुखी" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
+                            <input id="sm-vastu-loc" type="text" placeholder="जैसे: लखनऊ, उत्तर प्रदेश — पूर्व मुखी" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white">
                         </div>
                     </div>
 
-                    <!-- Dynamic Anushthan Sub-Block (No DOB/TOB, Optional Gotra) -->
-                    <div id="sm-anushthan-block" class="hidden space-y-3 p-3.5 rounded-2xl bg-obsidian-900/90 border border-gold-500/35">
+                    <!-- Dynamic Anushthan Sub-Block -->
+                    <div id="sm-anushthan-block" class="hidden space-y-3 p-4 rounded-2xl bg-obsidian-950/90 border border-gold-500/35">
                         <p class="text-[11px] text-amber-200 leading-relaxed">
                             प्रत्येक अनुष्ठान अपने विशिष्ट उद्देश्य, शास्त्रोक्त विधान, मंत्र-जाप संख्या एवं अनुष्ठानिक प्रक्रियाओं के अनुसार भिन्न होता है। इसी आधार पर अनुष्ठानों की श्रेणियां <strong>Simple, Moderate, Advanced एवं Maha-Anushthan</strong> निर्धारित की गई हैं।
                         </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-gold-300 font-semibold mb-1">अनुष्ठान स्तर / Level *</label>
-                                <select id="sm-an-level" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-500/35 text-white font-semibold">
+                                <select id="sm-an-level" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white font-semibold">
                                     <option value="Simple">Simple</option>
                                     <option value="Moderate" selected>Moderate</option>
                                     <option value="Advanced">Advanced</option>
@@ -288,7 +325,7 @@
                             </div>
                             <div>
                                 <label class="block text-gold-300 font-semibold mb-1">माध्यम / Mode *</label>
-                                <select id="sm-an-mode" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-500/35 text-white font-semibold">
+                                <select id="sm-an-mode" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white font-semibold">
                                     <option value="Online Sankalp">ऑनलाइन संकल्प</option>
                                     <option value="At Kaalgya / Kshetra">कालज्ञ / निर्धारित क्षेत्र में</option>
                                     <option value="At Premises / Home">निवास / प्रतिष्ठान पर</option>
@@ -297,76 +334,74 @@
                         </div>
                         <div>
                             <label class="block text-gold-300 font-semibold mb-1">गोत्र / Gotra (वैकल्पिक / Optional)</label>
-                            <input id="sm-an-gotra" type="text" placeholder="यदि ज्ञात हो तो लिखें (अनिवार्य नहीं)" class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
+                            <input id="sm-an-gotra" type="text" placeholder="यदि ज्ञात हो तो लिखें (अनिवार्य नहीं)" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white">
                         </div>
                     </div>
 
-                    <!-- Separate Birth Details Grid (DOB | TOB | Place | District & State) -->
+                    <!-- Separate Birth Details Boxes -->
                     <div id="sm-birth-block" class="space-y-2.5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-gold-300 font-semibold mb-1">जन्म तिथि / Date of Birth (DOB)</label>
-                                <input id="sm-dob" type="date" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white">
+                                <input id="sm-dob" type="date" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
                             </div>
                             <div>
                                 <label class="block text-gold-300 font-semibold mb-1">जन्म समय / Time of Birth (TOB)</label>
-                                <input id="sm-tob" type="time" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white">
+                                <input id="sm-tob" type="time" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-gold-300 font-semibold mb-1">जन्म स्थान / Birth Place</label>
-                                <input id="sm-place" type="text" placeholder="शहर / कस्बा" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white">
+                                <input id="sm-place" type="text" placeholder="शहर / कस्बा" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
                             </div>
                             <div>
                                 <label class="block text-gold-300 font-semibold mb-1">जिला एवं राज्य / District & State</label>
-                                <input id="sm-dist-state" type="text" placeholder="जैसे: लखनऊ, उत्तर प्रदेश" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white">
+                                <input id="sm-dist-state" type="text" placeholder="जैसे: लखनऊ, उत्तर प्रदेश" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
                             </div>
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-gold-300 font-semibold mb-1">अपनी स्थिति / प्रश्न का संक्षिप्त विवरण *</label>
-                        <textarea id="sm-message" rows="2" required placeholder="संक्षेप में अपनी समस्या लिखें..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400"></textarea>
+                        <textarea id="sm-message" rows="2" required placeholder="संक्षेप में अपनी समस्या लिखें..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white focus:outline-none focus:border-gold-300"></textarea>
                     </div>
 
                     <div id="sm-status" class="hidden text-xs font-semibold rounded-xl p-3"></div>
 
-                    <button id="sm-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-black font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-xl transition-transform hover:scale-[1.01]">
+                    <button id="sm-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 hover:from-gold-300 hover:to-amber-500 text-black font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-xl transition-transform hover:scale-[1.01]">
                         समाधान अनुरोध सबमिट करें →
                     </button>
                 </form>
 
-                <!-- Post-Submit Exploration Bar (Appears right after successful submit) -->
-                <div id="sm-post-submit-explore" class="hidden mt-4 p-4 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 space-y-2.5 text-xs">
+                <!-- Post-Submit Exploration Bar -->
+                <div id="sm-post-submit-explore" class="hidden mt-4 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-400/40 space-y-2.5 text-xs">
                     <div class="font-bold text-emerald-300">✓ आपका विवरण सुरक्षित दर्ज हो चुका है। अब आप आगे एक्सप्लोर कर सकते हैं:</div>
                     <div class="flex flex-wrap gap-2">
-                        <a href="#samadhan-faq-hub" class="px-3 py-1.5 rounded-lg bg-gold-500 text-black font-bold">नीचे समाधान FAQ पढ़ें ↓</a>
-                        <a href="https://kaalgya.com/anushthan/" class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/40 text-gold-300 font-semibold">15 प्रमुख अनुष्ठान देखें →</a>
-                        <a href="https://kaalgya.com/" class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-gold-500/40 text-gray-200 font-semibold">मुख्य वेबसाइट देखें →</a>
+                        <a href="#samadhan-faq-hub" class="px-3.5 py-1.5 rounded-lg bg-gold-400 text-black font-bold">समाधान FAQ पढ़ें ↓</a>
+                        <a href="https://kaalgya.com/anushthan/" class="px-3.5 py-1.5 rounded-lg bg-obsidian-950 border border-gold-500/40 text-gold-300 font-semibold">अनुष्ठान देखें →</a>
+                        <a href="https://kaalgya.com/" class="px-3.5 py-1.5 rounded-lg bg-obsidian-950 border border-gold-500/40 text-gray-200 font-semibold">मुख्य वेबसाइट →</a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SECTION 2: SEARCHABLE & AI-OPTIMIZED SAMADHAN FAQ HUB (Same Pattern as Main Site FAQ) -->
-        <section id="samadhan-faq-hub" class="mt-16 pt-12 border-t border-gold-500/20">
+        <div class="gold-shimmer-line my-14"></div>
+
+        <!-- FAQ HUB -->
+        <section id="samadhan-faq-hub" class="pt-2">
             <div class="text-center max-w-3xl mx-auto mb-8">
                 <span class="text-[11px] font-mono uppercase tracking-widest text-gold-400">KNOWLEDGE & SOLUTION ARCHIVE</span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold font-cinzel text-white mt-1">प्रमुख समस्याओं के शास्त्रीय एवं व्यावहारिक उत्तर</h2>
-                <p class="text-xs sm:text-sm text-gray-300 mt-2">अपनी समस्या टाइप करें या नीचे दिए गए प्रश्नों पर क्लिक करके सीधा कारण, सावधानी और समाधान मार्ग जानें।</p>
+                <p class="text-xs sm:text-sm text-gray-300 mt-2">अपनी समस्या खोजें या प्रश्नों को खोलकर सीधा कारण, सावधानी और परामर्श विकल्प देखें।</p>
 
-                <!-- Live Keyword Filter Input -->
-                <div class="mt-5 relative max-w-xl mx-auto">
-                    <input id="faq-search-input" type="text" oninput="filterSamadhanFaqs()" placeholder="समस्या खोजें... (जैसे: पैसा, नौकरी, व्यापार, वास्तु, फैक्ट्री, पितृ दोष, कालसर्प, तंत्र)" class="w-full px-4 py-3 rounded-2xl bg-obsidian-900 border border-gold-500/40 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-gold-400">
+                <div class="mt-5 max-w-xl mx-auto">
+                    <input id="faq-search-input" type="text" oninput="filterSamadhanFaqs()" placeholder="खोजें: पैसा, नौकरी, व्यापार, वास्तु, फैक्ट्री, पितृ दोष, कालसर्प, तंत्र..." class="w-full px-4 py-3 rounded-2xl bg-obsidian-950 border border-gold-500/40 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-gold-300">
                 </div>
             </div>
 
-            <!-- FAQ Accordion List -->
             <div id="samadhan-faq-list" class="max-w-4xl mx-auto space-y-3.5">
-
-                <!-- FAQ 1: Money / Cash Flow -->
-                <div class="faq-item open cosmic-glass rounded-2xl border border-gold-500/30 p-5" data-keywords="पैसा धन रुकता नहीं कर्ज आर्थिक cash flow money debt">
+                <div class="faq-item open sanctuary-card rounded-2xl p-5" data-keywords="पैसा धन रुकता नहीं कर्ज आर्थिक cash flow money debt">
                     <button type="button" onclick="toggleSamadhanFaq(this)" class="w-full flex items-center justify-between text-left gap-4 cursor-pointer">
                         <h3 class="text-sm sm:text-base font-bold text-gold-300">1. पैसे आते हैं पर रुकते क्यों नहीं — ज्योतिष और वास्तु के मुख्य कारण क्या हैं?</h3>
                         <span class="faq-chevron text-gold-400 transition-transform text-sm">▼</span>
@@ -382,8 +417,7 @@
                     </div>
                 </div>
 
-                <!-- FAQ 2: Career & Business -->
-                <div class="faq-item cosmic-glass rounded-2xl border border-gold-500/30 p-5" data-keywords="करियर नौकरी व्यापार बंधन घाटा प्रमोशन career business job loss">
+                <div class="faq-item sanctuary-card rounded-2xl p-5" data-keywords="करियर नौकरी व्यापार बंधन घाटा प्रमोशन career business job loss">
                     <button type="button" onclick="toggleSamadhanFaq(this)" class="w-full flex items-center justify-between text-left gap-4 cursor-pointer">
                         <h3 class="text-sm sm:text-base font-bold text-gold-300">2. करियर या व्यापार में लगातार रुकावट और बंधन के लक्षण क्या हैं और इसका समाधान क्या है?</h3>
                         <span class="faq-chevron text-gold-400 transition-transform text-sm">▼</span>
@@ -395,15 +429,14 @@
                             <button type="button" onclick="jumpToFormWithPreset('single_question|एकल प्रश्न समाधान (₹1,100)|1100')" class="px-4 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500 hover:text-black border border-gold-500/45 text-gold-300 font-bold text-xs cursor-pointer">
                                 एकल प्रश्न पूछें (₹1,100) →
                             </button>
-                            <button type="button" onclick="jumpToFormWithPreset('brahmastra|ब्रह्मास्त्र विधान संकल्प (₹5,00,000 Onwards)|500000')" class="px-4 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-gray-200 font-semibold text-xs cursor-pointer">
+                            <button type="button" onclick="jumpToFormWithPreset('brahmastra|ब्रह्मास्त्र विधान संकल्प (₹5,00,000 Onwards)|500000')" class="px-4 py-2 rounded-xl bg-obsidian-950 border border-gold-500/35 text-gray-200 font-semibold text-xs cursor-pointer">
                                 ब्रह्मास्त्र विधान जानें
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- FAQ 3: Maha Vastu -->
-                <div class="faq-item cosmic-glass rounded-2xl border border-gold-500/30 p-5" data-keywords="वास्तु घर ऑफिस फैक्ट्री होटल हॉस्पिटल vastu home office factory hotel hospital">
+                <div class="faq-item sanctuary-card rounded-2xl p-5" data-keywords="वास्तु घर ऑफिस फैक्ट्री होटल हॉस्पिटल vastu home office factory hotel hospital">
                     <button type="button" onclick="toggleSamadhanFaq(this)" class="w-full flex items-center justify-between text-left gap-4 cursor-pointer">
                         <h3 class="text-sm sm:text-base font-bold text-gold-300">3. घर, ऑफिस, फैक्ट्री या बड़े कमर्शियल प्रोजेक्ट के वास्तु दोष का निवारण कैसे होता है?</h3>
                         <span class="faq-chevron text-gold-400 transition-transform text-sm">▼</span>
@@ -419,8 +452,7 @@
                     </div>
                 </div>
 
-                <!-- FAQ 4: Dosha & Anushthan -->
-                <div class="faq-item cosmic-glass rounded-2xl border border-gold-500/30 p-5" data-keywords="कालसर्प पितृ दोष मंगल अनुष्ठान पूजा kaal sarp pitra mangal dosha anushthan">
+                <div class="faq-item sanctuary-card rounded-2xl p-5" data-keywords="कालसर्प पितृ दोष मंगल अनुष्ठान पूजा kaal sarp pitra mangal dosha anushthan">
                     <button type="button" onclick="toggleSamadhanFaq(this)" class="w-full flex items-center justify-between text-left gap-4 cursor-pointer">
                         <h3 class="text-sm sm:text-base font-bold text-gold-300">4. कालसर्प दोष, पितृ दोष या मंगल दोष की पहचान और शास्त्रोक्त शांति कैसे की जाती है?</h3>
                         <span class="faq-chevron text-gold-400 transition-transform text-sm">▼</span>
@@ -432,15 +464,14 @@
                             <button type="button" onclick="jumpToFormWithPreset('anushthan|शास्त्रोक्त पूजा एवं अनुष्ठान संकल्प|0')" class="px-4 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500 hover:text-black border border-gold-500/45 text-gold-300 font-bold text-xs cursor-pointer">
                                 अनुष्ठान संकल्प बुक करें →
                             </button>
-                            <a href="https://kaalgya.com/anushthan/" class="px-4 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-gray-200 font-semibold text-xs">
+                            <a href="https://kaalgya.com/anushthan/" class="px-4 py-2 rounded-xl bg-obsidian-950 border border-gold-500/35 text-gray-200 font-semibold text-xs">
                                 सभी 15 अनुष्ठान देखें
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- FAQ 5: Tantra Badha & Protection -->
-                <div class="faq-item cosmic-glass rounded-2xl border border-gold-500/30 p-5" data-keywords="तंत्र बाधा नकारात्मक ऊर्जा नजर भय शत्रु प्रत्यंगिरा tantra negative energy protection">
+                <div class="faq-item sanctuary-card rounded-2xl p-5" data-keywords="तंत्र बाधा नकारात्मक ऊर्जा नजर भय शत्रु प्रत्यंगिरा tantra negative energy protection">
                     <button type="button" onclick="toggleSamadhanFaq(this)" class="w-full flex items-center justify-between text-left gap-4 cursor-pointer">
                         <h3 class="text-sm sm:text-base font-bold text-gold-300">5. नकारात्मक ऊर्जा, तंत्र बाधा या लगातार अज्ञात भय से सुरक्षा के लिए क्या विधान है?</h3>
                         <span class="faq-chevron text-gold-400 transition-transform text-sm">▼</span>
@@ -452,13 +483,12 @@
                             <button type="button" onclick="jumpToFormWithPreset('tantra_siddhi|दोष निवारण / तंत्र व सिद्धि मार्गदर्शन (₹11,000)|11000')" class="px-4 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500 hover:text-black border border-gold-500/45 text-gold-300 font-bold text-xs cursor-pointer">
                                 परीक्षण एवं मार्गदर्शन बुक करें (₹11,000) →
                             </button>
-                            <button type="button" onclick="jumpToFormWithPreset('pratyangira|विपरीत प्रत्यंगिरा महाकवच (₹71,000 Onwards)|71000')" class="px-4 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-gray-200 font-semibold text-xs cursor-pointer">
+                            <button type="button" onclick="jumpToFormWithPreset('pratyangira|विपरीत प्रत्यंगिरा महाकवच (₹71,000 Onwards)|71000')" class="px-4 py-2 rounded-xl bg-obsidian-950 border border-gold-500/35 text-gray-200 font-semibold text-xs cursor-pointer">
                                 विपरीत प्रत्यंगिरा महाकवच
                             </button>
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
     </main>
@@ -466,7 +496,7 @@
     <!-- FOOTER -->
     <footer class="relative z-10 border-t border-gold-500/20 bg-obsidian-950/90 py-8 px-4 text-center text-xs text-gray-400">
         <div class="max-w-4xl mx-auto space-y-2">
-            <div class="font-cinzel text-gold-400 font-bold tracking-wider">KAALGYA • समाधान एवं परामर्श केंद्र</div>
+            <div class="font-cinzel text-gold-400 font-extrabold tracking-wider">KAALGYA • ANCIENT WISDOM • MODERN INTELLIGENCE</div>
             <p>WhatsApp: +91 95067 95756 | Email: kaalgya@gmail.com</p>
             <div class="pt-2 flex justify-center gap-4 text-gold-300">
                 <a href="https://kaalgya.com/">Home</a>
@@ -479,17 +509,17 @@
     <script>
         const SAMADHAN_BACKEND_URL = "https://script.google.com/macros/s/AKfycbw9PfIaOjI31X8cQh17Q6Q4EBH2HA2T4ngpGsm4HxPA-m4gJyLF4cuEXxOXdq3IyDE/exec";
 
-        // 1. Live Subtle Sacred Geometry Canvas Animation
+        // 1. Animated Sacred Yantra & Starfield Canvas
         (function initOccultCanvas() {
             const canvas = document.getElementById("occult-bg-canvas");
             if (!canvas) return;
             const ctx = canvas.getContext("2d");
             let w, h, angle = 0;
-            const particles = Array.from({ length: 34 }, () => ({
+            const stars = Array.from({ length: 65 }, () => ({
                 x: Math.random(),
                 y: Math.random(),
-                r: Math.random() * 1.6 + 0.5,
-                vy: Math.random() * 0.00045 + 0.00015
+                r: Math.random() * 1.8 + 0.4,
+                vy: Math.random() * 0.00035 + 0.00012
             }));
 
             function resize() {
@@ -502,31 +532,37 @@
             function draw() {
                 ctx.clearRect(0, 0, w, h);
                 const cx = w * 0.5;
-                const cy = h * 0.42;
-                const baseR = Math.min(w, h) * 0.34;
+                const cy = h * 0.45;
+                const baseR = Math.min(w, h) * 0.40;
 
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(angle);
-                ctx.strokeStyle = "rgba(212, 175, 55, 0.14)";
+                ctx.strokeStyle = "rgba(212, 175, 55, 0.16)";
                 ctx.lineWidth = 1;
 
-                // Outer & Inner Yantra Rings
-                [1, 0.78, 0.52].forEach(scale => {
+                [1, 0.85, 0.65, 0.35].forEach(scale => {
                     ctx.beginPath();
                     ctx.arc(0, 0, baseR * scale, 0, Math.PI * 2);
                     ctx.stroke();
                 });
 
-                // Interlocking Sacred Triangles
+                for (let r = 0; r < 12; r++) {
+                    const rad = (r * Math.PI) / 6;
+                    ctx.beginPath();
+                    ctx.moveTo(Math.cos(rad) * baseR * 0.35, Math.sin(rad) * baseR * 0.35);
+                    ctx.lineTo(Math.cos(rad) * baseR, Math.sin(rad) * baseR);
+                    ctx.stroke();
+                }
+
                 for (let t = 0; t < 2; t++) {
                     ctx.save();
                     ctx.rotate(t * Math.PI);
                     ctx.beginPath();
                     for (let i = 0; i < 3; i++) {
                         const a = (i * 2 * Math.PI) / 3 - Math.PI / 2;
-                        const px = Math.cos(a) * baseR * 0.76;
-                        const py = Math.sin(a) * baseR * 0.76;
+                        const px = Math.cos(a) * baseR * 0.78;
+                        const py = Math.sin(a) * baseR * 0.78;
                         if (i === 0) ctx.moveTo(px, py);
                         else ctx.lineTo(px, py);
                     }
@@ -536,23 +572,21 @@
                 }
                 ctx.restore();
 
-                // Subtle Golden Dust Drift
-                ctx.fillStyle = "rgba(245, 208, 97, 0.32)";
-                particles.forEach(p => {
-                    p.y -= p.vy;
-                    if (p.y < 0) p.y = 1;
+                ctx.fillStyle = "rgba(245, 208, 97, 0.36)";
+                stars.forEach(s => {
+                    s.y -= s.vy;
+                    if (s.y < 0) s.y = 1;
                     ctx.beginPath();
-                    ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+                    ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
                     ctx.fill();
                 });
 
-                angle += 0.0009;
+                angle += 0.0008;
                 requestAnimationFrame(draw);
             }
             draw();
         })();
 
-        // 2. Dynamic Form Field Switching
         function onSamadhanVastuTierChange() {
             const val = document.getElementById("sm-vastu-tier").value;
             const noteEl = document.getElementById("sm-vastu-note");
@@ -586,7 +620,7 @@
             }
         }
 
-        function selectProblemPreset(key, title, dealVal) {
+        function selectProblemPreset(key) {
             const sel = document.getElementById("sm-service-select");
             for (let i = 0; i < sel.options.length; i++) {
                 if (sel.options[i].value.startsWith(key + "|")) {
@@ -609,7 +643,6 @@
             document.getElementById("ad-fast-form-card").scrollIntoView({ behavior: "smooth" });
         }
 
-        // 3. FAQ Accordion & Live Filter
         function toggleSamadhanFaq(btn) {
             const item = btn.closest(".faq-item");
             if (item) item.classList.toggle("open");
@@ -628,7 +661,6 @@
             });
         }
 
-        // 4. Submit Directly to Leads_Master Sheet
         async function submitSamadhanLead(e) {
             e.preventDefault();
             const statusEl = document.getElementById("sm-status");
@@ -720,7 +752,6 @@
             }
         }
 
-        // Initialize default form state
         onSamadhanServiceChange();
     </script>
 </body>
