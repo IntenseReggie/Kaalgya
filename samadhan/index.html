@@ -725,137 +725,7 @@
                 </article>
             </div>
 
-            <!-- PLACEHOLDERS FOR B–M (Next Parts Will Fill Full Unabridged Content) -->
-            <div id="panel-B" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">B. Black Magic, Evil Eye & Negative Energy (Q16–Q30) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-C" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">C. Tantra, Mantra & Yantra (Q31–Q45) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-D" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">D. Vastu Shastra & Energy (Q46–Q60) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-E" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">E. Numerology & Name Correction (Q76–Q90) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-F" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">F. Paranormal, Occult History & Spiritual Mysteries — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-G" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">G. Tarot, Psychic & Divination (Q81–Q95) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-H" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">H. Angel Numbers & Universal Signs (Q96–Q105) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-I" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">I. Dreams & Their Occult Meaning (Q106–Q115) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-J" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">J. Crystals, Symbols & Sacred Geometry (Q116–Q125) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-K" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">K. Moon, Planets & Cosmic Energy (Q126–Q135) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-L" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">L. Manifestation, Karma & Spiritual Practices (Q136–Q150) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-            <div id="panel-M" class="cat-panel hidden qa-item rounded-2xl p-6 text-xs sm:text-sm text-ink-700">M. Indian Ancient Occult Knowledge (Q151–Q160) — अगले भाग में पूर्ण (unabridged) रूप में आएगा।</div>
-
-        </section>
-    </main>
-
-    <script>
-        const ENC_BACKEND_URL = "https://script.google.com/macros/s/AKfycbw9PfIaOjI31X8cQh17Q6Q4EBH2HA2T4ngpGsm4HxPA-m4gJyLF4cuEXxOXdq3IyDE/exec";
-
-        (function initIvoryCanvas() {
-            const c = document.getElementById("ivory-occult-canvas");
-            if (!c) return;
-            const ctx = c.getContext("2d");
-            let w, h, rot = 0;
-            function resize() {
-                w = c.width = window.innerWidth;
-                h = c.height = window.innerHeight;
-            }
-            window.addEventListener("resize", resize);
-            resize();
-
-            function draw() {
-                ctx.clearRect(0, 0, w, h);
-                ctx.save();
-                ctx.translate(w * 0.5, h * 0.45);
-                ctx.rotate(rot);
-                ctx.strokeStyle = "rgba(184, 134, 11, 0.14)";
-                ctx.lineWidth = 1;
-                const r = Math.min(w, h) * 0.36;
-                [1, 0.72, 0.45].forEach(s => {
-                    ctx.beginPath();
-                    ctx.arc(0, 0, r * s, 0, Math.PI * 2);
-                    ctx.stroke();
-                });
-                ctx.restore();
-                rot += 0.0007;
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
-
-        function openCategoryPanel(catKey) {
-            document.querySelectorAll(".cat-card").forEach(btn => btn.classList.remove("active-cat"));
-            const activeBtn = document.getElementById("cat-btn-" + catKey);
-            if (activeBtn) activeBtn.classList.add("active-cat");
-
-            document.querySelectorAll(".cat-panel").forEach(p => p.classList.add("hidden"));
-            const target = document.getElementById("panel-" + catKey);
-            if (target) target.classList.remove("hidden");
-        }
-
-        async function submitEncyclopediaLead(e) {
-            e.preventDefault();
-            const statusEl = document.getElementById("enc-status");
-            const btn = document.getElementById("enc-submit-btn");
-
-            const probRaw = document.getElementById("enc-problem").value.split("|");
-            const problemTitle = probRaw[0] || "Consultation";
-            const dealValue = probRaw[1] || "0";
-
-            const dob = document.getElementById("enc-dob").value;
-            const dot = document.getElementById("enc-dot").value;
-            const place = document.getElementById("enc-place").value.trim();
-            const state = document.getElementById("enc-state").value.trim();
-            const country = document.getElementById("enc-country").value.trim();
-            const queryText = document.getElementById("enc-query").value.trim();
-
-            const params = new URLSearchParams(window.location.search || "");
-            const payload = {
-                type: "samadhan_landing_lead",
-                format_key: "encyclopedia_lead",
-                service_interest: problemTitle,
-                package_title: problemTitle,
-                deal_value: dealValue,
-                dob: dob,
-                tob: dot,
-                birth_place: place,
-                district_state: state + (country ? (", " + country) : ""),
-                location_property: [place, state, country].filter(Boolean).join(", "),
-                name: document.getElementById("enc-name").value.trim(),
-                phone: document.getElementById("enc-mobile").value.trim(),
-                email: document.getElementById("enc-email").value.trim(),
-                message: (country ? ("Country: " + country + " | ") : "") + queryText,
-                utm_source: params.get("utm_source") || "",
-                utm_medium: params.get("utm_medium") || "",
-                utm_campaign: params.get("utm_campaign") || "",
-                utm_term: params.get("utm_term") || "",
-                utm_content: params.get("utm_content") || "",
-                page_source: window.location.pathname || "/samadhan/",
-                referrer: document.referrer || ""
-            };
-
-            btn.disabled = true;
-            const orig = btn.innerText;
-            btn.innerText = "Submitting...";
-
-            try {
-                const res = await fetch(ENC_BACKEND_URL, {
-                    method: "POST",
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                if (data.status !== "success") throw new Error(data.message || "Failed");
-
-                statusEl.className = "text-xs font-bold rounded-xl p-3 bg-emerald-100 border border-emerald-500/40 text-emerald-900";
-                statusEl.innerText = "✓ आपका विवरण सुरक्षित दर्ज हो गया है (Lead ID: " + (data.leadId || "") + ")। शीघ्र संपर्क किया जाएगा।";
-                document.getElementById("enc-lead-form").reset();
-            } catch (err) {
-                statusEl.className = "text-xs font-bold rounded-xl p-3 bg-amber-100 border border-amber-500/40 text-amber-900";
-                statusEl.innerText = "नेटवर्क त्रुटि — कृपया व्हाट्सएप (+91 95067 95756) या ईमेल (kaalgya@gmail.com) पर संपर्क करें।";
-            } finally {
-                btn.disabled = false;
-                btn.innerText = orig;
-            }
-        }
-    </script>
-</body>
-</html>
-
-<!-- B. BLACK MAGIC, EVIL EYE & NEGATIVE ENERGY (FULL UNABRIDGED Q16–Q30) -->
+            <!-- B. BLACK MAGIC, EVIL EYE & NEGATIVE ENERGY (FULL UNABRIDGED Q16–Q30) -->
             <div id="panel-B" class="cat-panel hidden space-y-5">
                 <h3 class="text-xl sm:text-2xl font-extrabold font-cinzel gold-heading border-b border-gold-500/30 pb-3">
                     B. BLACK MAGIC, EVIL EYE & NEGATIVE ENERGY — काला जादू, बुरी नजर एवं नकारात्मक ऊर्जा
@@ -3489,4 +3359,119 @@
                 </div>
             </div>
 
-            
+        </section>
+    </main>
+
+    <script>
+        const ENC_BACKEND_URL = "https://script.google.com/macros/s/AKfycbw9PfIaOjI31X8cQh17Q6Q4EBH2HA2T4ngpGsm4HxPA-m4gJyLF4cuEXxOXdq3IyDE/exec";
+
+        (function initIvoryCanvas() {
+            const c = document.getElementById("ivory-occult-canvas");
+            if (!c) return;
+            const ctx = c.getContext("2d");
+            let w, h, rot = 0;
+            function resize() {
+                w = c.width = window.innerWidth;
+                h = c.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resize);
+            resize();
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.save();
+                ctx.translate(w * 0.5, h * 0.45);
+                ctx.rotate(rot);
+                ctx.strokeStyle = "rgba(184, 134, 11, 0.14)";
+                ctx.lineWidth = 1;
+                const r = Math.min(w, h) * 0.36;
+                [1, 0.72, 0.45].forEach(s => {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * s, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+                ctx.restore();
+                rot += 0.0007;
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        function openCategoryPanel(catKey) {
+            document.querySelectorAll(".cat-card").forEach(btn => btn.classList.remove("active-cat"));
+            const activeBtn = document.getElementById("cat-btn-" + catKey);
+            if (activeBtn) activeBtn.classList.add("active-cat");
+
+            document.querySelectorAll(".cat-panel").forEach(p => p.classList.add("hidden"));
+            const target = document.getElementById("panel-" + catKey);
+            if (target) target.classList.remove("hidden");
+        }
+
+        async function submitEncyclopediaLead(e) {
+            e.preventDefault();
+            const statusEl = document.getElementById("enc-status");
+            const btn = document.getElementById("enc-submit-btn");
+
+            const probRaw = document.getElementById("enc-problem").value.split("|");
+            const problemTitle = probRaw[0] || "Consultation";
+            const dealValue = probRaw[1] || "0";
+
+            const dob = document.getElementById("enc-dob").value;
+            const dot = document.getElementById("enc-dot").value;
+            const place = document.getElementById("enc-place").value.trim();
+            const state = document.getElementById("enc-state").value.trim();
+            const country = document.getElementById("enc-country").value.trim();
+            const queryText = document.getElementById("enc-query").value.trim();
+
+            const params = new URLSearchParams(window.location.search || "");
+            const payload = {
+                type: "samadhan_landing_lead",
+                format_key: "encyclopedia_lead",
+                service_interest: problemTitle,
+                package_title: problemTitle,
+                deal_value: dealValue,
+                dob: dob,
+                tob: dot,
+                birth_place: place,
+                district_state: state + (country ? (", " + country) : ""),
+                location_property: [place, state, country].filter(Boolean).join(", "),
+                name: document.getElementById("enc-name").value.trim(),
+                phone: document.getElementById("enc-mobile").value.trim(),
+                email: document.getElementById("enc-email").value.trim(),
+                message: (country ? ("Country: " + country + " | ") : "") + queryText,
+                utm_source: params.get("utm_source") || "",
+                utm_medium: params.get("utm_medium") || "",
+                utm_campaign: params.get("utm_campaign") || "",
+                utm_term: params.get("utm_term") || "",
+                utm_content: params.get("utm_content") || "",
+                page_source: window.location.pathname || "/samadhan/",
+                referrer: document.referrer || ""
+            };
+
+            btn.disabled = true;
+            const orig = btn.innerText;
+            btn.innerText = "Submitting...";
+
+            try {
+                const res = await fetch(ENC_BACKEND_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.status !== "success") throw new Error(data.message || "Failed");
+
+                statusEl.className = "text-xs font-bold rounded-xl p-3 bg-emerald-100 border border-emerald-500/40 text-emerald-900";
+                statusEl.innerText = "✓ आपका विवरण सुरक्षित दर्ज हो गया है (Lead ID: " + (data.leadId || "") + ")। शीघ्र संपर्क किया जाएगा।";
+                document.getElementById("enc-lead-form").reset();
+            } catch (err) {
+                statusEl.className = "text-xs font-bold rounded-xl p-3 bg-amber-100 border border-amber-500/40 text-amber-900";
+                statusEl.innerText = "नेटवर्क त्रुटि — कृपया व्हाट्सएप (+91 95067 95756) या ईमेल (kaalgya@gmail.com) पर संपर्क करें।";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = orig;
+            }
+        }
+    </script>
+</body>
+</html>
+
