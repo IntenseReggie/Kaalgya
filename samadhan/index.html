@@ -3407,6 +3407,43 @@
             if (target) target.classList.remove("hidden");
         }
 
+        function generateKaalgyaId(name = "", place = "") {
+            const now = new Date();
+            const pad2 = (n) => String(n).padStart(2, "0");
+            const yymmdd =
+                String(now.getFullYear()).slice(-2) +
+                pad2(now.getMonth() + 1) +
+                pad2(now.getDate());
+
+            const pickLetter = (str) => {
+                const match = (str || "")
+                    .normalize("NFKD")
+                    .replace(/[^a-zA-Z]/g, "")
+                    .toUpperCase()
+                    .match(/[A-Z]/);
+                return match ? match[0] : "";
+            };
+
+            const tagLetter = pickLetter(name) || pickLetter(place) || "K";
+
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let rand4 = "";
+
+            if (window.crypto && window.crypto.getRandomValues) {
+                const bytes = new Uint32Array(4);
+                window.crypto.getRandomValues(bytes);
+                for (let i = 0; i < 4; i++) {
+                    rand4 += chars[bytes[i] % chars.length];
+                }
+            } else {
+                for (let i = 0; i < 4; i++) {
+                    rand4 += chars[Math.floor(Math.random() * chars.length)];
+                }
+            }
+
+            return `KG-${yymmdd}-${tagLetter}${rand4}`;
+        }
+
         async function submitEncyclopediaLead(e) {
             e.preventDefault();
             const statusEl = document.getElementById("enc-status");
@@ -3416,6 +3453,9 @@
             const problemTitle = probRaw[0] || "Consultation";
             const dealValue = probRaw[1] || "0";
 
+            const clientName = document.getElementById("enc-name").value.trim();
+            const clientPhone = document.getElementById("enc-mobile").value.trim();
+            const clientEmail = document.getElementById("enc-email").value.trim();
             const dob = document.getElementById("enc-dob").value;
             const dot = document.getElementById("enc-dot").value;
             const place = document.getElementById("enc-place").value.trim();
@@ -3423,10 +3463,15 @@
             const country = document.getElementById("enc-country").value.trim();
             const queryText = document.getElementById("enc-query").value.trim();
 
+            const generatedId = generateKaalgyaId(clientName, place);
             const params = new URLSearchParams(window.location.search || "");
+
             const payload = {
                 type: "samadhan_landing_lead",
                 format_key: "encyclopedia_lead",
+                unique_id: generatedId,
+                display_id: generatedId,
+                lead_id: generatedId,
                 service_interest: problemTitle,
                 package_title: problemTitle,
                 deal_value: dealValue,
@@ -3435,9 +3480,9 @@
                 birth_place: place,
                 district_state: state + (country ? (", " + country) : ""),
                 location_property: [place, state, country].filter(Boolean).join(", "),
-                name: document.getElementById("enc-name").value.trim(),
-                phone: document.getElementById("enc-mobile").value.trim(),
-                email: document.getElementById("enc-email").value.trim(),
+                name: clientName,
+                phone: clientPhone,
+                email: clientEmail,
                 message: (country ? ("Country: " + country + " | ") : "") + queryText,
                 utm_source: params.get("utm_source") || "",
                 utm_medium: params.get("utm_medium") || "",
@@ -3460,8 +3505,20 @@
                 const data = await res.json();
                 if (data.status !== "success") throw new Error(data.message || "Failed");
 
-                statusEl.className = "text-xs font-bold rounded-xl p-3 bg-emerald-100 border border-emerald-500/40 text-emerald-900";
-                statusEl.innerText = "✓ आपका विवरण सुरक्षित दर्ज हो गया है (Lead ID: " + (data.leadId || "") + ")। शीघ्र संपर्क किया जाएगा।";
+                const finalId = generatedId;
+                const waText = encodeURIComponent(
+                    "नमस्ते KAALGYA, मेरा विवरण दर्ज हो गया है।\n" +
+                    "ID: " + finalId + "\n" +
+                    "नाम: " + clientName + "\n" +
+                    "सेवा/विषय: " + problemTitle + "\n" +
+                    "कृपया Direct Consultation Appointment के लिए मार्गदर्शन दें।"
+                );
+                const waUrl = "https://wa.me/919506795756?text=" + waText;
+
+                statusEl.className = "text-xs font-bold rounded-xl p-3.5 bg-emerald-50 border border-emerald-500/40 text-emerald-950 space-y-2.5";
+                statusEl.innerHTML =
+                    "<div>✓ आपका विवरण सुरक्षित दर्ज हो गया है (<strong>ID: " + finalId + "</strong>)। आपसे शीघ्र संपर्क किया जाएगा — या आप इस <strong>ID</strong> को <strong>WhatsApp</strong> पर साझा करके <strong>Direct Consultation Appointment</strong> भी बुक कर सकते हैं।</div>" +
+                    "<div><a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-[11px]\">WhatsApp पर ID साझा करके Appointment बुक करें →</a></div>";
                 document.getElementById("enc-lead-form").reset();
             } catch (err) {
                 statusEl.className = "text-xs font-bold rounded-xl p-3 bg-amber-100 border border-amber-500/40 text-amber-900";
@@ -3472,6 +3529,45 @@
             }
         }
     </script>
+
+    <!-- KAALGYA FOOTER -->
+    <footer class="relative z-10 border-t border-gold-500/30 bg-ivory-50/95 backdrop-blur-md mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-ink-700">
+            <div class="space-y-2.5">
+                <div class="font-cinzel font-black text-base gold-heading tracking-wider">KAALGYA</div>
+                <p class="text-[11px] font-semibold text-ink-900">ANCIENT WISDOM • MODERN INTELLIGENCE</p>
+                <p class="leading-relaxed">
+                    15+ वर्षों का गहन अनुभव एवं 5,000+ कुंडली विश्लेषण। जहाँ भय और अंधविश्वास नहीं, बल्कि शास्त्रीय विवेक, ग्रह-गणित, वास्तु संतुलन और स्पष्ट मार्गदर्शन मिलता है।
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="font-extrabold text-gold-700 text-xs uppercase tracking-wider">त्वरित लिंक</h3>
+                <ul class="space-y-1.5">
+                    <li><a href="https://kaalgya.com/" class="hover:text-gold-600 font-semibold">मुख्य पृष्ठ (KAALGYA)</a></li>
+                    <li><a href="#categories-a-m" class="hover:text-gold-600 font-semibold">विश्वकोश श्रेणियां (A–M)</a></li>
+                    <li><a href="#enc-lead-section" class="hover:text-gold-600 font-semibold">परामर्श / संकल्प फॉर्म</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="font-extrabold text-gold-700 text-xs uppercase tracking-wider">संपर्क एवं परामर्श</h3>
+                <p><strong>फोन / WhatsApp:</strong> +91 95067 95756</p>
+                <p><strong>ईमेल:</strong> kaalgya@gmail.com</p>
+                <p><strong>वेबसाइट:</strong> https://kaalgya.com/samadhan/</p>
+            </div>
+        </div>
+
+        <div class="border-t border-gold-500/20 bg-ivory-100/90 py-4 px-4 text-center text-[11px] text-ink-500">
+            © 2026 KAALGYA Occult Encyclopedia. सर्वाधिकार सुरक्षित।
+        </div>
+    </footer>
+
+    <div id="kaalgya-floating-social" style="position:fixed;right:16px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px;" aria-label="Quick Contact & Social Links">
+        <a href="https://wa.me/919506795756" target="_blank" rel="noopener noreferrer" title="WhatsApp Consultation (+91 95067 95756)" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:linear-gradient(135deg,#15803D,#16A34A);color:#FFFFFF;border:1.5px solid rgba(21,128,61,0.7);box-shadow:0 8px 20px rgba(90,65,15,0.16);font-size:12px;font-weight:800;text-decoration:none;">WA</a>
+        <a href="https://www.youtube.com/@kaalgya" target="_blank" rel="noopener noreferrer" title="KAALGYA YouTube" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:#FDFBF7;color:#7B4A12;border:1.5px solid rgba(184,134,11,0.55);box-shadow:0 8px 20px rgba(90,65,15,0.16);font-size:12px;font-weight:800;text-decoration:none;">YT</a>
+        <a href="https://www.youtube.com/@HarmonyHorizonHeaven" target="_blank" rel="noopener noreferrer" title="Harmony Horizon Heaven YouTube" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:#FDFBF7;color:#7B4A12;border:1.5px solid rgba(184,134,11,0.55);box-shadow:0 8px 20px rgba(90,65,15,0.16);font-size:12px;font-weight:800;text-decoration:none;">HH</a>
+        <a href="https://www.instagram.com/kaalgya/" target="_blank" rel="noopener noreferrer" title="KAALGYA Instagram" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:#FDFBF7;color:#7B4A12;border:1.5px solid rgba(184,134,11,0.55);box-shadow:0 8px 20px rgba(90,65,15,0.16);font-size:12px;font-weight:800;text-decoration:none;">IG</a>
+    </div>
 </body>
 </html>
-
