@@ -143,8 +143,8 @@
 <body class="min-h-screen relative selection:bg-gold-500 selection:text-white">
 
     <!-- ANIMATED SACRED GEOMETRY CANVAS ON IVORY -->
-    <canvas id="ivory-occult-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
-
+    <canvas id="ivory-occult-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90"></canvas>
+    
     <!-- HEADER WITH LOGO & TAGLINE -->
     <header class="relative z-20 border-b border-gold-500/30 bg-ivory-50/92 backdrop-blur-md sticky top-0">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
@@ -3380,6 +3380,7 @@
             if (!c) return;
             const ctx = c.getContext("2d");
             let w, h, rot = 0;
+
             function resize() {
                 w = c.width = window.innerWidth;
                 h = c.height = window.innerHeight;
@@ -3387,26 +3388,59 @@
             window.addEventListener("resize", resize);
             resize();
 
+            function drawPolygon(cx, cy, radius, sides, angleOffset) {
+                ctx.beginPath();
+                for (let i = 0; i < sides; i++) {
+                    const a = angleOffset + (i * Math.PI * 2) / sides;
+                    const x = cx + Math.cos(a) * radius;
+                    const y = cy + Math.sin(a) * radius;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+
             function draw() {
                 ctx.clearRect(0, 0, w, h);
+                const cx = w * 0.5;
+                const cy = h * 0.45;
+                const baseR = Math.min(w, h) * 0.36;
+
                 ctx.save();
-                ctx.translate(w * 0.5, h * 0.45);
+                ctx.translate(cx, cy);
+
+                // Outer rotating rings
+                ctx.save();
                 ctx.rotate(rot);
-                ctx.strokeStyle = "rgba(184, 134, 11, 0.14)";
-                ctx.lineWidth = 1;
-                const r = Math.min(w, h) * 0.36;
-                [1, 0.72, 0.45].forEach(s => {
+                ctx.strokeStyle = "rgba(184, 134, 11, 0.28)";
+                ctx.lineWidth = 1.2;
+                [1, 0.78, 0.55].forEach((s) => {
                     ctx.beginPath();
-                    ctx.arc(0, 0, r * s, 0, Math.PI * 2);
+                    ctx.arc(0, 0, baseR * s, 0, Math.PI * 2);
                     ctx.stroke();
                 });
+
+                // Sacred geometric triangles
+                drawPolygon(0, 0, baseR * 0.78, 3, 0);
+                drawPolygon(0, 0, baseR * 0.78, 3, Math.PI);
                 ctx.restore();
-                rot += 0.0007;
+
+                // Counter-rotating inner sacred geometry
+                ctx.save();
+                ctx.rotate(-rot * 0.65);
+                ctx.strokeStyle = "rgba(153, 101, 21, 0.22)";
+                ctx.lineWidth = 1;
+                drawPolygon(0, 0, baseR * 0.52, 6, 0);
+                ctx.restore();
+
+                ctx.restore();
+                rot += 0.0012;
                 requestAnimationFrame(draw);
             }
             draw();
         })();
-
+        
         function openCategoryPanel(catKey) {
             document.querySelectorAll(".cat-card").forEach(btn => btn.classList.remove("active-cat"));
             const activeBtn = document.getElementById("cat-btn-" + catKey);
