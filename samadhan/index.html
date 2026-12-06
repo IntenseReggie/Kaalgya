@@ -131,6 +131,13 @@
             color: #7B4A12;
             font-weight: 700;
         }
+
+        .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt, .goog-te-balloon-frame {
+            display: none !important;
+        }
+        body {
+            top: 0px !important;
+        }
     </style>
 </head>
 <body class="min-h-screen relative selection:bg-gold-500 selection:text-white">
@@ -3534,7 +3541,7 @@
             }
         }
         
-        let currentKaalgyaLang = localStorage.getItem("kaalgya_lang") || "hi";
+        llet currentKaalgyaLang = localStorage.getItem("kaalgya_lang") || "hi";
 
         const KAALGYA_PAGE_TEXT = {
             hi: {
@@ -3564,8 +3571,15 @@
                 btn_submit: "संकल्प सहित परामर्श अनुरोध भेजें",
                 cat_sub: "MAIN CATEGORIES (A–M)",
                 cat_title: "श्रेणी चुनें (A से M तक)",
+                footer_bio: "15+ वर्षों का गहन अनुभव एवं 5,000+ कुंडली विश्लेषण। जहाँ भय और अंधविश्वास नहीं, बल्कि शास्त्रीय विवेक, ग्रह-गणित, वास्तु संतुलन और स्पष्ट मार्गदर्शन मिलता है।",
                 footer_links: "त्वरित लिंक",
+                f_home: "मुख्य पृष्ठ (KAALGYA)",
+                f_cats: "विश्वकोश श्रेणियां (A–M)",
+                f_form: "परामर्श / संकल्प फॉर्म",
                 footer_contact: "संपर्क एवं परामर्श",
+                f_phone: "फोन / WhatsApp:",
+                f_email: "ईमेल:",
+                f_web: "वेबसाइट:",
                 footer_rights: "© 2026 KAALGYA Occult Encyclopedia. सर्वाधिकार सुरक्षित।"
             },
             en: {
@@ -3595,13 +3609,37 @@
                 btn_submit: "Submit Consultation & Sankalp Request",
                 cat_sub: "MAIN CATEGORIES (A–M)",
                 cat_title: "Select Category (A to M)",
+                footer_bio: "15+ years of deep experience and 5,000+ chart analyses. Offering classical discernment, planetary calculation, Vastu alignment, and clear guidance instead of fear.",
                 footer_links: "Quick Links",
+                f_home: "Home (KAALGYA)",
+                f_cats: "Encyclopedia Categories (A–M)",
+                f_form: "Consultation & Sankalp Form",
                 footer_contact: "Contact & Consultation",
+                f_phone: "Phone / WhatsApp:",
+                f_email: "Email:",
+                f_web: "Website:",
                 footer_rights: "© 2026 KAALGYA Occult Encyclopedia. All rights reserved."
             }
         };
 
-        function applyKaalgyaLang(lang) {
+        function setGoogleTranslateCookie(targetLang) {
+            const cookieVal = targetLang === "en" ? "/hi/en" : "/hi/hi";
+            document.cookie = "googtrans=" + cookieVal + "; path=/";
+            document.cookie = "googtrans=" + cookieVal + "; path=/; domain=" + window.location.hostname;
+        }
+
+        function triggerFullPageTranslate(targetLang) {
+            setGoogleTranslateCookie(targetLang);
+            const combo = document.querySelector(".goog-te-combo");
+            if (combo) {
+                combo.value = targetLang;
+                combo.dispatchEvent(new Event("change"));
+                return true;
+            }
+            return false;
+        }
+
+        function applyKaalgyaLang(lang, isUserClick = false) {
             currentKaalgyaLang = lang === "en" ? "en" : "hi";
             localStorage.setItem("kaalgya_lang", currentKaalgyaLang);
             document.documentElement.lang = currentKaalgyaLang;
@@ -3622,26 +3660,52 @@
                 }
             });
 
-            document.querySelectorAll("[data-hi][data-en]").forEach((el) => {
-                const nextText = el.getAttribute(currentKaalgyaLang === "en" ? "data-en" : "data-hi");
-                if (nextText) {
-                    el.innerText = nextText;
-                }
-            });
-
             const langBtn = document.getElementById("kaalgya-lang-btn");
             if (langBtn && dict) {
                 langBtn.innerText = dict.lang_btn;
+                langBtn.classList.add("notranslate");
+            }
+
+            if (isUserClick) {
+                if (currentKaalgyaLang === "hi") {
+                    setGoogleTranslateCookie("hi");
+                    window.location.reload();
+                    return;
+                }
+                if (!triggerFullPageTranslate("en")) {
+                    setTimeout(() => triggerFullPageTranslate("en"), 800);
+                }
             }
         }
 
         function toggleKaalgyaLang() {
-            applyKaalgyaLang(currentKaalgyaLang === "hi" ? "en" : "hi");
+            applyKaalgyaLang(currentKaalgyaLang === "hi" ? "en" : "hi", true);
+        }
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                { pageLanguage: "hi", includedLanguages: "hi,en", autoDisplay: false },
+                "google_translate_element"
+            );
+            if (currentKaalgyaLang === "en") {
+                setTimeout(() => triggerFullPageTranslate("en"), 400);
+            }
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            applyKaalgyaLang(currentKaalgyaLang);
+            const gtDiv = document.createElement("div");
+            gtDiv.id = "google_translate_element";
+            gtDiv.style.display = "none";
+            document.body.appendChild(gtDiv);
+
+            const gtScript = document.createElement("script");
+            gtScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+            gtScript.async = true;
+            document.body.appendChild(gtScript);
+
+            applyKaalgyaLang(currentKaalgyaLang, false);
         });
+        
         
         
     </script>
@@ -3650,35 +3714,35 @@
     <footer class="relative z-10 border-t border-gold-500/30 bg-ivory-50/95 backdrop-blur-md mt-12">
         <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-ink-700">
             <div class="space-y-2.5">
-                <div class="font-cinzel font-black text-base gold-heading tracking-wider">KAALGYA</div>
-                <p class="text-[11px] font-semibold text-ink-900">ANCIENT WISDOM • MODERN INTELLIGENCE</p>
-                <p class="leading-relaxed">
+                <div class="font-cinzel font-black text-base gold-heading tracking-wider notranslate">KAALGYA</div>
+                <p class="text-[11px] font-semibold text-ink-900 notranslate">ANCIENT WISDOM • MODERN INTELLIGENCE</p>
+                <p data-i18n="footer_bio" class="leading-relaxed">
                     15+ वर्षों का गहन अनुभव एवं 5,000+ कुंडली विश्लेषण। जहाँ भय और अंधविश्वास नहीं, बल्कि शास्त्रीय विवेक, ग्रह-गणित, वास्तु संतुलन और स्पष्ट मार्गदर्शन मिलता है।
                 </p>
             </div>
 
             <div class="space-y-2">
-                <h3 class="font-extrabold text-gold-700 text-xs uppercase tracking-wider">त्वरित लिंक</h3>
+                <h3 data-i18n="footer_links" class="font-extrabold text-gold-700 text-xs uppercase tracking-wider">त्वरित लिंक</h3>
                 <ul class="space-y-1.5">
-                    <li><a href="https://kaalgya.com/" class="hover:text-gold-600 font-semibold">मुख्य पृष्ठ (KAALGYA)</a></li>
-                    <li><a href="#categories-a-m" class="hover:text-gold-600 font-semibold">विश्वकोश श्रेणियां (A–M)</a></li>
-                    <li><a href="#enc-lead-section" class="hover:text-gold-600 font-semibold">परामर्श / संकल्प फॉर्म</a></li>
+                    <li><a href="https://kaalgya.com/" data-i18n="f_home" class="hover:text-gold-600 font-semibold">मुख्य पृष्ठ (KAALGYA)</a></li>
+                    <li><a href="#categories-a-m" data-i18n="f_cats" class="hover:text-gold-600 font-semibold">विश्वकोश श्रेणियां (A–M)</a></li>
+                    <li><a href="#enc-lead-section" data-i18n="f_form" class="hover:text-gold-600 font-semibold">परामर्श / संकल्प फॉर्म</a></li>
                 </ul>
             </div>
 
             <div class="space-y-2">
-                <h3 class="font-extrabold text-gold-700 text-xs uppercase tracking-wider">संपर्क एवं परामर्श</h3>
-                <p><strong>फोन / WhatsApp:</strong> +91 95067 95756</p>
-                <p><strong>ईमेल:</strong> kaalgya@gmail.com</p>
-                <p><strong>वेबसाइट:</strong> https://kaalgya.com/samadhan/</p>
+                <h3 data-i18n="footer_contact" class="font-extrabold text-gold-700 text-xs uppercase tracking-wider">संपर्क एवं परामर्श</h3>
+                <p><strong data-i18n="f_phone">फोन / WhatsApp:</strong> +91 95067 95756</p>
+                <p><strong data-i18n="f_email">ईमेल:</strong> kaalgya@gmail.com</p>
+                <p><strong data-i18n="f_web">वेबसाइट:</strong> https://kaalgya.com/samadhan/</p>
             </div>
         </div>
 
-        <div class="border-t border-gold-500/20 bg-ivory-100/90 py-4 px-4 text-center text-[11px] text-ink-500">
+        <div data-i18n="footer_rights" class="border-t border-gold-500/20 bg-ivory-100/90 py-4 px-4 text-center text-[11px] text-ink-500">
             © 2026 KAALGYA Occult Encyclopedia. सर्वाधिकार सुरक्षित।
         </div>
     </footer>
-
+    
     <div id="kaalgya-floating-social" style="position:fixed;right:16px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px;" aria-label="Quick Contact & Social Links">
         <a href="https://wa.me/919506795756" target="_blank" rel="noopener noreferrer" title="WhatsApp Consultation (+91 95067 95756)" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:linear-gradient(135deg,#15803D,#16A34A);color:#FFFFFF;border:1.5px solid rgba(21,128,61,0.7);box-shadow:0 8px 20px rgba(90,65,15,0.16);font-size:12px;font-weight:800;text-decoration:none;">WA</a>
         <a href="https://www.youtube.com/@kaalgya" target="_blank" rel="noopener noreferrer" title="KAALGYA YouTube" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:#FDFBF7;color:#7B4A12;border:1.5px solid rgba(184,134,11,0.55);box-shadow:0 8px 20px rgba(90,65,15,0.16);font-size:12px;font-weight:800;text-decoration:none;">YT</a>
