@@ -173,7 +173,7 @@
             <div class="lg:col-span-5 space-y-4 pt-1">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/12 border border-gold-500/35 text-gold-700 text-xs font-bold">
                     <span>✦</span>
-                    <span>15+ वर्षों का गहन अनुभव • 5,000+ कुंडली विश्लेषण</span>
+                    <span data-i18n="hero_badge">15+ वर्षों का गहन अनुभव • 5,000+ कुंडली विश्लेषण</span>
                 </div>
 
                 <h1 class="text-2xl sm:text-4xl font-extrabold font-cinzel gold-heading leading-snug">
@@ -184,7 +184,7 @@
                     ANCIENT WISDOM • MODERN INTELLIGENCE
                 </p>
 
-                <p class="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                <p data-i18n="hero_desc" class="text-xs sm:text-sm text-ink-700 leading-relaxed">
                     जहाँ अनुमान और भय का व्यापार नहीं, बल्कि शास्त्रीय विवेक, ग्रह-गणित, वास्तु संतुलन और स्पष्ट उत्तर मिलते हैं। नीचे <strong>A से M</strong> तक किसी भी श्रेणी पर क्लिक करके उत्तर पढ़ें या दाईं ओर अपना विवरण दर्ज करें।
                 </p>
             </div>
@@ -192,54 +192,54 @@
             <!-- Landing Page Lead Form -->
             <div class="lg:col-span-7 ivory-panel rounded-3xl p-6 sm:p-7">
                 <div class="mb-4">
-                    <span class="text-[11px] font-mono uppercase tracking-widest text-gold-600 font-bold block">CONSULTATION & SAMADHAN REGISTRATION</span>
-                    <h2 class="text-lg sm:text-2xl font-extrabold font-cinzel gold-heading">अपना विवरण एवं समस्या दर्ज करें</h2>
+                    <span data-i18n="form_sub" class="text-[11px] font-mono uppercase tracking-widest text-gold-600 font-bold block">CONSULTATION & SAMADHAN REGISTRATION</span>
+                    <h2 data-i18n="form_title" class="text-lg sm:text-2xl font-extrabold font-cinzel gold-heading">अपना विवरण एवं समस्या दर्ज करें</h2>
                 </div>
 
                 <form id="enc-lead-form" onsubmit="submitEncyclopediaLead(event)" class="space-y-3 text-xs">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="block font-bold text-ink-900 mb-1">Name *</label>
-                            <input id="enc-name" type="text" required placeholder="पूरा नाम" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
+                            <label data-i18n="lbl_name" class="block font-bold text-ink-900 mb-1">Name *</label>
+                            <input id="enc-name" type="text" required data-i18n-placeholder="ph_name" placeholder="पूरा नाम" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
                         </div>
                         <div>
-                            <label class="block font-bold text-ink-900 mb-1">Mobile *</label>
-                            <input id="enc-mobile" type="tel" required placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
+                            <label data-i18n="lbl_mobile" class="block font-bold text-ink-900 mb-1">Mobile *</label>
+                            <input id="enc-mobile" type="tel" required data-i18n-placeholder="ph_mobile" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
                         </div>
                         <div>
-                            <label class="block font-bold text-ink-900 mb-1">Email *</label>
-                            <input id="enc-email" type="email" required placeholder="name@domain.com" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
+                            <label data-i18n="lbl_email" class="block font-bold text-ink-900 mb-1">Email *</label>
+                            <input id="enc-email" type="email" required data-i18n-placeholder="ph_email" placeholder="name@domain.com" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-bold text-ink-900 mb-1">DOB (जन्म तिथि — Calendar) *</label>
+                            <label data-i18n="lbl_dob" class="block font-bold text-ink-900 mb-1">DOB (जन्म तिथि — Calendar) *</label>
                             <input id="enc-dob" type="date" required class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
                         </div>
                         <div>
-                            <label class="block font-bold text-ink-900 mb-1">DOT / Time (जन्म समय — Time)</label>
+                            <label data-i18n="lbl_dot" class="block font-bold text-ink-900 mb-1">DOT / Time (जन्म समय — Time)</label>
                             <input id="enc-dot" type="time" step="1" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="block font-bold text-ink-900 mb-1">Place *</label>
-                            <input id="enc-place" type="text" required placeholder="शहर / नगर" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
+                            <label data-i18n="lbl_place" class="block font-bold text-ink-900 mb-1">Place *</label>
+                            <input id="enc-place" type="text" required data-i18n-placeholder="ph_place" placeholder="शहर / नगर" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
                         </div>
                         <div>
-                            <label class="block font-bold text-ink-900 mb-1">State *</label>
-                            <input id="enc-state" type="text" required placeholder="राज्य" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
+                            <label data-i18n="lbl_state" class="block font-bold text-ink-900 mb-1">State *</label>
+                            <input id="enc-state" type="text" required data-i18n-placeholder="ph_state" placeholder="राज्य" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
                         </div>
                         <div>
-                            <label class="block font-bold text-ink-900 mb-1">Country *</label>
+                            <label data-i18n="lbl_country" class="block font-bold text-ink-900 mb-1">Country *</label>
                             <input id="enc-country" type="text" required value="India" class="w-full px-3 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block font-bold text-ink-900 mb-1">Problem / Service *</label>
+                        <label data-i18n="lbl_problem" class="block font-bold text-ink-900 mb-1">Problem / Service *</label>
                         <select id="enc-problem" class="w-full px-3 py-2.5 rounded-xl bg-white border border-gold-500/40 text-ink-900 font-bold">
                             <option value="Anushthan|0">Anushthan</option>
                             <option value="Brahmastra Vidhan|500000">Brahmastra Vidhan</option>
@@ -251,24 +251,24 @@
                     </div>
 
                     <div>
-                        <label class="block font-bold text-ink-900 mb-1">Explain about your query / concern *</label>
-                        <textarea id="enc-query" rows="3" required placeholder="अपनी समस्या या प्रश्न विस्तार से लिखें..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900"></textarea>
+                        <label data-i18n="lbl_query" class="block font-bold text-ink-900 mb-1">Explain about your query / concern *</label>
+                        <textarea id="enc-query" rows="3" required data-i18n-placeholder="ph_query" placeholder="अपनी समस्या या प्रश्न विस्तार से लिखें..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-gold-500/35 text-ink-900"></textarea>
                     </div>
 
                     <div id="enc-status" class="hidden text-xs font-bold rounded-xl p-3"></div>
 
-                    <button id="enc-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 hover:from-gold-500 hover:to-gold-400 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-md">
-                        Submit Request →
+                    <button id="enc-submit-btn" data-i18n="btn_submit" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 hover:from-gold-500 hover:to-gold-400 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-md">
+                        संकल्प सहित परामर्श अनुरोध भेजें
                     </button>
                 </form>
             </div>
         </section>
-
+        
         <!-- 13 MAIN CATEGORIES (A–M) -->
         <section id="categories-a-m" class="space-y-5">
             <div>
-                <span class="text-[11px] font-mono uppercase tracking-widest text-gold-600 font-bold">MAIN CATEGORIES (A–M)</span>
-                <h2 class="text-xl sm:text-3xl font-extrabold font-cinzel gold-heading mt-1">श्रेणी चुनें (A से M तक)</h2>
+                <span data-i18n="cat_sub" class="text-[11px] font-mono uppercase tracking-widest text-gold-600 font-bold">MAIN CATEGORIES (A–M)</span>
+                <h2 data-i18n="cat_title" class="text-xl sm:text-3xl font-extrabold font-cinzel gold-heading mt-1">श्रेणी चुनें (A से M तक)</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
