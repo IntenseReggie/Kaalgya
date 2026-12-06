@@ -152,12 +152,15 @@
             </a>
 
             <div class="flex items-center gap-2">
-                <a href="#categories-a-m" class="hidden sm:inline-block text-xs font-bold text-ink-700 hover:text-gold-600 px-3.5 py-2 rounded-xl border border-gold-500/30 bg-white">
+                <a href="#categories-a-m" data-i18n="nav_categories" class="hidden sm:inline-block text-xs font-bold text-ink-700 hover:text-gold-600 px-3.5 py-2 rounded-xl border border-gold-500/30 bg-white">
                     KAALGYA OCCULT ENCYCLOPEDIA
                 </a>
-                <a href="#enc-lead-section" class="text-xs font-extrabold text-white px-4 py-2 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 shadow-sm">
+                <a href="#enc-lead-section" data-i18n="nav_form" class="text-xs font-extrabold text-white px-4 py-2 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 shadow-sm">
                     परामर्श / संकल्प फॉर्म ↓
                 </a>
+                <button type="button" id="kaalgya-lang-btn" onclick="toggleKaalgyaLang()" class="text-xs font-extrabold px-3 py-2 rounded-xl border border-gold-500/40 bg-ivory-100 text-ink-900 hover:bg-gold-500/15 cursor-pointer">
+                    हिन्दी | EN
+                </button>
             </div>
         </div>
     </header>
@@ -3506,19 +3509,21 @@
                 if (data.status !== "success") throw new Error(data.message || "Failed");
 
                 const finalId = generatedId;
+                const isEn = typeof currentKaalgyaLang !== "undefined" && currentKaalgyaLang === "en";
                 const waText = encodeURIComponent(
-                    "नमस्ते KAALGYA, मेरा विवरण दर्ज हो गया है।\n" +
-                    "ID: " + finalId + "\n" +
-                    "नाम: " + clientName + "\n" +
-                    "सेवा/विषय: " + problemTitle + "\n" +
-                    "कृपया Direct Consultation Appointment के लिए मार्गदर्शन दें।"
+                    isEn
+                        ? ("Namaste KAALGYA, my details have been recorded.\nID: " + finalId + "\nName: " + clientName + "\nTopic: " + problemTitle + "\nPlease guide me for a Direct Consultation Appointment.")
+                        : ("नमस्ते KAALGYA, मेरा विवरण दर्ज हो गया है।\nID: " + finalId + "\nनाम: " + clientName + "\nसेवा/विषय: " + problemTitle + "\nकृपया Direct Consultation Appointment के लिए मार्गदर्शन दें।")
                 );
                 const waUrl = "https://wa.me/919506795756?text=" + waText;
 
                 statusEl.className = "text-xs font-bold rounded-xl p-3.5 bg-emerald-50 border border-emerald-500/40 text-emerald-950 space-y-2.5";
-                statusEl.innerHTML =
-                    "<div>✓ आपका विवरण सुरक्षित दर्ज हो गया है (<strong>ID: " + finalId + "</strong>)। आपसे शीघ्र संपर्क किया जाएगा — या आप इस <strong>ID</strong> को <strong>WhatsApp</strong> पर साझा करके <strong>Direct Consultation Appointment</strong> भी बुक कर सकते हैं।</div>" +
-                    "<div><a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-[11px]\">WhatsApp पर ID साझा करके Appointment बुक करें →</a></div>";
+                statusEl.innerHTML = isEn
+                    ? ("<div>✓ Your details are safely recorded (<strong>ID: " + finalId + "</strong>). We will contact you shortly — or you can share this <strong>ID</strong> on <strong>WhatsApp</strong> to book a <strong>Direct Consultation Appointment</strong>.</div>" +
+                       "<div><a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-[11px]\">Share ID on WhatsApp & Book Appointment →</a></div>")
+                    : ("<div>✓ आपका विवरण सुरक्षित दर्ज हो गया है (<strong>ID: " + finalId + "</strong>)। आपसे शीघ्र संपर्क किया जाएगा — या आप इस <strong>ID</strong> को <strong>WhatsApp</strong> पर साझा करके <strong>Direct Consultation Appointment</strong> भी बुक कर सकते हैं।</div>" +
+                       "<div><a href=\"" + waUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-[11px]\">WhatsApp पर ID साझा करके Appointment बुक करें →</a></div>");
+
                 document.getElementById("enc-lead-form").reset();
             } catch (err) {
                 statusEl.className = "text-xs font-bold rounded-xl p-3 bg-amber-100 border border-amber-500/40 text-amber-900";
@@ -3528,6 +3533,66 @@
                 btn.innerText = orig;
             }
         }
+        
+        let currentKaalgyaLang = localStorage.getItem("kaalgya_lang") || "hi";
+
+        const KAALGYA_PAGE_TEXT = {
+            hi: {
+                nav_categories: "KAALGYA OCCULT ENCYCLOPEDIA",
+                nav_form: "परामर्श / संकल्प फॉर्म ↓",
+                lang_btn: "हिन्दी | EN",
+                btn_submit: "संकल्प सहित परामर्श अनुरोध भेजें",
+                footer_links: "त्वरित लिंक",
+                footer_contact: "संपर्क एवं परामर्श",
+                footer_rights: "© 2026 KAALGYA Occult Encyclopedia. सर्वाधिकार सुरक्षित।"
+            },
+            en: {
+                nav_categories: "KAALGYA OCCULT ENCYCLOPEDIA",
+                nav_form: "Consultation & Sankalp Form ↓",
+                lang_btn: "EN | हिन्दी",
+                btn_submit: "Submit Consultation & Sankalp Request",
+                footer_links: "Quick Links",
+                footer_contact: "Contact & Consultation",
+                footer_rights: "© 2026 KAALGYA Occult Encyclopedia. All rights reserved."
+            }
+        };
+
+        function applyKaalgyaLang(lang) {
+            currentKaalgyaLang = lang === "en" ? "en" : "hi";
+            localStorage.setItem("kaalgya_lang", currentKaalgyaLang);
+            document.documentElement.lang = currentKaalgyaLang;
+
+            const dict = KAALGYA_PAGE_TEXT[currentKaalgyaLang];
+
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict && dict[key]) {
+                    el.innerText = dict[key];
+                }
+            });
+
+            // One-click conversion for all Question-Answer elements with data-hi & data-en
+            document.querySelectorAll("[data-hi][data-en]").forEach((el) => {
+                const nextText = el.getAttribute(currentKaalgyaLang === "en" ? "data-en" : "data-hi");
+                if (nextText) {
+                    el.innerText = nextText;
+                }
+            });
+
+            const langBtn = document.getElementById("kaalgya-lang-btn");
+            if (langBtn && dict) {
+                langBtn.innerText = dict.lang_btn;
+            }
+        }
+
+        function toggleKaalgyaLang() {
+            applyKaalgyaLang(currentKaalgyaLang === "hi" ? "en" : "hi");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            applyKaalgyaLang(currentKaalgyaLang);
+        });
+        
     </script>
 
     <!-- KAALGYA FOOTER -->
