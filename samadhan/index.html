@@ -3541,7 +3541,29 @@
                 nav_categories: "KAALGYA OCCULT ENCYCLOPEDIA",
                 nav_form: "परामर्श / संकल्प फॉर्म ↓",
                 lang_btn: "हिन्दी | EN",
+                hero_badge: "15+ वर्षों का गहन अनुभव • 5,000+ कुंडली विश्लेषण",
+                hero_desc: "जहाँ अनुमान और भय का व्यापार नहीं, बल्कि शास्त्रीय विवेक, ग्रह-गणित, वास्तु संतुलन और स्पष्ट उत्तर मिलते हैं। नीचे A से M तक किसी भी श्रेणी पर क्लिक करके उत्तर पढ़ें या दाईं ओर अपना विवरण दर्ज करें।",
+                form_sub: "CONSULTATION & SAMADHAN REGISTRATION",
+                form_title: "अपना विवरण एवं समस्या दर्ज करें",
+                lbl_name: "Name *",
+                lbl_mobile: "Mobile *",
+                lbl_email: "Email *",
+                lbl_dob: "DOB (जन्म तिथि — Calendar) *",
+                lbl_dot: "DOT / Time (जन्म समय — Time)",
+                lbl_place: "Place *",
+                lbl_state: "State *",
+                lbl_country: "Country *",
+                lbl_problem: "Problem / Service *",
+                lbl_query: "Explain about your query / concern *",
+                ph_name: "पूरा नाम",
+                ph_mobile: "10-digit mobile",
+                ph_email: "name@domain.com",
+                ph_place: "शहर / नगर",
+                ph_state: "राज्य",
+                ph_query: "अपनी समस्या या प्रश्न विस्तार से लिखें...",
                 btn_submit: "संकल्प सहित परामर्श अनुरोध भेजें",
+                cat_sub: "MAIN CATEGORIES (A–M)",
+                cat_title: "श्रेणी चुनें (A से M तक)",
                 footer_links: "त्वरित लिंक",
                 footer_contact: "संपर्क एवं परामर्श",
                 footer_rights: "© 2026 KAALGYA Occult Encyclopedia. सर्वाधिकार सुरक्षित।"
@@ -3550,7 +3572,29 @@
                 nav_categories: "KAALGYA OCCULT ENCYCLOPEDIA",
                 nav_form: "Consultation & Sankalp Form ↓",
                 lang_btn: "EN | हिन्दी",
+                hero_badge: "15+ Years Experience • 5,000+ Charts Analyzed",
+                hero_desc: "Where there is no guesswork or fear-mongering, only classical wisdom, planetary calculation, Vastu balance, and clear answers. Click any category A to M below or submit your details on the right.",
+                form_sub: "CONSULTATION & SAMADHAN REGISTRATION",
+                form_title: "Submit Your Details & Concern",
+                lbl_name: "Name *",
+                lbl_mobile: "Mobile *",
+                lbl_email: "Email *",
+                lbl_dob: "DOB (Date of Birth — Calendar) *",
+                lbl_dot: "DOT / Time (Time of Birth — Time)",
+                lbl_place: "Place *",
+                lbl_state: "State *",
+                lbl_country: "Country *",
+                lbl_problem: "Problem / Service *",
+                lbl_query: "Explain about your query / concern *",
+                ph_name: "Full Name",
+                ph_mobile: "10-digit mobile",
+                ph_email: "name@domain.com",
+                ph_place: "City / Town",
+                ph_state: "State",
+                ph_query: "Describe your query or concern in detail...",
                 btn_submit: "Submit Consultation & Sankalp Request",
+                cat_sub: "MAIN CATEGORIES (A–M)",
+                cat_title: "Select Category (A to M)",
                 footer_links: "Quick Links",
                 footer_contact: "Contact & Consultation",
                 footer_rights: "© 2026 KAALGYA Occult Encyclopedia. All rights reserved."
@@ -3571,7 +3615,13 @@
                 }
             });
 
-            // One-click conversion for all Question-Answer elements with data-hi & data-en
+            document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (dict && dict[key]) {
+                    el.setAttribute("placeholder", dict[key]);
+                }
+            });
+
             document.querySelectorAll("[data-hi][data-en]").forEach((el) => {
                 const nextText = el.getAttribute(currentKaalgyaLang === "en" ? "data-en" : "data-hi");
                 if (nextText) {
@@ -3592,6 +3642,7 @@
         document.addEventListener("DOMContentLoaded", () => {
             applyKaalgyaLang(currentKaalgyaLang);
         });
+        
         
     </script>
 
