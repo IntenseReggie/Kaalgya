@@ -492,5 +492,38 @@
                 }
             }
         </script>
-    </body>
+
+    <!-- KAALGYA COOKIE CONSENT BANNER -->
+    <div id="kg-cookie-banner" class="fixed bottom-24 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-[9990] hidden rounded-2xl border border-amber-500/40 bg-[#0B0D14]/95 backdrop-blur-md p-4 text-xs text-gray-200 shadow-2xl">
+        <div class="space-y-3">
+            <p class="leading-relaxed text-gray-300">
+                <strong class="text-amber-300">कुकी सूचना:</strong> बेहतर अनुभव, पंचांग/समाधान लोडिंग और ट्रैफिक विश्लेषण के लिए इस वेबसाइट पर आवश्यक कुकीज़ व एनालिटिक्स का उपयोग होता है।
+            </p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button type="button" onclick="openPolicyModal('privacy')" class="px-3 py-1.5 rounded-lg border border-amber-500/40 text-amber-200 hover:bg-amber-500/10 font-semibold cursor-pointer">
+                    Privacy Policy
+                </button>
+                <button type="button" onclick="acceptKgCookies()" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-extrabold cursor-pointer">
+                    स्वीकार करें
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function initKgCookieBanner() {
+            const banner = document.getElementById("kg-cookie-banner");
+            if (!banner) return;
+            if (!localStorage.getItem("kaalgya_cookie_accepted_2026")) {
+                banner.classList.remove("hidden");
+            }
+        })();
+
+        function acceptKgCookies() {
+            localStorage.setItem("kaalgya_cookie_accepted_2026", "true");
+            const banner = document.getElementById("kg-cookie-banner");
+            if (banner) banner.classList.add("hidden");
+        }
+    </script>
+</body>
 </html>
