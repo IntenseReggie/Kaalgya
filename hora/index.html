@@ -526,13 +526,13 @@
         }
     </script>
 
-    <!-- KAALGYA SMART CONSULTATION MODAL (HORA PAGE - BILINGUAL) -->
+<!-- KAALGYA SMART CONSULTATION MODAL (HORA PAGE - BILINGUAL) -->
     <div id="kg-hora-booking-modal" class="fixed inset-0 z-[9998] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
         <div class="max-w-lg w-full rounded-3xl border border-gold-500/40 bg-[#0B0D14] p-6 sm:p-7 text-gray-200 space-y-4 relative shadow-2xl max-h-[90vh] overflow-y-auto">
             <button type="button" onclick="closeHoraBookingModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-[#121520] border border-gold-500/40 text-gold-300 hover:text-white flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold">×</button>
 
             <div>
-                <div id="kg-hb-badge" class="text-[10px] font-mono uppercase tracking-widest text-amber-400">KAALGYA • CONSULTATION</div>
+                <div id="kg-hb-badge" class="text-[10px] font-mono uppercase tracking-widest text-amber-400">KAALGYA • परामर्श</div>
                 <h3 id="kg-hb-heading" class="text-xl font-bold font-cinzel text-gold-300 mt-1">परामर्श मार्गदर्शन अनुरोध</h3>
                 <p id="kg-hb-subtext" class="text-xs text-gray-400 mt-1">अपना विवरण दर्ज करें — हमारी टीम शीघ्र संपर्क करेगी।</p>
             </div>
@@ -574,24 +574,19 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label id="lbl-hb-place" for="kg-hb-place" class="block text-gold-200 font-semibold mb-1">Place (जन्म / स्थान)</label>
+                        <label id="lbl-hb-place" for="kg-hb-place" class="block text-gold-200 font-semibold mb-1">Place (स्थान)</label>
                         <input id="kg-hb-place" name="place" type="text" placeholder="शहर / कस्बा" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
                     </div>
                     <div>
                         <label id="lbl-hb-state" for="kg-hb-state" class="block text-gold-200 font-semibold mb-1">State (राज्य)</label>
                         <input id="kg-hb-state" name="state" type="text" placeholder="राज्य का नाम" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
                     </div>
-                </div>
-
-                <div>
-                    <label id="lbl-hb-detail-type" for="kg-hb-detail-type" class="block text-gold-200 font-semibold mb-1">संक्षिप्त विवरण प्रकार *</label>
-                    <select id="kg-hb-detail-type" name="detailType" required class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
-                        <option id="opt-hb-explanation" value="Explanation">Explanation (व्याख्या / स्पष्टीकरण)</option>
-                        <option id="opt-hb-problem" value="Problem">Problem (समस्या)</option>
-                        <option id="opt-hb-query" value="Query">Query (प्रश्न / जिज्ञासा)</option>
-                    </select>
+                    <div>
+                        <label id="lbl-hb-country" for="kg-hb-country" class="block text-gold-200 font-semibold mb-1">Country (देश) *</label>
+                        <input id="kg-hb-country" name="country" type="text" required value="India" placeholder="देश का नाम" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
                 </div>
 
                 <div>
@@ -643,10 +638,8 @@
             document.getElementById("lbl-hb-state").innerText = hi ? "State (राज्य)" : "State";
             document.getElementById("kg-hb-state").placeholder = hi ? "राज्य का नाम" : "State name";
 
-            document.getElementById("lbl-hb-detail-type").innerText = hi ? "संक्षिप्त विवरण प्रकार *" : "Brief Summary Type *";
-            document.getElementById("opt-hb-explanation").innerText = hi ? "Explanation (व्याख्या)" : "Explanation";
-            document.getElementById("opt-hb-problem").innerText = hi ? "Problem (समस्या)" : "Problem";
-            document.getElementById("opt-hb-query").innerText = hi ? "Query (प्रश्न)" : "Query";
+            document.getElementById("lbl-hb-country").innerText = hi ? "Country (देश) *" : "Country *";
+            document.getElementById("kg-hb-country").placeholder = hi ? "देश का नाम" : "Country name";
 
             document.getElementById("lbl-hb-notes").innerText = hi ? "संक्षिप्त विवरण *" : "Brief Details *";
             document.getElementById("kg-hb-notes").placeholder = hi
@@ -704,7 +697,7 @@
                 tob: document.getElementById("kg-hb-tob")?.value || "",
                 place: document.getElementById("kg-hb-place")?.value.trim() || "",
                 state: document.getElementById("kg-hb-state")?.value.trim() || "",
-                detailType: document.getElementById("kg-hb-detail-type")?.value || "",
+                country: document.getElementById("kg-hb-country")?.value.trim() || "India",
                 notes: document.getElementById("kg-hb-notes")?.value.trim() || ""
             };
 
@@ -721,6 +714,9 @@
                     ? "✓ आपका विवरण दर्ज हो गया है। शीघ्र ही संपर्क किया जाएगा।"
                     : "✓ Your request has been recorded. Our team will contact you shortly.";
                 form.reset();
+                if (document.getElementById("kg-hb-country")) {
+                    document.getElementById("kg-hb-country").value = "India";
+                }
                 setTimeout(() => closeHoraBookingModal(), 1400);
             } catch (err) {
                 statusEl.className = "text-xs font-semibold rounded-xl p-2.5 bg-amber-500/15 border border-amber-500/40 text-amber-300";
