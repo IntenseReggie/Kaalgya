@@ -91,9 +91,9 @@
                 <a href="https://kaalgya.com/" id="top-return-btn" class="px-3.5 py-2 rounded-xl border border-gold-500/50 bg-obsidian-900 text-gold-300 text-xs font-bold hover:border-gold-400 hover:text-white transition-colors">
                     ← मुख्य पृष्ठ
                 </a>
-                <a href="https://forms.gle/TqZrbxcDQFmxy6iH9" target="_blank" rel="noopener noreferrer" id="top-consult-btn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-xs uppercase">
+                <button type="button" onclick="openHoraBookingModal()" id="top-consult-btn" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-xs uppercase cursor-pointer">
                     परामर्श लें
-                </a>
+                </button>
             </div>
         </div>
     </header>
@@ -523,6 +523,128 @@
             localStorage.setItem("kaalgya_cookie_accepted_2026", "true");
             const banner = document.getElementById("kg-cookie-banner");
             if (banner) banner.classList.add("hidden");
+        }
+    </script>
+    <!-- KAALGYA SMART CONSULTATION MODAL (HORA PAGE) -->
+    <div id="kg-hora-booking-modal" class="fixed inset-0 z-[9998] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="max-w-lg w-full rounded-3xl border border-gold-500/40 bg-[#0B0D14] p-6 sm:p-7 text-gray-200 space-y-4 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeHoraBookingModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-[#121520] border border-gold-500/40 text-gold-300 hover:text-white flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold">×</button>
+
+            <div>
+                <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400">KAALGYA • CONSULTATION & HORA</div>
+                <h3 class="text-xl font-bold font-cinzel text-gold-300 mt-1">परामर्श / होरा मार्गदर्शन अनुरोध</h3>
+                <p class="text-xs text-gray-400 mt-1">अपना विवरण दर्ज करें — हमारी टीम शीघ्र संपर्क करेगी।</p>
+            </div>
+
+            <form id="kg-hora-booking-form" onsubmit="submitHoraBooking(event)" class="space-y-3 text-xs">
+                <div>
+                    <label for="kg-hb-name" class="block text-gold-200 font-semibold mb-1">पूरा नाम *</label>
+                    <input id="kg-hb-name" name="name" type="text" required placeholder="अपना नाम लिखें" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="kg-hb-phone" class="block text-gold-200 font-semibold mb-1">मोबाइल / WhatsApp *</label>
+                        <input id="kg-hb-phone" name="phone" type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label for="kg-hb-email" class="block text-gold-200 font-semibold mb-1">ईमेल (वैकल्पिक)</label>
+                        <input id="kg-hb-email" name="email" type="email" placeholder="name@example.com" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="kg-hb-topic" class="block text-gold-200 font-semibold mb-1">विषय / सेवा *</label>
+                    <select id="kg-hb-topic" name="topic" required class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                        <option value="24 Hora & Muhurat Guidance">24 होरा व शुभ-अशुभ मुहूर्त मार्गदर्शन</option>
+                        <option value="Kundali & Vedic Consultation">कुंडली एवं वैदिक परामर्श</option>
+                        <option value="Vastu Shastra">वास्तु परामर्श</option>
+                        <option value="Anushthan & Sankalp">अनुष्ठान एवं संकल्प</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="kg-hb-notes" class="block text-gold-200 font-semibold mb-1">जन्म विवरण या प्रश्न / संक्षिप्त विवरण</label>
+                    <textarea id="kg-hb-notes" name="notes" rows="3" placeholder="जन्म तिथि, समय, स्थान या अपना प्रश्न लिखें..." class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400"></textarea>
+                </div>
+
+                <div id="kg-hora-form-status" class="hidden"></div>
+
+                <div class="pt-1 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeHoraBookingModal()" class="px-4 py-2.5 rounded-xl border border-gold-500/30 text-gray-300 hover:text-white font-semibold cursor-pointer">
+                        रद्द करें
+                    </button>
+                    <button id="kg-hora-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold uppercase cursor-pointer">
+                        अनुरोध भेजें
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openHoraBookingModal() {
+            const modal = document.getElementById("kg-hora-booking-modal");
+            const statusEl = document.getElementById("kg-hora-form-status");
+            if (statusEl) {
+                statusEl.className = "hidden";
+                statusEl.innerText = "";
+            }
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+        }
+
+        function closeHoraBookingModal() {
+            const modal = document.getElementById("kg-hora-booking-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        async function submitHoraBooking(event) {
+            event.preventDefault();
+            const form = document.getElementById("kg-hora-booking-form");
+            const statusEl = document.getElementById("kg-hora-form-status");
+            const submitBtn = document.getElementById("kg-hora-submit-btn");
+            if (!form || !statusEl || !submitBtn) return;
+
+            const origText = submitBtn.innerText;
+            submitBtn.disabled = true;
+            submitBtn.innerText = "भेजा जा रहा है...";
+
+            const payload = {
+                source: "hora_page",
+                pageUrl: window.location.href,
+                horaDate: document.getElementById("horaDatePicker")?.value || "",
+                name: document.getElementById("kg-hb-name")?.value.trim() || "",
+                phone: document.getElementById("kg-hb-phone")?.value.trim() || "",
+                email: document.getElementById("kg-hb-email")?.value.trim() || "",
+                topic: document.getElementById("kg-hb-topic")?.value || "",
+                notes: document.getElementById("kg-hb-notes")?.value.trim() || ""
+            };
+
+            try {
+                await fetch(KAALGYA_BACKEND_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                statusEl.className = "text-xs font-semibold rounded-xl p-2.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+                statusEl.innerText = "✓ आपका विवरण दर्ज हो गया है। शीघ्र ही संपर्क किया जाएगा।";
+                form.reset();
+                setTimeout(() => closeHoraBookingModal(), 1400);
+            } catch (err) {
+                statusEl.className = "text-xs font-semibold rounded-xl p-2.5 bg-amber-500/15 border border-amber-500/40 text-amber-300";
+                statusEl.innerText = "नेटवर्क त्रुटि — कृपया व्हाट्सएप (+91 95067 95756) या ईमेल (kaalgya@gmail.com) से संपर्क करें।";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = origText;
+            }
         }
     </script>
 </body>
