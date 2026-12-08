@@ -319,6 +319,10 @@
             cursor: pointer;
         }
     </style>
+    
+    <!-- KAALGYA Favicon -->
+    <link rel="icon" type="image/jpeg" href="https://kaalgya.com/guruji.jpg">
+    <link rel="apple-touch-icon" href="https://kaalgya.com/guruji.jpg">
 </head>
 <body class="selection:bg-gold-500 selection:text-black pb-24 md:pb-0 celestial-pattern-bg">
 
@@ -1356,6 +1360,11 @@
             <div class="text-gray-300 font-sans leading-relaxed pt-2 border-t border-gold-500/20 w-full" data-i18n="footerText">
                 © 2026 KAALGYA. सर्वाधिकार सुरक्षित। 15 वर्षों की प्रामाणिक वैदिक परंपरा।<br>
                 Email: <strong>kaalgya@gmail.com</strong> | WhatsApp: <strong>+91 95067 95756</strong>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-semibold text-gold-300 pt-2">
+                <button type="button" onclick="openPolicyModal('privacy')" class="hover:underline cursor-pointer">Privacy Policy</button>
+                <span>•</span>
+                <button type="button" onclick="openPolicyModal('terms')" class="hover:underline cursor-pointer">Terms & Conditions</button>
             </div>
         </div>
     </footer>
@@ -3021,6 +3030,51 @@
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerText = origText;
+            }
+        }
+    </script>
+
+    <!-- PRIVACY & TERMS MODAL -->
+    <div id="kaalgya-policy-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="max-w-xl w-full rounded-3xl border border-gold-500/40 bg-[#0B0D14] p-6 sm:p-8 text-gray-200 space-y-4 relative shadow-2xl">
+            <button type="button" onclick="closePolicyModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-[#121520] border border-gold-500/40 text-gold-300 hover:text-white flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold">×</button>
+            <h3 id="kg-policy-title" class="text-xl font-bold font-cinzel text-gold-300 pr-8">Privacy Policy</h3>
+            <div id="kg-policy-body" class="text-xs sm:text-sm leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto pr-1 text-gray-300"></div>
+        </div>
+    </div>
+
+    <script>
+        function openPolicyModal(type) {
+            const modal = document.getElementById("kaalgya-policy-modal");
+            const title = document.getElementById("kg-policy-title");
+            const body = document.getElementById("kg-policy-body");
+            if (!modal || !title || !body) return;
+
+            if (type === "terms") {
+                title.innerText = "Terms & Conditions — KAALGYA";
+                body.innerHTML = `
+                    <p>KAALGYA पर उपलब्ध ज्योतिषीय विश्लेषण, पंचांग गणना, वास्तु परामर्श एवं अनुष्ठान संबंधी मार्गदर्शन पारंपरिक शास्त्रीय अध्ययन और परामर्श के उद्देश्य से प्रदान किया जाता है।</p>
+                    <p>यह किसी चिकित्सकीय, कानूनी या वित्तीय निवेश की गारंटी का विकल्प नहीं है; महत्वपूर्ण निर्णयों में व्यक्तिगत विवेक और संबंधित विशेषज्ञों की सलाह आवश्यक है।</p>
+                    <p>संपर्क: <strong>kaalgya@gmail.com</strong> | WhatsApp: <strong>+91 95067 95756</strong></p>
+                `;
+            } else {
+                title.innerText = "Privacy Policy — KAALGYA";
+                body.innerHTML = `
+                    <p>परामर्श या संकल्प फॉर्म में आपके द्वारा दी गई जानकारी (जैसे नाम, मोबाइल नंबर, ईमेल, जन्म विवरण या वास्तु स्थान) का उपयोग केवल आपसे संपर्क करने और आपके अनुरोध को समझने के लिए किया जाता है।</p>
+                    <p>आपका व्यक्तिगत विवरण किसी तीसरे पक्ष को बेचा नहीं जाता। वेबसाइट पर ट्रैफिक व अनुभव सुधारने के लिए Google Analytics और Microsoft Clarity जैसे टूल्स का उपयोग हो सकता है।</p>
+                    <p>संपर्क: <strong>kaalgya@gmail.com</strong> | WhatsApp: <strong>+91 95067 95756</strong></p>
+                `;
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closePolicyModal() {
+            const modal = document.getElementById("kaalgya-policy-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
             }
         }
     </script>
