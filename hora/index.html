@@ -189,14 +189,20 @@
 
     <!-- YEARLY PANCHAK & MOOL DIRECTORY MODAL -->
     <div id="kg-yearly-events-modal" class="fixed inset-0 z-[9997] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-        <div class="max-w-2xl w-full rounded-3xl border border-gold-500/40 bg-[#0B0D14] p-6 sm:p-7 text-gray-200 space-y-4 relative shadow-2xl max-h-[88vh] overflow-y-auto">
+        <div class="max-w-2xl w-full rounded-3xl border border-gold-500/40 bg-[#0B0D14] p-6 sm:p-7 text-gray-200 space-y-4 relative shadow-2xl max-h-[88vh] overflow-y-auto flex flex-col">
             <button type="button" onclick="closeYearlyEventsModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-[#121520] border border-gold-500/40 text-gold-300 hover:text-white flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold">×</button>
             <div>
                 <div id="kg-ye-badge" class="text-[10px] font-mono uppercase tracking-widest text-amber-400">KAALGYA • ANNUAL SCHEDULE</div>
-                <h3 id="kg-ye-title" class="text-xl font-bold font-cinzel text-gold-300 mt-1">वार्षिक सूची</h3>
-                <p id="kg-ye-sub" class="text-xs text-gray-400 mt-1">किसी भी तिथि पर क्लिक करके उस दिन का विस्तृत शुभ/अशुभ नियम देखें।</p>
+                <h3 id="kg-ye-title" class="text-xl font-bold font-cinzel text-gold-300 mt-1 pr-8">वार्षिक सूची</h3>
+                <p id="kg-ye-sub" class="text-xs text-gray-400 mt-1">किसी भी इवेंट/तिथि पर क्लिक करें — उस अवधि का पूरा शुभ/अशुभ विवरण खुल जाएगा।</p>
             </div>
-            <div id="kg-ye-list" class="space-y-2.5 text-xs">लोड हो रहा है...</div>
+            <div id="kg-ye-list" class="space-y-2.5 text-xs overflow-y-auto pr-1 flex-1">लोड हो रहा है...</div>
+            <div class="pt-3 border-t border-gold-500/20 flex items-center justify-between gap-3 sticky bottom-0 bg-[#0B0D14]">
+                <span id="kg-ye-bottom-hint" class="text-[11px] text-gray-400">किसी इवेंट पर क्लिक करें या पृष्ठ पर लौटें।</span>
+                <button id="kg-ye-bottom-return-btn" type="button" onclick="closeYearlyEventsModal()" class="px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-xs uppercase cursor-pointer">
+                    ← वापस लौटें
+                </button>
+            </div>
         </div>
     </div>
 
@@ -315,6 +321,15 @@
             }
             const raw = `${pInfo?.typeNameEn || ""} ${pInfo?.typeNameHi || ""} ${pInfo?.labelEn || ""} ${pInfo?.labelHi || ""}`.toLowerCase();
             return raw.includes("raj") || raw.includes("राज");
+        }
+
+        function formatShortMonthDay(dtStr) {
+            if (!dtStr) return "--";
+            const parts = String(dtStr).trim().split(/\s+/);
+            if (parts.length >= 2) {
+                return `${parts[0]} ${parts[1]}`;
+            }
+            return dtStr;
         }
 
         function buildPanchakCardHtml(pInfo, selDateVal) {
@@ -510,6 +525,8 @@
             const title = document.getElementById("kg-ye-title");
             const sub = document.getElementById("kg-ye-sub");
             const listEl = document.getElementById("kg-ye-list");
+            const retBtn = document.getElementById("kg-ye-bottom-return-btn");
+            const hintEl = document.getElementById("kg-ye-bottom-hint");
             if (!modal || !listEl) return;
 
             const selDateVal = document.getElementById("horaDatePicker")?.value || cachedHoraData?.requestedDate || "2026-12-11";
@@ -523,8 +540,16 @@
             }
             if (sub) {
                 sub.innerText = isHoraHindi
-                    ? "किसी भी तिथि पर क्लिक करें — उस तिथि का पूरा शुभ/अशुभ विवरण खुल जाएगा।"
-                    : "Click any date — its complete guidance and window will load automatically.";
+                    ? "किसी भी इवेंट पर क्लिक करें — उस अवधि के सभी शुभ/अशुभ नियम व समय खुल जाएंगे।"
+                    : "Click any event — its full timing, opportunity/warning status, and rules will open.";
+            }
+            if (hintEl) {
+                hintEl.innerText = isHoraHindi
+                    ? "पूरी जानकारी देखने के लिए किसी इवेंट पर क्लिक करें या नीचे से लौटें।"
+                    : "Click an event for full details or return below.";
+            }
+            if (retBtn) {
+                retBtn.innerText = isHoraHindi ? "← वापस लौटें" : "← Return";
             }
             listEl.innerHTML = `<div class="text-center py-6 text-gold-300">${isHoraHindi ? "वार्षिक गणना तैयार हो रही है..." : "Preparing annual schedule..."}</div>`;
 
@@ -558,15 +583,14 @@
                         const tagClass = opp
                             ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/50"
                             : "bg-rose-500/20 text-rose-300 border-rose-400/50";
-                        const tagTxt = opp
-                            ? (isHoraHindi ? "OPPORTUNITY" : "OPPORTUNITY")
-                            : (isHoraHindi ? "WARNING" : "WARNING");
+                        const tagTxt = opp ? "OPPORTUNITY" : "WARNING";
                         const pTitle = isHoraHindi ? ev.typeNameHi : ev.typeNameEn;
+                        const spanShort = `${formatShortMonthDay(ev.startTime)} – ${formatShortMonthDay(ev.endTime)}`;
                         return `
                             <button type="button" onclick="selectDateFromYearlyModal('${ev.date}')" class="w-full text-left p-3.5 rounded-2xl bg-obsidian-950 hover:bg-obsidian-900 border border-gold-500/25 hover:border-gold-400 transition-all cursor-pointer flex flex-wrap items-center justify-between gap-2">
                                 <div class="space-y-1">
-                                    <div class="font-bold text-gold-200">${pTitle} • <span class="font-mono text-amber-300">${ev.date}</span></div>
-                                    <div class="text-[11px] text-gray-400 font-mono">${ev.startTime} → ${ev.endTime} (${ev.nakshatra})</div>
+                                    <div class="font-bold text-gold-200">${spanShort} • ${pTitle}</div>
+                                    <div class="text-[11px] text-amber-200/90 font-mono">${isHoraHindi ? "अवधि:" : "Duration:"} ${ev.startTime} → ${ev.endTime}</div>
                                 </div>
                                 <span class="px-2.5 py-1 rounded-full border text-[10px] font-extrabold ${tagClass}">${tagTxt}</span>
                             </button>
@@ -576,8 +600,8 @@
                         return `
                             <button type="button" onclick="selectDateFromYearlyModal('${ev.date}')" class="w-full text-left p-3.5 rounded-2xl bg-obsidian-950 hover:bg-obsidian-900 border border-purple-500/25 hover:border-purple-400 transition-all cursor-pointer flex flex-wrap items-center justify-between gap-2">
                                 <div class="space-y-1">
-                                    <div class="font-bold text-purple-200">${mTitle} • <span class="font-mono text-gold-300">${ev.date}</span></div>
-                                    <div class="text-[11px] text-gray-400 font-mono">${ev.startTime} → ${ev.endTime}</div>
+                                    <div class="font-bold text-purple-200">${ev.date} • ${mTitle}</div>
+                                    <div class="text-[11px] text-amber-200/90 font-mono">${isHoraHindi ? "अवधि:" : "Duration:"} ${ev.startTime} → ${ev.endTime}</div>
                                 </div>
                                 <span class="px-2.5 py-1 rounded-full border border-purple-400/40 bg-purple-500/15 text-purple-200 text-[10px] font-bold">${isHoraHindi ? "विवरण देखें" : "View Details"}</span>
                             </button>
