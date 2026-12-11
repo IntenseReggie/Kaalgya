@@ -450,75 +450,126 @@
             if (pmBox && (pInfo || mInfo)) {
                 const isOpp = isPanchakOpportunityType(pInfo);
                 const timingLine = getPanchakTimingLine(data, pInfo);
+
                 const pCardStyle = !pInfo?.active
                     ? "bg-obsidian-950/70 border-gold-500/25"
                     : (isOpp
-                        ? "bg-emerald-950/25 border-emerald-400/60 shadow-[0_0_20px_rgba(16,185,129,0.12)]"
-                        : "bg-rose-950/25 border-rose-500/60 shadow-[0_0_20px_rgba(244,63,94,0.12)]");
-                const pBadge = !pInfo?.active
-                    ? (isHoraHindi ? "सामान्य / निष्क्रिय" : "INACTIVE / NORMAL")
+                        ? "bg-emerald-950/30 border-emerald-400/70 shadow-[0_0_25px_rgba(16,185,129,0.16)]"
+                        : "bg-rose-950/30 border-rose-500/70 shadow-[0_0_25px_rgba(244,63,94,0.16)]");
+
+                const pBannerBoxClass = !pInfo?.active
+                    ? "bg-gold-500/10 border-gold-500/30 text-gold-200"
                     : (isOpp
-                        ? (isHoraHindi ? "✦ शुभ अवसर (OPPORTUNITY)" : "✦ OPPORTUNITY (AUSPICIOUS)")
-                        : (isHoraHindi ? "⚠ अशुभ चेतावनी (WARNING)" : "⚠ WARNING (CAUTIONARY)"));
-                const pBadgeClass = !pInfo?.active
-                    ? "bg-gold-500/15 text-gold-300 border-gold-500/30"
+                        ? "bg-emerald-500/20 border-emerald-400/60 text-emerald-200"
+                        : "bg-rose-500/20 border-rose-400/60 text-rose-200");
+
+                const pBannerText = !pInfo?.active
+                    ? (isHoraHindi ? "ℹ सामान्य स्थिति — इस तिथि को पंचक सक्रिय नहीं है" : "ℹ NORMAL PERIOD — Panchak is inactive on this date")
                     : (isOpp
-                        ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/50"
-                        : "bg-rose-500/20 text-rose-300 border-rose-400/50");
+                        ? (isHoraHindi ? `✦ शुभ अवसर (OPPORTUNITY) — ${pInfo.typeNameHi} अनुकूल कार्यों के लिए` : `✦ OPPORTUNITY — ${pInfo.typeNameEn} for favorable tasks`)
+                        : (isHoraHindi ? `⚠ चेतावनी (WARNING) — ${pInfo.typeNameHi} काल में सावधानी रखें` : `⚠ WARNING — Exercise caution during ${pInfo.typeNameEn}`));
+
                 const pTitleClass = !pInfo?.active ? "text-gold-300" : (isOpp ? "text-emerald-300" : "text-rose-300");
+
+                const mBannerBoxClass = mInfo?.active
+                    ? "bg-purple-500/20 border-purple-400/60 text-purple-100"
+                    : "bg-gold-500/10 border-gold-500/30 text-gold-200";
+                const mBannerText = mInfo?.active
+                    ? (isHoraHindi
+                        ? `⚠ मूल / गंडमूल सक्रिय — ${mInfo.typeNameHi} (चरण ${mInfo.charan || 1}/4)`
+                        : `⚠ MOOL / GANDMOOL ACTIVE — ${mInfo.typeNameEn} (Pada ${mInfo.charan || 1}/4)`)
+                    : (isHoraHindi
+                        ? `ℹ सामान्य नक्षत्र स्थिति — मूल/गंडमूल सक्रिय नहीं (चरण ${mInfo?.charan || 1}/4)`
+                        : `ℹ STANDARD NAKSHATRA — Mool / Gandmool inactive (Pada ${mInfo?.charan || 1}/4)`);
 
                 pmBox.innerHTML = isHoraHindi
                     ? `
                         <div class="text-amber-300 font-bold text-sm font-cinzel border-b border-amber-500/20 pb-2">
-                            ⚡ पंचक एवं मूल स्थिति (समय, शुभ/अशुभ प्रकृति, चरण, उपाय व नियम)
+                            ⚡ पंचक एवं मूल स्थिति (समय, शुभ/अशुभ प्रकृति, चरण, उपाय व विस्तृत नियम)
                         </div>
                         ${pInfo ? `
-                            <div class="p-3.5 rounded-xl border ${pCardStyle} space-y-1.5">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div class="${pTitleClass} font-bold text-sm">${pInfo.labelHi}</div>
-                                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${pBadgeClass}">${pBadge}</span>
+                            <div class="p-4 rounded-2xl border ${pCardStyle} space-y-2.5">
+                                <div class="p-3 rounded-xl border ${pBannerBoxClass} text-xs sm:text-sm font-extrabold tracking-wide">
+                                    ${pBannerText}
                                 </div>
-                                <div class="text-amber-200/90 font-mono text-[11px]">🕒 ${timingLine}</div>
-                                <div class="text-gray-200">${pInfo.summaryHi}</div>
-                                <div class="text-emerald-300"><b>✓ क्या करें:</b> ${pInfo.doHi}</div>
-                                <div class="text-rose-300"><b>✗ क्या न करें:</b> ${pInfo.dontHi}</div>
+                                <div class="${pTitleClass} font-bold text-sm">${pInfo.labelHi}</div>
+                                <div class="text-amber-200 font-mono text-xs bg-obsidian-950/70 px-3 py-2 rounded-lg border border-amber-500/20">🕒 ${timingLine}</div>
+                                <div class="text-gray-200 leading-relaxed">${pInfo.summaryHi}</div>
+                                <div class="p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/25 text-emerald-200 leading-relaxed">
+                                    <div class="text-emerald-300 font-bold mb-1">✓ क्या करें (विस्तृत मार्गदर्शन):</div>
+                                    <div>${pInfo.doHi}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-rose-950/20 border border-rose-500/25 text-rose-200 leading-relaxed">
+                                    <div class="text-rose-300 font-bold mb-1">✗ क्या न करें (विस्तृत सावधानी):</div>
+                                    <div>${pInfo.dontHi}</div>
+                                </div>
                             </div>
                         ` : ""}
                         ${mInfo ? `
-                            <div class="p-3.5 rounded-xl bg-obsidian-950/70 border border-purple-500/30 space-y-1.5">
+                            <div class="p-4 rounded-2xl bg-obsidian-950/70 border border-purple-500/30 space-y-2.5">
+                                <div class="p-3 rounded-xl border ${mBannerBoxClass} text-xs sm:text-sm font-extrabold tracking-wide">
+                                    ${mBannerText}
+                                </div>
                                 <div class="text-purple-200 font-bold text-sm">${mInfo.labelHi}</div>
-                                <div class="text-gray-200">${mInfo.summaryHi}</div>
-                                <div class="text-emerald-300"><b>✓ किसके लिए अच्छा है:</b> ${mInfo.favorableForHi}</div>
-                                <div class="text-rose-300"><b>✗ किसके लिए सावधानी / अच्छा नहीं:</b> ${mInfo.cautionaryForHi}</div>
-                                <div class="text-amber-200"><b>✦ उपाय:</b> ${mInfo.remedyHi}</div>
-                                ${mInfo.shantiDate ? `<div class="text-gold-300 font-mono text-[11px]"><b>🗓 संभावित तिथि व समय:</b> ${mInfo.shantiWindowHi}</div>` : ""}
+                                <div class="text-gray-200 leading-relaxed">${mInfo.summaryHi}</div>
+                                <div class="p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/25 text-emerald-200 leading-relaxed">
+                                    <div class="text-emerald-300 font-bold mb-1">✓ किसके लिए अच्छा है:</div>
+                                    <div>${mInfo.favorableForHi}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-rose-950/20 border border-rose-500/25 text-rose-200 leading-relaxed">
+                                    <div class="text-rose-300 font-bold mb-1">✗ किसके लिए सावधानी / अच्छा नहीं:</div>
+                                    <div>${mInfo.cautionaryForHi}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-950/20 border border-amber-500/25 text-amber-200 leading-relaxed">
+                                    <div class="text-amber-300 font-bold mb-1">✦ उपाय (विस्तृत):</div>
+                                    <div>${mInfo.remedyHi}</div>
+                                </div>
+                                ${mInfo.shantiDate ? `<div class="text-gold-300 font-mono text-xs bg-obsidian-900 px-3 py-2 rounded-lg border border-gold-500/25"><b>🗓 संभावित तिथि व समय:</b> ${mInfo.shantiWindowHi}</div>` : ""}
                             </div>
                         ` : ""}
                     `
                     : `
                         <div class="text-amber-300 font-bold text-sm font-cinzel border-b border-amber-500/20 pb-2">
-                            ⚡ Panchak & Mool Status (Timing, Opportunity/Warning, Pada, Remedies & Rules)
+                            ⚡ Panchak & Mool Status (Timing, Opportunity/Warning, Pada, Remedies & Detailed Rules)
                         </div>
                         ${pInfo ? `
-                            <div class="p-3.5 rounded-xl border ${pCardStyle} space-y-1.5">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div class="${pTitleClass} font-bold text-sm">${pInfo.labelEn}</div>
-                                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${pBadgeClass}">${pBadge}</span>
+                            <div class="p-4 rounded-2xl border ${pCardStyle} space-y-2.5">
+                                <div class="p-3 rounded-xl border ${pBannerBoxClass} text-xs sm:text-sm font-extrabold tracking-wide">
+                                    ${pBannerText}
                                 </div>
-                                <div class="text-amber-200/90 font-mono text-[11px]">🕒 ${timingLine}</div>
-                                <div class="text-gray-200">${pInfo.summaryEn}</div>
-                                <div class="text-emerald-300"><b>✓ Do:</b> ${pInfo.doEn}</div>
-                                <div class="text-rose-300"><b>✗ Don't:</b> ${pInfo.dontEn}</div>
+                                <div class="${pTitleClass} font-bold text-sm">${pInfo.labelEn}</div>
+                                <div class="text-amber-200 font-mono text-xs bg-obsidian-950/70 px-3 py-2 rounded-lg border border-amber-500/20">🕒 ${timingLine}</div>
+                                <div class="text-gray-200 leading-relaxed">${pInfo.summaryEn}</div>
+                                <div class="p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/25 text-emerald-200 leading-relaxed">
+                                    <div class="text-emerald-300 font-bold mb-1">✓ What To Do (Detailed Guidance):</div>
+                                    <div>${pInfo.doEn}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-rose-950/20 border border-rose-500/25 text-rose-200 leading-relaxed">
+                                    <div class="text-rose-300 font-bold mb-1">✗ What Not To Do (Detailed Precautions):</div>
+                                    <div>${pInfo.dontEn}</div>
+                                </div>
                             </div>
                         ` : ""}
                         ${mInfo ? `
-                            <div class="p-3.5 rounded-xl bg-obsidian-950/70 border border-purple-500/30 space-y-1.5">
+                            <div class="p-4 rounded-2xl bg-obsidian-950/70 border border-purple-500/30 space-y-2.5">
+                                <div class="p-3 rounded-xl border ${mBannerBoxClass} text-xs sm:text-sm font-extrabold tracking-wide">
+                                    ${mBannerText}
+                                </div>
                                 <div class="text-purple-200 font-bold text-sm">${mInfo.labelEn}</div>
-                                <div class="text-gray-200">${mInfo.summaryEn}</div>
-                                <div class="text-emerald-300"><b>✓ Favorable for:</b> ${mInfo.favorableForEn}</div>
-                                <div class="text-rose-300"><b>✗ Cautionary / Less favorable:</b> ${mInfo.cautionaryForEn}</div>
-                                <div class="text-amber-200"><b>✦ Remedy:</b> ${mInfo.remedyEn}</div>
-                                ${mInfo.shantiDate ? `<div class="text-gold-300 font-mono text-[11px]"><b>🗓 Suggested Date & Time:</b> ${mInfo.shantiWindowEn}</div>` : ""}
+                                <div class="text-gray-200 leading-relaxed">${mInfo.summaryEn}</div>
+                                <div class="p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/25 text-emerald-200 leading-relaxed">
+                                    <div class="text-emerald-300 font-bold mb-1">✓ Favorable For:</div>
+                                    <div>${mInfo.favorableForEn}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-rose-950/20 border border-rose-500/25 text-rose-200 leading-relaxed">
+                                    <div class="text-rose-300 font-bold mb-1">✗ Cautionary / Less Favorable:</div>
+                                    <div>${mInfo.cautionaryForEn}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-950/20 border border-amber-500/25 text-amber-200 leading-relaxed">
+                                    <div class="text-amber-300 font-bold mb-1">✦ Remedy (Detailed):</div>
+                                    <div>${mInfo.remedyEn}</div>
+                                </div>
+                                ${mInfo.shantiDate ? `<div class="text-gold-300 font-mono text-xs bg-obsidian-900 px-3 py-2 rounded-lg border border-gold-500/25"><b>🗓 Suggested Date & Time:</b> ${mInfo.shantiWindowEn}</div>` : ""}
                             </div>
                         ` : ""}
                     `;
