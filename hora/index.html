@@ -253,27 +253,32 @@
         }
 
         function isPanchakOpportunityType(pInfo) {
+            if (pInfo?.category) {
+                return pInfo.category === "opportunity";
+            }
             const raw = `${pInfo?.typeNameEn || ""} ${pInfo?.typeNameHi || ""} ${pInfo?.labelEn || ""} ${pInfo?.labelHi || ""}`.toLowerCase();
             return raw.includes("raj") || raw.includes("राज") || raw.includes("shubh") || raw.includes("शुभ");
         }
 
         function getPanchakTimingLine(data, pInfo) {
+            if (pInfo) {
+                if (isHoraHindi && pInfo.timingHi) return pInfo.timingHi;
+                if (!isHoraHindi && pInfo.timingEn) return pInfo.timingEn;
+            }
+
             const nakSpan = data?.lunarFramework?.nakshatraSpan || {};
             const reqDate = data?.requestedDate || "";
-            const startStr = nakSpan.start || "";
-            const endStr = nakSpan.end || "";
+            const startStr = pInfo?.startTime || nakSpan.start || "";
+            const endStr = pInfo?.endTime || nakSpan.end || "";
             const nextTrans = nakSpan.transition;
 
             if (isHoraHindi) {
                 let txt = reqDate ? `दिनांक ${reqDate} के लिए गणना` : "दैनिक गणना";
                 if (startStr && endStr) {
-                    txt += ` • नक्षत्र/अवधि: ${startStr} से ${endStr}`;
+                    txt += ` • अवधि: ${startStr} से ${endStr}`;
                 }
                 if (nextTrans && nextTrans.name && nextTrans.startsAt) {
                     txt += ` (परिवर्तन: ${nextTrans.startsAt} तक/से ${nextTrans.name})`;
-                }
-                if (pInfo && pInfo.active && endStr) {
-                    txt += ` • संभावित समाप्ति/बदलाव: ${endStr}`;
                 }
                 return txt;
             } else {
@@ -283,9 +288,6 @@
                 }
                 if (nextTrans && nextTrans.name && nextTrans.startsAt) {
                     txt += ` (Transition: ${nextTrans.name} at ${nextTrans.startsAt})`;
-                }
-                if (pInfo && pInfo.active && endStr) {
-                    txt += ` • Expected end/shift: ${endStr}`;
                 }
                 return txt;
             }
