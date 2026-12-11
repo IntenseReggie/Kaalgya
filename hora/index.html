@@ -140,9 +140,17 @@
                     <div id="pageAshubhList" class="text-xs text-gray-200 leading-relaxed space-y-3">लोड हो रहा है...</div>
                 </div>
             </div>
-            <div id="pagePanchakMoolBox" class="p-5 rounded-2xl bg-obsidian-900 border border-amber-500/40 space-y-4 text-xs">
+
+            <!-- Separate Panchak Box -->
+            <div id="pagePanchakBox" class="p-5 rounded-2xl bg-obsidian-900 border border-amber-500/40 space-y-3 text-xs">
                 लोड हो रहा है...
             </div>
+
+            <!-- Separate Mool Box -->
+            <div id="pageMoolBox" class="p-5 rounded-2xl bg-obsidian-900 border border-purple-500/40 space-y-3 text-xs">
+                लोड हो रहा है...
+            </div>
+
             <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
                 <button id="mool-shanti-book-btn" type="button" onclick="openMoolShantiModal()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-xs uppercase cursor-pointer shadow-lg">
                     मूल शांति पूजा बुक करें
@@ -169,6 +177,29 @@
         </div>
     </main>
 
+    <!-- SMART LUXURY SYNC POPUP (COVERS CALCULATION WAIT SEAMLESSLY) -->
+    <div id="kg-smart-sync-popup" class="fixed inset-0 z-[9995] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="max-w-sm w-full rounded-3xl border border-gold-500/50 bg-[#0B0D14] p-6 text-center space-y-3 shadow-2xl">
+            <div class="w-10 h-10 mx-auto rounded-full border-2 border-gold-400 border-t-transparent animate-spin"></div>
+            <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400">KAALGYA • NIRAYANA ENGINE</div>
+            <div id="kg-sync-title" class="text-sm font-bold font-cinzel text-gold-200">मुहूर्त, पंचक व नक्षत्र संरेखित हो रहे हैं</div>
+            <p id="kg-sync-sub" class="text-[11px] text-gray-400 leading-relaxed">शास्त्रीय गणना के अनुसार सटीक समय और नियम तैयार किए जा रहे हैं...</p>
+        </div>
+    </div>
+
+    <!-- YEARLY PANCHAK & MOOL DIRECTORY MODAL -->
+    <div id="kg-yearly-events-modal" class="fixed inset-0 z-[9997] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="max-w-2xl w-full rounded-3xl border border-gold-500/40 bg-[#0B0D14] p-6 sm:p-7 text-gray-200 space-y-4 relative shadow-2xl max-h-[88vh] overflow-y-auto">
+            <button type="button" onclick="closeYearlyEventsModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-[#121520] border border-gold-500/40 text-gold-300 hover:text-white flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold">×</button>
+            <div>
+                <div id="kg-ye-badge" class="text-[10px] font-mono uppercase tracking-widest text-amber-400">KAALGYA • ANNUAL SCHEDULE</div>
+                <h3 id="kg-ye-title" class="text-xl font-bold font-cinzel text-gold-300 mt-1">वार्षिक सूची</h3>
+                <p id="kg-ye-sub" class="text-xs text-gray-400 mt-1">किसी भी तिथि पर क्लिक करके उस दिन का विस्तृत शुभ/अशुभ नियम देखें।</p>
+            </div>
+            <div id="kg-ye-list" class="space-y-2.5 text-xs">लोड हो रहा है...</div>
+        </div>
+    </div>
+
     <script>
         const KAALGYA_BACKEND_URL = "https://script.google.com/macros/s/AKfycbw9PfIaOjI31X8cQh17Q6Q4EBH2HA2T4ngpGsm4HxPA-m4gJyLF4cuEXxOXdq3IyDE/exec";
 
@@ -177,6 +208,35 @@
             : true;
 
         let cachedHoraData = null;
+        let cachedYearlyData = null;
+
+        function showSmartSyncPopup(customTitle = "") {
+            const popup = document.getElementById("kg-smart-sync-popup");
+            const titleEl = document.getElementById("kg-sync-title");
+            const subEl = document.getElementById("kg-sync-sub");
+            if (titleEl) {
+                titleEl.innerText = customTitle || (isHoraHindi
+                    ? "मुहूर्त, पंचक व नक्षत्र संरेखित हो रहे हैं"
+                    : "Aligning Muhurat, Panchak & Nakshatra");
+            }
+            if (subEl) {
+                subEl.innerText = isHoraHindi
+                    ? "शास्त्रीय गणना के अनुसार सटीक समय और नियम तैयार किए जा रहे हैं..."
+                    : "Preparing exact windows and rules from classical calculation...";
+            }
+            if (popup) {
+                popup.classList.remove("hidden");
+                popup.classList.add("flex");
+            }
+        }
+
+        function hideSmartSyncPopup() {
+            const popup = document.getElementById("kg-smart-sync-popup");
+            if (popup) {
+                popup.classList.add("hidden");
+                popup.classList.remove("flex");
+            }
+        }
 
         const horaGuidelines = {
             "Sun": {
@@ -254,37 +314,45 @@
                 return pInfo.category === "opportunity";
             }
             const raw = `${pInfo?.typeNameEn || ""} ${pInfo?.typeNameHi || ""} ${pInfo?.labelEn || ""} ${pInfo?.labelHi || ""}`.toLowerCase();
-            return raw.includes("raj") || raw.includes("राज") || raw.includes("shubh") || raw.includes("शुभ");
+            return raw.includes("raj") || raw.includes("राज");
         }
 
-        function buildPanchakSectionHtml(data, pInfo, selDateVal) {
+        function buildPanchakCardHtml(pInfo, selDateVal) {
             if (!pInfo) return "";
             const isOpp = isPanchakOpportunityType(pInfo);
             const tName = isHoraHindi ? (pInfo.typeNameHi || "पंचक") : (pInfo.typeNameEn || "Panchak");
             const startT = pInfo.startTime || "--";
             const endT = pInfo.endTime || "--";
 
-            if (!pInfo.active) {
-                const upcomingBoxTitle = isHoraHindi
-                    ? `📅 आगामी पंचक की जानकारी (चुनी तिथि: ${selDateVal || "--"})`
-                    : `📅 UPCOMING PANCHAK SCHEDULE (Selected Date: ${selDateVal || "--"})`;
-
-                const upcomingText = isHoraHindi
-                    ? `इस तिथि को पंचक लागू नहीं है। <strong>${tName}</strong> <strong>${startT}</strong> से शुरू होकर <strong>${endT}</strong> तक रहेगा।`
-                    : `No Panchak is active on this date. <strong>${tName}</strong> begins at <strong>${startT}</strong> and ends at <strong>${endT}</strong>.`;
-
-                const todaySimpleRule = isHoraHindi
-                    ? "आज की सामान्य सलाह: इस तिथि को पंचक की कोई रोक नहीं है। अपने सामान्य दैनिक काम, पूजा-पाठ, खरीद-बिक्री और निर्णय समय व दिशा के सामान्य नियमों के अनुसार कर सकते हैं।"
-                    : "Today's simple rule: Panchak is not active on this date. Proceed with routine work, worship, buying/selling, and decisions using standard time and direction rules.";
-
-                return `
-                    <div class="p-4 rounded-2xl bg-obsidian-950/80 border border-gold-500/30 space-y-3">
-                        <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-200 text-xs sm:text-sm font-bold">
-                            ${upcomingBoxTitle}
+            const controlsHeader = `
+                <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-amber-500/20 pb-3">
+                    <div class="text-amber-300 font-bold text-sm font-cinzel">
+                        ${isHoraHindi ? "⚡ पंचक (नक्षत्र पंचक • 5 प्रकार)" : "⚡ Panchak (Nakshatra Panchak • 5 Types)"}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1.5 bg-obsidian-950 border border-gold-500/40 px-2.5 py-1.5 rounded-xl">
+                            <span class="text-[11px] text-gold-300 font-semibold">${isHoraHindi ? "तिथि:" : "Date:"}</span>
+                            <input type="date" value="${selDateVal}" onchange="syncHoraDatePickers(this.value)" class="bg-transparent text-white font-mono text-xs focus:outline-none cursor-pointer">
                         </div>
-                        <div class="text-gray-200 leading-relaxed">${upcomingText}</div>
+                        <button type="button" onclick="openYearlyEventsModal('panchak')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 font-bold text-[11px] cursor-pointer transition-all">
+                            ${isHoraHindi ? "आगामी पंचक" : "Upcoming Panchak"}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            if (!pInfo.active) {
+                return `
+                    ${controlsHeader}
+                    <div class="p-4 rounded-2xl bg-obsidian-950/80 border border-gold-500/30 space-y-2.5">
+                        <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-200 text-xs sm:text-sm font-bold">
+                            ${isHoraHindi
+                                ? `ℹ इस तिथि (${selDateVal || "--"}) को पंचक लागू नहीं है • आगामी: ${tName}`
+                                : `ℹ Panchak Inactive on ${selDateVal || "--"} • Upcoming: ${tName}`}
+                        </div>
+                        <div class="text-gray-200 leading-relaxed">${isHoraHindi ? (pInfo.summaryHi || "") : (pInfo.summaryEn || "")}</div>
                         <div class="p-3 rounded-xl bg-obsidian-900 border border-gold-500/20 text-gray-300 leading-relaxed">
-                            ${todaySimpleRule}
+                            ${isHoraHindi ? (pInfo.doHi || "") : (pInfo.doEn || "")}
                         </div>
                     </div>
                 `;
@@ -300,35 +368,35 @@
 
             const bannerLabel = isOpp
                 ? (isHoraHindi
-                    ? `✦ OPPORTUNITY (शुभ अवसर) — ${tName} लागू`
+                    ? `✦ OPPORTUNITY (शुभ अवसर) — ${tName} सक्रिय`
                     : `✦ OPPORTUNITY — ${tName} Active`)
                 : (isHoraHindi
-                    ? `⚠ WARNING (सावधानी व संयम का समय) — ${tName} लागू`
-                    : `⚠ WARNING (CAUTIONARY PERIOD) — ${tName} Active`);
+                    ? `⚠ WARNING (सावधानी व संयम) — ${tName} सक्रिय`
+                    : `⚠ WARNING — ${tName} Active`);
 
             const durationLine = isHoraHindi
-                ? `🕒 <strong>कब से कब तक:</strong> ${startT} से <strong>${endT}</strong> तक (जब तक यह समय रहेगा, तब तक यह नियम लागू रहेगा)`
-                : `🕒 <strong>Active Window:</strong> From ${startT} until <strong>${endT}</strong> (applies throughout this window)`;
+                ? `🕒 <strong>अवधि व समय:</strong> ${startT} से <strong>${endT}</strong> तक (जब तक यह समय रहेगा, तब तक यह नियम लागू रहेगा)`
+                : `🕒 <strong>Duration & Time:</strong> From ${startT} until <strong>${endT}</strong> (applies throughout this window)`;
 
             const pDoHtml = isHoraHindi
                 ? `
-                    <div class="font-bold text-emerald-300 mb-1.5">✓ क्या करें (आसान भाषा में विस्तार से):</div>
+                    <div class="font-bold text-emerald-300 mb-1.5">✓ क्या करें (पूजा-पाठ, खरीद-बिक्री, बड़े निर्णय, मांगलिक कार्य व जन्म):</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-emerald-100/95 leading-relaxed">
                         <li><strong>पूजा-पाठ व साधना:</strong> भगवान का स्मरण, मंत्र जप, ध्यान, पाठ और शांत भक्ति बिना किसी रुकावट के करें।</li>
                         <li><strong>खरीद-बिक्री (Purchase / Sell):</strong> ${isOpp ? `${tName} में सामान्य व व्यावहारिक खरीद-बिक्री तथा सौदों में अनुकूलता रहती है (फिर भी राहुकाल व कागज़ात परखें)।` : "रोज़मर्रा की ज़रूरी चीज़ों की खरीद-बिक्री की जा सकती है, लेकिन ज़मीन-मकान, भारी मशीन या बड़े सौदों में जल्दबाजी न करें।"}</li>
                         <li><strong>बड़े निर्णय:</strong> ${isOpp ? "स्पष्ट जानकारी और अनुभवी सलाह के साथ बड़े फैसले लिए जा सकते हैं।" : "गुस्से, हड़बड़ी या अधूरी जानकारी में कोई बड़ा फैसला न लें; अनुभवी मार्गदर्शन लें।"}</li>
                         <li><strong>मांगलिक कार्य:</strong> ${isOpp ? "अनुकूल समय व मुहूर्त नियमों के अनुसार आगे बढ़ सकते हैं।" : "विवाह, गृह प्रवेश या नए बड़े शुभ काम शुरू करने से पहले सही मुहूर्त अवश्य दिखवाएं।"}</li>
-                        <li><strong>पंचक में बच्चे का जन्म:</strong> ${isOpp ? "शुभ/राज पंचक में जन्म होने पर भी चरण व कुंडली के अनुसार परंपरागत नियम देखें।" : "पंचक में बच्चे का जन्म होने का अर्थ घबराना नहीं है; जन्म के नक्षत्र और चरण के अनुसार शास्त्रोक्त विधि/शांति का विचार किया जाता है।"}</li>
+                        <li><strong>पंचक में बच्चे का जन्म:</strong> ${isOpp ? "राज पंचक में जन्म होने पर भी चरण व कुंडली के अनुसार परंपरागत नियम देखें।" : "पंचक में बच्चे का जन्म होने का अर्थ घबराना नहीं है; जन्म के नक्षत्र और चरण के अनुसार शास्त्रोक्त विधि/शांति का विचार किया जाता है।"}</li>
                     </ul>
                 `
                 : `
-                    <div class="font-bold text-emerald-300 mb-1.5">✓ What To Do (Clear & Detailed):</div>
+                    <div class="font-bold text-emerald-300 mb-1.5">✓ What To Do (Puja, Buying/Selling, Big Decisions, Manglik & Birth):</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-emerald-100/95 leading-relaxed">
                         <li><strong>Puja & Sadhana:</strong> Continue prayer, mantra japa, meditation, recitation, and calm spiritual practice.</li>
                         <li><strong>Purchase & Sell:</strong> ${isOpp ? `${tName} supports practical buying/selling and deals when aligned with Rahu Kaal and clear terms.` : "Routine daily essentials can be bought or sold; avoid rushing into property, heavy machinery, or major deals."}</li>
                         <li><strong>Major Decisions:</strong> ${isOpp ? "Make big choices backed by clear facts and sound advice." : "Avoid big decisions in haste, anger, or incomplete facts; seek proper guidance."}</li>
                         <li><strong>Manglik Works:</strong> ${isOpp ? "Proceed according to favorable timing and Muhurat rules." : "Check a proper Muhurat before marriage, Griha Pravesh, or major ceremonies."}</li>
-                        <li><strong>Child Born in Panchak:</strong> ${isOpp ? "Even during a favorable Panchak, check the Nakshatra pada and birth chart for traditional observance." : "Birth during Panchak is not a reason for panic; check the exact Nakshatra and pada with a qualified astrologer for traditional Shanti."}</li>
+                        <li><strong>Child Born in Panchak:</strong> ${isOpp ? "Even during Raj Panchak, check the Nakshatra pada and birth chart for traditional observance." : "Birth during Panchak is not a reason for panic; check the exact Nakshatra and pada with a qualified astrologer for traditional Shanti."}</li>
                     </ul>
                 `;
 
@@ -349,6 +417,7 @@
                 `;
 
             return `
+                ${controlsHeader}
                 <div class="p-4 rounded-2xl border ${eventBoxClass} space-y-3">
                     <div class="p-3.5 rounded-xl border ${bannerClass} text-xs sm:text-sm font-extrabold tracking-wide">
                         ${bannerLabel}
@@ -367,37 +436,41 @@
             `;
         }
 
-        function buildMoolSectionHtml(mInfo, selDateVal) {
+        function buildMoolCardHtml(mInfo, selDateVal) {
             if (!mInfo) return "";
             const charan = mInfo.charan || 1;
             const mName = isHoraHindi ? (mInfo.typeNameHi || "मूल") : (mInfo.typeNameEn || "Mool");
 
+            const controlsHeader = `
+                <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-purple-500/25 pb-3">
+                    <div class="text-purple-200 font-bold text-sm font-cinzel">
+                        ${isHoraHindi ? "✦ मूल / गंडमूल (नक्षत्र व 4 चरण)" : "✦ Mool / Gandmool (Nakshatra & 4 Padas)"}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1.5 bg-obsidian-950 border border-purple-500/40 px-2.5 py-1.5 rounded-xl">
+                            <span class="text-[11px] text-purple-200 font-semibold">${isHoraHindi ? "तिथि:" : "Date:"}</span>
+                            <input type="date" value="${selDateVal}" onchange="syncHoraDatePickers(this.value)" class="bg-transparent text-white font-mono text-xs focus:outline-none cursor-pointer">
+                        </div>
+                        <button type="button" onclick="openYearlyEventsModal('mool')" class="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/50 text-purple-100 font-bold text-[11px] cursor-pointer transition-all">
+                            ${isHoraHindi ? "आगामी मूल" : "Upcoming Mool"}
+                        </button>
+                    </div>
+                </div>
+            `;
+
             if (!mInfo.active) {
-                const inactiveBanner = isHoraHindi
-                    ? `ℹ आज / चुनी तिथि (${selDateVal || "--"}) को मूल (गंडमूल) नहीं है • चरण ${charan}/4`
-                    : `ℹ NO MOOL (GANDMOOL) ON SELECTED DATE (${selDateVal || "--"}) • Pada ${charan}/4`;
-
-                const inactiveText = isHoraHindi
-                    ? `इस तिथि का नक्षत्र (<strong>${mName}</strong>, चरण <strong>${charan}/4</strong>) गंडमूल श्रेणी में नहीं आता, इसलिए मूल दोष से जुड़ी कोई चिंता नहीं है। सामान्य दैनिक व शुभ कार्य अन्य मुहूर्त नियमों के अनुसार किए जा सकते हैं।`
-                    : `The Nakshatra on this date (<strong>${mName}</strong>, Pada <strong>${charan}/4</strong>) is not in the Gandmool set, so there is no Mool concern. Routine and auspicious tasks may follow regular Muhurat rules.`;
-
                 return `
+                    ${controlsHeader}
                     <div class="p-4 rounded-2xl bg-obsidian-950/80 border border-purple-500/25 space-y-2.5">
                         <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-200 text-xs sm:text-sm font-bold">
-                            ${inactiveBanner}
+                            ${isHoraHindi
+                                ? `ℹ इस तिथि (${selDateVal || "--"}) को मूल (गंडमूल) नहीं है • चरण ${charan}/4`
+                                : `ℹ No Mool (Gandmool) on ${selDateVal || "--"} • Pada ${charan}/4`}
                         </div>
-                        <div class="text-gray-300 leading-relaxed">${inactiveText}</div>
+                        <div class="text-gray-300 leading-relaxed">${isHoraHindi ? (mInfo.summaryHi || "") : (mInfo.summaryEn || "")}</div>
                     </div>
                 `;
             }
-
-            const activeBanner = isHoraHindi
-                ? `⚠ मूल / गंडमूल सक्रिय — ${mName} (चरण ${charan} / 4)`
-                : `⚠ MOOL / GANDMOOL ACTIVE — ${mName} (Pada ${charan} of 4)`;
-
-            const charanNote = isHoraHindi
-                ? `<strong>चरण ${charan} (4 में से):</strong> जन्म या नक्षत्र के किस चरण में स्थिति है, उसी के आधार पर सूक्ष्म फल व शांति विधि तय होती है।`
-                : `<strong>Pada ${charan} of 4:</strong> Subtle effects and Shanti observance depend on the exact Pada along with the birth chart.`;
 
             const shantiBox = mInfo.shantiDate
                 ? `<div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-200 font-mono text-xs">
@@ -406,16 +479,16 @@
                 : "";
 
             return `
+                ${controlsHeader}
                 <div class="p-4 rounded-2xl bg-rose-950/25 border border-rose-500/60 shadow-[0_0_25px_rgba(244,63,94,0.15)] space-y-3">
                     <div class="p-3.5 rounded-xl bg-rose-500/25 border border-rose-400/70 text-rose-200 text-xs sm:text-sm font-extrabold tracking-wide">
-                        ${activeBanner}
+                        ${isHoraHindi
+                            ? `⚠ मूल / गंडमूल सक्रिय — ${mName} (चरण ${charan} / 4)`
+                            : `⚠ MOOL / GANDMOOL ACTIVE — ${mName} (Pada ${charan} of 4)`}
                     </div>
                     <div class="text-gray-200 leading-relaxed">${isHoraHindi ? (mInfo.summaryHi || "") : (mInfo.summaryEn || "")}</div>
-                    <div class="p-3 rounded-xl bg-obsidian-950/80 border border-gold-500/25 text-gold-200 text-xs leading-relaxed">
-                        ${charanNote}
-                    </div>
                     <div class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/25 text-emerald-200 leading-relaxed">
-                        <div class="font-bold text-emerald-300 mb-1">${isHoraHindi ? "✓ किसके लिए अच्छा है (सकारात्मक गुण):" : "✓ Favorable For (Positive Traits):"}</div>
+                        <div class="font-bold text-emerald-300 mb-1">${isHoraHindi ? "✓ किसके लिए अच्छा है:" : "✓ Favorable For:"}</div>
                         <div>${isHoraHindi ? (mInfo.favorableForHi || "") : (mInfo.favorableForEn || "")}</div>
                     </div>
                     <div class="p-3.5 rounded-xl bg-rose-950/20 border border-rose-500/25 text-rose-200 leading-relaxed">
@@ -429,6 +502,105 @@
                     ${shantiBox}
                 </div>
             `;
+        }
+
+        async function openYearlyEventsModal(mode) {
+            const modal = document.getElementById("kg-yearly-events-modal");
+            const badge = document.getElementById("kg-ye-badge");
+            const title = document.getElementById("kg-ye-title");
+            const sub = document.getElementById("kg-ye-sub");
+            const listEl = document.getElementById("kg-ye-list");
+            if (!modal || !listEl) return;
+
+            const selDateVal = document.getElementById("horaDatePicker")?.value || cachedHoraData?.requestedDate || "2026-12-11";
+            const yearNum = parseInt(String(selDateVal).split("-")[0], 10) || 2026;
+
+            if (badge) badge.innerText = isHoraHindi ? `KAALGYA • ${yearNum} सूची` : `KAALGYA • ${yearNum} DIRECTORY`;
+            if (title) {
+                title.innerText = mode === "panchak"
+                    ? (isHoraHindi ? `आगामी एवं पूरे वर्ष (${yearNum}) के पंचक` : `Upcoming & Full Year (${yearNum}) Panchak`)
+                    : (isHoraHindi ? `आगामी एवं पूरे वर्ष (${yearNum}) के मूल (गंडमूल)` : `Upcoming & Full Year (${yearNum}) Mool (Gandmool)`);
+            }
+            if (sub) {
+                sub.innerText = isHoraHindi
+                    ? "किसी भी तिथि पर क्लिक करें — उस तिथि का पूरा शुभ/अशुभ विवरण खुल जाएगा।"
+                    : "Click any date — its complete guidance and window will load automatically.";
+            }
+            listEl.innerHTML = `<div class="text-center py-6 text-gold-300">${isHoraHindi ? "वार्षिक गणना तैयार हो रही है..." : "Preparing annual schedule..."}</div>`;
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            try {
+                if (!cachedYearlyData || cachedYearlyData.year !== yearNum) {
+                    showSmartSyncPopup(isHoraHindi ? `${yearNum} की पंचक व मूल सूची तैयार हो रही है` : `Preparing ${yearNum} Panchak & Mool Schedule`);
+                    const url = `${KAALGYA_BACKEND_URL}?action=getYearlyPanchakMool&year=${yearNum}`;
+                    const res = await fetch(url);
+                    const yData = await res.json();
+                    hideSmartSyncPopup();
+                    if (yData && yData.status === "success") {
+                        cachedYearlyData = yData;
+                    }
+                }
+
+                const items = mode === "panchak"
+                    ? (cachedYearlyData?.panchakEvents || [])
+                    : (cachedYearlyData?.moolEvents || []);
+
+                if (!items.length) {
+                    listEl.innerHTML = `<div class="p-4 rounded-xl bg-obsidian-950 border border-gold-500/20 text-gray-300">${isHoraHindi ? "इस वर्ष के लिए कोई प्रविष्टि उपलब्ध नहीं है।" : "No entries available for this year."}</div>`;
+                    return;
+                }
+
+                listEl.innerHTML = items.map(ev => {
+                    if (mode === "panchak") {
+                        const opp = ev.category === "opportunity";
+                        const tagClass = opp
+                            ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/50"
+                            : "bg-rose-500/20 text-rose-300 border-rose-400/50";
+                        const tagTxt = opp
+                            ? (isHoraHindi ? "OPPORTUNITY" : "OPPORTUNITY")
+                            : (isHoraHindi ? "WARNING" : "WARNING");
+                        const pTitle = isHoraHindi ? ev.typeNameHi : ev.typeNameEn;
+                        return `
+                            <button type="button" onclick="selectDateFromYearlyModal('${ev.date}')" class="w-full text-left p-3.5 rounded-2xl bg-obsidian-950 hover:bg-obsidian-900 border border-gold-500/25 hover:border-gold-400 transition-all cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                                <div class="space-y-1">
+                                    <div class="font-bold text-gold-200">${pTitle} • <span class="font-mono text-amber-300">${ev.date}</span></div>
+                                    <div class="text-[11px] text-gray-400 font-mono">${ev.startTime} → ${ev.endTime} (${ev.nakshatra})</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full border text-[10px] font-extrabold ${tagClass}">${tagTxt}</span>
+                            </button>
+                        `;
+                    } else {
+                        const mTitle = isHoraHindi ? `${ev.typeNameHi} (चरण ${ev.charan}/4)` : `${ev.typeNameEn} (Pada ${ev.charan}/4)`;
+                        return `
+                            <button type="button" onclick="selectDateFromYearlyModal('${ev.date}')" class="w-full text-left p-3.5 rounded-2xl bg-obsidian-950 hover:bg-obsidian-900 border border-purple-500/25 hover:border-purple-400 transition-all cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                                <div class="space-y-1">
+                                    <div class="font-bold text-purple-200">${mTitle} • <span class="font-mono text-gold-300">${ev.date}</span></div>
+                                    <div class="text-[11px] text-gray-400 font-mono">${ev.startTime} → ${ev.endTime}</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full border border-purple-400/40 bg-purple-500/15 text-purple-200 text-[10px] font-bold">${isHoraHindi ? "विवरण देखें" : "View Details"}</span>
+                            </button>
+                        `;
+                    }
+                }).join("");
+            } catch (err) {
+                hideSmartSyncPopup();
+                listEl.innerHTML = `<div class="p-4 rounded-xl bg-rose-950/20 border border-rose-500/30 text-rose-300">${isHoraHindi ? "सूची लोड करने में समस्या आई।" : "Unable to load schedule right now."}</div>`;
+            }
+        }
+
+        function closeYearlyEventsModal() {
+            const modal = document.getElementById("kg-yearly-events-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function selectDateFromYearlyModal(dateStr) {
+            closeYearlyEventsModal();
+            syncHoraDatePickers(dateStr);
         }
 
         function applyHoraLabels() {
@@ -584,37 +756,16 @@
 
             const pInfo = data.lunarFramework?.panchakInfo;
             const mInfo = data.lunarFramework?.moolInfo;
-            const pmBox = document.getElementById("pagePanchakMoolBox");
-            if (pmBox && (pInfo || mInfo)) {
-                const selDateVal = data.requestedDate || document.getElementById("horaDatePicker")?.value || "";
-                const boxHeading = isHoraHindi
-                    ? "⚡ पंचक एवं मूल स्थिति (सरल भाषा में मार्गदर्शिका)"
-                    : "⚡ Panchak & Mool Guide (Simple Everyday Clarity)";
-                const checkLabel = isHoraHindi ? "कैलेंडर तिथि जांचें:" : "Pick Date to Check:";
+            const selDateVal = data.requestedDate || document.getElementById("horaDatePicker")?.value || "";
 
-                pmBox.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-500/20 pb-3">
-                        <div class="text-amber-300 font-bold text-sm font-cinzel">${boxHeading}</div>
-                        <div class="flex items-center gap-2 bg-obsidian-950 border border-gold-500/40 px-3 py-1.5 rounded-xl">
-                            <span class="text-[11px] text-gold-300 font-semibold">${checkLabel}</span>
-                            <input type="date" value="${selDateVal}" onchange="syncHoraDatePickers(this.value)" class="bg-transparent text-white font-mono text-xs focus:outline-none cursor-pointer">
-                        </div>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="text-xs font-extrabold uppercase tracking-wider text-gold-300 mb-2">
-                                ${isHoraHindi ? "1. पंचक विभाग" : "1. Panchak Section"}
-                            </div>
-                            ${buildPanchakSectionHtml(data, pInfo, selDateVal)}
-                        </div>
-                        <div>
-                            <div class="text-xs font-extrabold uppercase tracking-wider text-purple-300 mb-2">
-                                ${isHoraHindi ? "2. मूल (गंडमूल) विभाग" : "2. Mool (Gandmool) Section"}
-                            </div>
-                            ${buildMoolSectionHtml(mInfo, selDateVal)}
-                        </div>
-                    </div>
-                `;
+            const pBox = document.getElementById("pagePanchakBox");
+            if (pBox && pInfo) {
+                pBox.innerHTML = buildPanchakCardHtml(pInfo, selDateVal);
+            }
+
+            const mBox = document.getElementById("pageMoolBox");
+            if (mBox && mInfo) {
+                mBox.innerHTML = buildMoolCardHtml(mInfo, selDateVal);
             }
         }
 
@@ -638,9 +789,13 @@
             let url = `${KAALGYA_BACKEND_URL}?action=getPanchang`;
             if (targetDate) url += `&date=${targetDate}`;
 
+            const timer = setTimeout(() => showSmartSyncPopup(), 180);
+
             try {
                 const res = await fetch(url);
                 const data = await res.json();
+                clearTimeout(timer);
+                hideSmartSyncPopup();
                 if (data.status !== "success") return;
 
                 cachedHoraData = data;
@@ -649,6 +804,8 @@
                 }
                 renderHoraData(data);
             } catch (e) {
+                clearTimeout(timer);
+                hideSmartSyncPopup();
                 console.error("Hora page error:", e);
             }
         }
