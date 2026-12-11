@@ -140,6 +140,9 @@
                     <div id="pageAshubhList" class="text-xs text-gray-200 leading-relaxed space-y-3">लोड हो रहा है...</div>
                 </div>
             </div>
+            <div id="pagePanchakMoolBox" class="p-5 rounded-2xl bg-obsidian-900 border border-amber-500/40 space-y-3 text-xs">
+                लोड हो रहा है...
+            </div>
         </section>
 
         <!-- Detailed 24 Horas -->
@@ -388,6 +391,54 @@
 
             renderCards(data.horaWheel?.dayHoras, "pageDayHora", "border-gold-500/30", "text-gold-300");
             renderCards(data.horaWheel?.nightHoras, "pageNightHora", "border-gray-600/40", "text-amber-200");
+            const pInfo = data.lunarFramework?.panchakInfo;
+            const mInfo = data.lunarFramework?.moolInfo;
+            const pmBox = document.getElementById("pagePanchakMoolBox");
+            if (pmBox && (pInfo || mInfo)) {
+                pmBox.innerHTML = isHoraHindi
+                    ? `
+                        <div class="text-amber-300 font-bold text-sm font-cinzel border-b border-amber-500/20 pb-2">
+                            ⚡ पंचक एवं मूल स्थिति (प्रकार व नियम)
+                        </div>
+                        ${pInfo ? `
+                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
+                                <div class="text-gold-300 font-bold">${pInfo.labelHi}</div>
+                                <div class="text-gray-300">${pInfo.summaryHi}</div>
+                                <div class="text-emerald-300"><b>✓ क्या करें:</b> ${pInfo.doHi}</div>
+                                <div class="text-rose-300"><b>✗ क्या न करें:</b> ${pInfo.dontHi}</div>
+                            </div>
+                        ` : ""}
+                        ${mInfo ? `
+                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
+                                <div class="text-gold-300 font-bold">${mInfo.labelHi}</div>
+                                <div class="text-gray-300">${mInfo.summaryHi}</div>
+                                <div class="text-emerald-300"><b>✓ क्या करें:</b> ${mInfo.doHi}</div>
+                                <div class="text-rose-300"><b>✗ क्या न करें:</b> ${mInfo.dontHi}</div>
+                            </div>
+                        ` : ""}
+                    `
+                    : `
+                        <div class="text-amber-300 font-bold text-sm font-cinzel border-b border-amber-500/20 pb-2">
+                            ⚡ Panchak & Mool Status (Types & Rules)
+                        </div>
+                        ${pInfo ? `
+                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
+                                <div class="text-gold-300 font-bold">${pInfo.labelEn}</div>
+                                <div class="text-gray-300">${pInfo.summaryEn}</div>
+                                <div class="text-emerald-300"><b>✓ Do:</b> ${pInfo.doEn}</div>
+                                <div class="text-rose-300"><b>✗ Don't:</b> ${pInfo.dontEn}</div>
+                            </div>
+                        ` : ""}
+                        ${mInfo ? `
+                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
+                                <div class="text-gold-300 font-bold">${mInfo.labelEn}</div>
+                                <div class="text-gray-300">${mInfo.summaryEn}</div>
+                                <div class="text-emerald-300"><b>✓ Do:</b> ${mInfo.doEn}</div>
+                                <div class="text-rose-300"><b>✗ Don't:</b> ${mInfo.dontEn}</div>
+                            </div>
+                        ` : ""}
+                    `;
+            }
         }
 
         function toggleHoraLanguage() {
