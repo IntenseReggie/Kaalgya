@@ -143,6 +143,14 @@
             <div id="pagePanchakMoolBox" class="p-5 rounded-2xl bg-obsidian-900 border border-amber-500/40 space-y-3 text-xs">
                 लोड हो रहा है...
             </div>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <span id="mool-shanti-note-inline" class="text-[11px] text-amber-200/80">
+                    मूल / गंडमूल शांति पूजा व परामर्श हेतु नीचे बटन से बुकिंग करें।
+                </span>
+                <button id="mool-shanti-book-btn" type="button" onclick="openMoolShantiModal()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-xs uppercase cursor-pointer shadow-lg">
+                    मूल शांति पूजा बुक करें
+                </button>
+            </div>
         </section>
 
         <!-- Detailed 24 Horas -->
@@ -269,6 +277,9 @@
             document.getElementById("lbl-night-hora-heading").innerText = isHoraHindi
                 ? "🌙 रात्रि की 12 होरा (रोमांस, यात्रा, प्रस्ताव व दैनिक नियम)"
                 : "🌙 12 Nighttime Horas (Romance, Travel, Proposals & Daily Rules)";
+            if (typeof applyMoolShantiLanguage === "function") {
+                applyMoolShantiLanguage();
+            }
         }
 
         function renderHoraData(data) {
@@ -391,6 +402,7 @@
 
             renderCards(data.horaWheel?.dayHoras, "pageDayHora", "border-gold-500/30", "text-gold-300");
             renderCards(data.horaWheel?.nightHoras, "pageNightHora", "border-gray-600/40", "text-amber-200");
+
             const pInfo = data.lunarFramework?.panchakInfo;
             const mInfo = data.lunarFramework?.moolInfo;
             const pmBox = document.getElementById("pagePanchakMoolBox");
@@ -398,7 +410,7 @@
                 pmBox.innerHTML = isHoraHindi
                     ? `
                         <div class="text-amber-300 font-bold text-sm font-cinzel border-b border-amber-500/20 pb-2">
-                            ⚡ पंचक एवं मूल स्थिति (प्रकार व नियम)
+                            ⚡ पंचक एवं मूल स्थिति (प्रकार, चरण, उपाय व नियम)
                         </div>
                         ${pInfo ? `
                             <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
@@ -409,17 +421,19 @@
                             </div>
                         ` : ""}
                         ${mInfo ? `
-                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
-                                <div class="text-gold-300 font-bold">${mInfo.labelHi}</div>
-                                <div class="text-gray-300">${mInfo.summaryHi}</div>
-                                <div class="text-emerald-300"><b>✓ क्या करें:</b> ${mInfo.doHi}</div>
-                                <div class="text-rose-300"><b>✗ क्या न करें:</b> ${mInfo.dontHi}</div>
+                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-purple-500/30 space-y-1.5">
+                                <div class="text-purple-200 font-bold">${mInfo.labelHi}</div>
+                                <div class="text-gray-200">${mInfo.summaryHi}</div>
+                                <div class="text-emerald-300"><b>✓ किसके लिए अच्छा है:</b> ${mInfo.favorableForHi}</div>
+                                <div class="text-rose-300"><b>✗ किसके लिए सावधानी / अच्छा नहीं:</b> ${mInfo.cautionaryForHi}</div>
+                                <div class="text-amber-200"><b>✦ उपाय:</b> ${mInfo.remedyHi}</div>
+                                ${mInfo.shantiDate ? `<div class="text-gold-300 font-mono text-[11px]"><b>🗓 संभावित तिथि व समय:</b> ${mInfo.shantiWindowHi}</div>` : ""}
                             </div>
                         ` : ""}
                     `
                     : `
                         <div class="text-amber-300 font-bold text-sm font-cinzel border-b border-amber-500/20 pb-2">
-                            ⚡ Panchak & Mool Status (Types & Rules)
+                            ⚡ Panchak & Mool Status (Types, Pada, Remedies & Rules)
                         </div>
                         ${pInfo ? `
                             <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
@@ -430,11 +444,13 @@
                             </div>
                         ` : ""}
                         ${mInfo ? `
-                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
-                                <div class="text-gold-300 font-bold">${mInfo.labelEn}</div>
-                                <div class="text-gray-300">${mInfo.summaryEn}</div>
-                                <div class="text-emerald-300"><b>✓ Do:</b> ${mInfo.doEn}</div>
-                                <div class="text-rose-300"><b>✗ Don't:</b> ${mInfo.dontEn}</div>
+                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-purple-500/30 space-y-1.5">
+                                <div class="text-purple-200 font-bold">${mInfo.labelEn}</div>
+                                <div class="text-gray-200">${mInfo.summaryEn}</div>
+                                <div class="text-emerald-300"><b>✓ Favorable for:</b> ${mInfo.favorableForEn}</div>
+                                <div class="text-rose-300"><b>✗ Cautionary / Less favorable:</b> ${mInfo.cautionaryForEn}</div>
+                                <div class="text-amber-200"><b>✦ Remedy:</b> ${mInfo.remedyEn}</div>
+                                ${mInfo.shantiDate ? `<div class="text-gold-300 font-mono text-[11px]"><b>🗓 Suggested Date & Time:</b> ${mInfo.shantiWindowEn}</div>` : ""}
                             </div>
                         ` : ""}
                     `;
@@ -769,6 +785,229 @@
                     document.getElementById("kg-hb-country").value = "India";
                 }
                 setTimeout(() => closeHoraBookingModal(), 1400);
+            } catch (err) {
+                statusEl.className = "text-xs font-semibold rounded-xl p-2.5 bg-amber-500/15 border border-amber-500/40 text-amber-300";
+                statusEl.innerText = hi
+                    ? "नेटवर्क त्रुटि — कृपया व्हाट्सएप (+91 95067 95756) या ईमेल (kaalgya@gmail.com) से संपर्क करें।"
+                    : "Network error — please contact via WhatsApp (+91 95067 95756) or Email (kaalgya@gmail.com).";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = origText;
+            }
+        }
+    </script>
+
+    <!-- KAALGYA MOOL SHANTI PUJA BOOKING MODAL (BILINGUAL) -->
+    <div id="kg-mool-shanti-modal" class="fixed inset-0 z-[9998] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="max-w-lg w-full rounded-3xl border border-gold-500/40 bg-[#0B0D14] p-6 sm:p-7 text-gray-200 space-y-4 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeMoolShantiModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-[#121520] border border-gold-500/40 text-gold-300 hover:text-white flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold">×</button>
+
+            <div>
+                <div id="kg-ms-badge" class="text-[10px] font-mono uppercase tracking-widest text-amber-400">KAALGYA • MOOL SHANTI PUJA</div>
+                <h3 id="kg-ms-heading" class="text-xl font-bold font-cinzel text-gold-300 mt-1">मूल शांति पूजा बुकिंग</h3>
+                <p id="kg-ms-subtext" class="text-xs text-gray-400 mt-1">बच्चे का जन्म विवरण व अभिभावकों की जानकारी भरें।</p>
+            </div>
+
+            <form id="kg-mool-shanti-form" onsubmit="submitMoolShantiBooking(event)" class="space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="lbl-ms-child-name" for="kg-ms-child-name" class="block text-gold-200 font-semibold mb-1">बच्चे का नाम *</label>
+                        <input id="kg-ms-child-name" name="childName" type="text" required placeholder="बच्चे का पूरा नाम" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label id="lbl-ms-gotra" for="kg-ms-gotra" class="block text-gold-200 font-semibold mb-1">गोत्र (वैकल्पिक)</label>
+                        <input id="kg-ms-gotra" name="gotra" type="text" placeholder="गोत्र (यदि ज्ञात हो)" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="lbl-ms-father" for="kg-ms-father" class="block text-gold-200 font-semibold mb-1">पिता का नाम *</label>
+                        <input id="kg-ms-father" name="fatherName" type="text" required placeholder="पिता का पूरा नाम" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label id="lbl-ms-mother" for="kg-ms-mother" class="block text-gold-200 font-semibold mb-1">माता का नाम *</label>
+                        <input id="kg-ms-mother" name="motherName" type="text" required placeholder="माता का पूरा नाम" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="lbl-ms-phone" for="kg-ms-phone" class="block text-gold-200 font-semibold mb-1">फ़ोन / WhatsApp नंबर *</label>
+                        <input id="kg-ms-phone" name="phone" type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label id="lbl-ms-email" for="kg-ms-email" class="block text-gold-200 font-semibold mb-1">ईमेल आईडी *</label>
+                        <input id="kg-ms-email" name="email" type="email" required placeholder="name@example.com" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="lbl-ms-dob" for="kg-ms-dob" class="block text-gold-200 font-semibold mb-1">DOB (जन्म तिथि) *</label>
+                        <input id="kg-ms-dob" name="dob" type="date" required class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label id="lbl-ms-tob" for="kg-ms-tob" class="block text-gold-200 font-semibold mb-1">TOB (जन्म समय) *</label>
+                        <input id="kg-ms-tob" name="tob" type="time" step="1" required class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label id="lbl-ms-place" for="kg-ms-place" class="block text-gold-200 font-semibold mb-1">Place (जन्म स्थान) *</label>
+                        <input id="kg-ms-place" name="place" type="text" required placeholder="शहर / कस्बा" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label id="lbl-ms-state" for="kg-ms-state" class="block text-gold-200 font-semibold mb-1">State (राज्य) *</label>
+                        <input id="kg-ms-state" name="state" type="text" required placeholder="राज्य का नाम" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label id="lbl-ms-country" for="kg-ms-country" class="block text-gold-200 font-semibold mb-1">Country (देश) *</label>
+                        <input id="kg-ms-country" name="country" type="text" required value="India" placeholder="देश का नाम" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div id="kg-ms-status" class="hidden"></div>
+
+                <div class="pt-1 flex items-center justify-end gap-2.5">
+                    <button id="kg-ms-cancel-btn" type="button" onclick="closeMoolShantiModal()" class="px-4 py-2.5 rounded-xl border border-gold-500/30 text-gray-300 hover:text-white font-semibold cursor-pointer">
+                        रद्द करें
+                    </button>
+                    <button id="kg-ms-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold uppercase cursor-pointer">
+                        बुकिंग भेजें
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function applyMoolShantiLanguage() {
+            const hi = (typeof isHoraHindi !== "undefined") ? isHoraHindi : (localStorage.getItem("kaalgya_lang") !== "en");
+
+            const inlineBtn = document.getElementById("mool-shanti-book-btn");
+            const inlineNote = document.getElementById("mool-shanti-note-inline");
+            if (inlineBtn) inlineBtn.innerText = hi ? "मूल शांति पूजा बुक करें" : "Book Mool Shanti Puja";
+            if (inlineNote) {
+                inlineNote.innerText = hi
+                    ? "मूल / गंडमूल शांति पूजा व परामर्श हेतु नीचे बटन से बुकिंग करें।"
+                    : "Use the button to book Mool / Gandmool Shanti Puja & guidance.";
+            }
+
+            document.getElementById("kg-ms-badge").innerText = hi ? "KAALGYA • मूल शांति पूजा" : "KAALGYA • MOOL SHANTI PUJA";
+            document.getElementById("kg-ms-heading").innerText = hi ? "मूल शांति पूजा बुकिंग" : "Mool Shanti Puja Booking";
+            document.getElementById("kg-ms-subtext").innerText = hi
+                ? "बच्चे का जन्म विवरण व अभिभावकों की जानकारी भरें।"
+                : "Fill in child's birth details and parents' information.";
+
+            document.getElementById("lbl-ms-child-name").innerText = hi ? "बच्चे का नाम *" : "Child's Name *";
+            document.getElementById("kg-ms-child-name").placeholder = hi ? "बच्चे का पूरा नाम" : "Child's full name";
+
+            document.getElementById("lbl-ms-gotra").innerText = hi ? "गोत्र (वैकल्पिक)" : "Gotra (Optional)";
+            document.getElementById("kg-ms-gotra").placeholder = hi ? "गोत्र (यदि ज्ञात हो)" : "Gotra (if known)";
+
+            document.getElementById("lbl-ms-father").innerText = hi ? "पिता का नाम *" : "Father's Name *";
+            document.getElementById("kg-ms-father").placeholder = hi ? "पिता का पूरा नाम" : "Father's full name";
+
+            document.getElementById("lbl-ms-mother").innerText = hi ? "माता का नाम *" : "Mother's Name *";
+            document.getElementById("kg-ms-mother").placeholder = hi ? "माता का पूरा नाम" : "Mother's full name";
+
+            document.getElementById("lbl-ms-phone").innerText = hi ? "फ़ोन / WhatsApp नंबर *" : "Phone / WhatsApp Number *";
+            document.getElementById("lbl-ms-email").innerText = hi ? "ईमेल आईडी *" : "Email ID *";
+
+            document.getElementById("lbl-ms-dob").innerText = hi ? "DOB (जन्म तिथि) *" : "DOB (Date of Birth) *";
+            document.getElementById("lbl-ms-tob").innerText = hi ? "TOB (जन्म समय) *" : "TOB (Time of Birth) *";
+
+            document.getElementById("lbl-ms-place").innerText = hi ? "Place (जन्म स्थान) *" : "Place (Birth Place) *";
+            document.getElementById("kg-ms-place").placeholder = hi ? "शहर / कस्बा" : "City or town";
+
+            document.getElementById("lbl-ms-state").innerText = hi ? "State (राज्य) *" : "State *";
+            document.getElementById("kg-ms-state").placeholder = hi ? "राज्य का नाम" : "State name";
+
+            document.getElementById("lbl-ms-country").innerText = hi ? "Country (देश) *" : "Country *";
+            document.getElementById("kg-ms-country").placeholder = hi ? "देश का नाम" : "Country name";
+
+            document.getElementById("kg-ms-cancel-btn").innerText = hi ? "रद्द करें" : "Cancel";
+            document.getElementById("kg-ms-submit-btn").innerText = hi ? "बुकिंग भेजें" : "Submit Booking";
+        }
+
+        function openMoolShantiModal() {
+            applyMoolShantiLanguage();
+            const modal = document.getElementById("kg-mool-shanti-modal");
+            const statusEl = document.getElementById("kg-ms-status");
+            if (statusEl) {
+                statusEl.className = "hidden";
+                statusEl.innerText = "";
+            }
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+        }
+
+        function closeMoolShantiModal() {
+            const modal = document.getElementById("kg-mool-shanti-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        async function submitMoolShantiBooking(event) {
+            event.preventDefault();
+            const hi = (typeof isHoraHindi !== "undefined") ? isHoraHindi : (localStorage.getItem("kaalgya_lang") !== "en");
+            const form = document.getElementById("kg-mool-shanti-form");
+            const statusEl = document.getElementById("kg-ms-status");
+            const submitBtn = document.getElementById("kg-ms-submit-btn");
+            if (!form || !statusEl || !submitBtn) return;
+
+            const origText = submitBtn.innerText;
+            submitBtn.disabled = true;
+            submitBtn.innerText = hi ? "भेजा जा रहा है..." : "Submitting...";
+
+            const mInfo = cachedHoraData?.lunarFramework?.moolInfo || {};
+
+            const payload = {
+                type: "booking_lead",
+                source: "mool_shanti_booking",
+                service_interest: "Mool Shanti Puja",
+                package_title: "Mool Shanti Puja",
+                language: hi ? "hi" : "en",
+                pageUrl: window.location.href,
+                childName: document.getElementById("kg-ms-child-name")?.value.trim() || "",
+                gotra: document.getElementById("kg-ms-gotra")?.value.trim() || "",
+                fatherName: document.getElementById("kg-ms-father")?.value.trim() || "",
+                motherName: document.getElementById("kg-ms-mother")?.value.trim() || "",
+                phone: document.getElementById("kg-ms-phone")?.value.trim() || "",
+                email: document.getElementById("kg-ms-email")?.value.trim() || "",
+                dob: document.getElementById("kg-ms-dob")?.value || "",
+                tob: document.getElementById("kg-ms-tob")?.value || "",
+                birth_place: document.getElementById("kg-ms-place")?.value.trim() || "",
+                state: document.getElementById("kg-ms-state")?.value.trim() || "",
+                country: document.getElementById("kg-ms-country")?.value.trim() || "India",
+                moolType: mInfo.typeNameEn || "",
+                moolCharan: mInfo.charan || "",
+                suggestedShantiDate: mInfo.shantiDate || ""
+            };
+
+            try {
+                await fetch(KAALGYA_BACKEND_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                statusEl.className = "text-xs font-semibold rounded-xl p-2.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+                statusEl.innerText = hi
+                    ? "✓ मूल शांति पूजा बुकिंग अनुरोध दर्ज हो गया है। शीघ्र ही संपर्क किया जाएगा।"
+                    : "✓ Mool Shanti Puja booking request recorded. Our team will contact you shortly.";
+                form.reset();
+                if (document.getElementById("kg-ms-country")) {
+                    document.getElementById("kg-ms-country").value = "India";
+                }
+                setTimeout(() => closeMoolShantiModal(), 1400);
             } catch (err) {
                 statusEl.className = "text-xs font-semibold rounded-xl p-2.5 bg-amber-500/15 border border-amber-500/40 text-amber-300";
                 statusEl.innerText = hi
