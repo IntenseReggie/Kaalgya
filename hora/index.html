@@ -252,6 +252,45 @@
             return horaGuidelines.Jupiter;
         }
 
+        function isPanchakOpportunityType(pInfo) {
+            const raw = `${pInfo?.typeNameEn || ""} ${pInfo?.typeNameHi || ""} ${pInfo?.labelEn || ""} ${pInfo?.labelHi || ""}`.toLowerCase();
+            return raw.includes("raj") || raw.includes("राज") || raw.includes("shubh") || raw.includes("शुभ");
+        }
+
+        function getPanchakTimingLine(data, pInfo) {
+            const nakSpan = data?.lunarFramework?.nakshatraSpan || {};
+            const reqDate = data?.requestedDate || "";
+            const startStr = nakSpan.start || "";
+            const endStr = nakSpan.end || "";
+            const nextTrans = nakSpan.transition;
+
+            if (isHoraHindi) {
+                let txt = reqDate ? `दिनांक ${reqDate} के लिए गणना` : "दैनिक गणना";
+                if (startStr && endStr) {
+                    txt += ` • नक्षत्र/अवधि: ${startStr} से ${endStr}`;
+                }
+                if (nextTrans && nextTrans.name && nextTrans.startsAt) {
+                    txt += ` (परिवर्तन: ${nextTrans.startsAt} तक/से ${nextTrans.name})`;
+                }
+                if (pInfo && pInfo.active && endStr) {
+                    txt += ` • संभावित समाप्ति/बदलाव: ${endStr}`;
+                }
+                return txt;
+            } else {
+                let txt = reqDate ? `Calculated for ${reqDate}` : "Daily calculation";
+                if (startStr && endStr) {
+                    txt += ` • Window: ${startStr} to ${endStr}`;
+                }
+                if (nextTrans && nextTrans.name && nextTrans.startsAt) {
+                    txt += ` (Transition: ${nextTrans.name} at ${nextTrans.startsAt})`;
+                }
+                if (pInfo && pInfo.active && endStr) {
+                    txt += ` • Expected end/shift: ${endStr}`;
+                }
+                return txt;
+            }
+        }
+
         function applyHoraLabels() {
             document.documentElement.lang = isHoraHindi ? "hi" : "en";
             document.getElementById("hora-lang-btn").innerText = isHoraHindi ? "English" : "हिन्दी";
@@ -407,22 +446,45 @@
             const mInfo = data.lunarFramework?.moolInfo;
             const pmBox = document.getElementById("pagePanchakMoolBox");
             if (pmBox && (pInfo || mInfo)) {
+                const isOpp = isPanchakOpportunityType(pInfo);
+                const timingLine = getPanchakTimingLine(data, pInfo);
+                const pCardStyle = !pInfo?.active
+                    ? "bg-obsidian-950/70 border-gold-500/25"
+                    : (isOpp
+                        ? "bg-emerald-950/25 border-emerald-400/60 shadow-[0_0_20px_rgba(16,185,129,0.12)]"
+                        : "bg-rose-950/25 border-rose-500/60 shadow-[0_0_20px_rgba(244,63,94,0.12)]");
+                const pBadge = !pInfo?.active
+                    ? (isHoraHindi ? "सामान्य / निष्क्रिय" : "INACTIVE / NORMAL")
+                    : (isOpp
+                        ? (isHoraHindi ? "✦ शुभ अवसर (OPPORTUNITY)" : "✦ OPPORTUNITY (AUSPICIOUS)")
+                        : (isHoraHindi ? "⚠ अशुभ चेतावनी (WARNING)" : "⚠ WARNING (CAUTIONARY)"));
+                const pBadgeClass = !pInfo?.active
+                    ? "bg-gold-500/15 text-gold-300 border-gold-500/30"
+                    : (isOpp
+                        ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/50"
+                        : "bg-rose-500/20 text-rose-300 border-rose-400/50");
+                const pTitleClass = !pInfo?.active ? "text-gold-300" : (isOpp ? "text-emerald-300" : "text-rose-300");
+
                 pmBox.innerHTML = isHoraHindi
                     ? `
                         <div class="text-amber-300 font-bold text-sm font-cinzel border-b border-amber-500/20 pb-2">
-                            ⚡ पंचक एवं मूल स्थिति (प्रकार, चरण, उपाय व नियम)
+                            ⚡ पंचक एवं मूल स्थिति (समय, शुभ/अशुभ प्रकृति, चरण, उपाय व नियम)
                         </div>
                         ${pInfo ? `
-                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
-                                <div class="text-gold-300 font-bold">${pInfo.labelHi}</div>
-                                <div class="text-gray-300">${pInfo.summaryHi}</div>
+                            <div class="p-3.5 rounded-xl border ${pCardStyle} space-y-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="${pTitleClass} font-bold text-sm">${pInfo.labelHi}</div>
+                                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${pBadgeClass}">${pBadge}</span>
+                                </div>
+                                <div class="text-amber-200/90 font-mono text-[11px]">🕒 ${timingLine}</div>
+                                <div class="text-gray-200">${pInfo.summaryHi}</div>
                                 <div class="text-emerald-300"><b>✓ क्या करें:</b> ${pInfo.doHi}</div>
                                 <div class="text-rose-300"><b>✗ क्या न करें:</b> ${pInfo.dontHi}</div>
                             </div>
                         ` : ""}
                         ${mInfo ? `
-                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-purple-500/30 space-y-1.5">
-                                <div class="text-purple-200 font-bold">${mInfo.labelHi}</div>
+                            <div class="p-3.5 rounded-xl bg-obsidian-950/70 border border-purple-500/30 space-y-1.5">
+                                <div class="text-purple-200 font-bold text-sm">${mInfo.labelHi}</div>
                                 <div class="text-gray-200">${mInfo.summaryHi}</div>
                                 <div class="text-emerald-300"><b>✓ किसके लिए अच्छा है:</b> ${mInfo.favorableForHi}</div>
                                 <div class="text-rose-300"><b>✗ किसके लिए सावधानी / अच्छा नहीं:</b> ${mInfo.cautionaryForHi}</div>
@@ -433,19 +495,23 @@
                     `
                     : `
                         <div class="text-amber-300 font-bold text-sm font-cinzel border-b border-amber-500/20 pb-2">
-                            ⚡ Panchak & Mool Status (Types, Pada, Remedies & Rules)
+                            ⚡ Panchak & Mool Status (Timing, Opportunity/Warning, Pada, Remedies & Rules)
                         </div>
                         ${pInfo ? `
-                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-amber-500/20 space-y-1">
-                                <div class="text-gold-300 font-bold">${pInfo.labelEn}</div>
-                                <div class="text-gray-300">${pInfo.summaryEn}</div>
+                            <div class="p-3.5 rounded-xl border ${pCardStyle} space-y-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="${pTitleClass} font-bold text-sm">${pInfo.labelEn}</div>
+                                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${pBadgeClass}">${pBadge}</span>
+                                </div>
+                                <div class="text-amber-200/90 font-mono text-[11px]">🕒 ${timingLine}</div>
+                                <div class="text-gray-200">${pInfo.summaryEn}</div>
                                 <div class="text-emerald-300"><b>✓ Do:</b> ${pInfo.doEn}</div>
                                 <div class="text-rose-300"><b>✗ Don't:</b> ${pInfo.dontEn}</div>
                             </div>
                         ` : ""}
                         ${mInfo ? `
-                            <div class="p-3 rounded-xl bg-obsidian-950/70 border border-purple-500/30 space-y-1.5">
-                                <div class="text-purple-200 font-bold">${mInfo.labelEn}</div>
+                            <div class="p-3.5 rounded-xl bg-obsidian-950/70 border border-purple-500/30 space-y-1.5">
+                                <div class="text-purple-200 font-bold text-sm">${mInfo.labelEn}</div>
                                 <div class="text-gray-200">${mInfo.summaryEn}</div>
                                 <div class="text-emerald-300"><b>✓ Favorable for:</b> ${mInfo.favorableForEn}</div>
                                 <div class="text-rose-300"><b>✗ Cautionary / Less favorable:</b> ${mInfo.cautionaryForEn}</div>
@@ -805,19 +871,32 @@
             <div>
                 <div id="kg-ms-badge" class="text-[10px] font-mono uppercase tracking-widest text-amber-400">KAALGYA • MOOL SHANTI PUJA</div>
                 <h3 id="kg-ms-heading" class="text-xl font-bold font-cinzel text-gold-300 mt-1">मूल शांति पूजा बुकिंग</h3>
-                <p id="kg-ms-subtext" class="text-xs text-gray-400 mt-1">बच्चे का जन्म विवरण व अभिभावकों की जानकारी भरें।</p>
+                <p id="kg-ms-subtext" class="text-xs text-gray-400 mt-1">पुत्र/पुत्री, संतान क्रम, जन्म विवरण व अभिभावकों की जानकारी भरें।</p>
             </div>
 
             <form id="kg-mool-shanti-form" onsubmit="submitMoolShantiBooking(event)" class="space-y-3 text-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label id="lbl-ms-child-name" for="kg-ms-child-name" class="block text-gold-200 font-semibold mb-1">बच्चे का नाम *</label>
-                        <input id="kg-ms-child-name" name="childName" type="text" required placeholder="बच्चे का पूरा नाम" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                        <label id="lbl-ms-gender" for="kg-ms-gender" class="block text-gold-200 font-semibold mb-1">पुत्र / पुत्री *</label>
+                        <select id="kg-ms-gender" name="childGender" required class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                            <option id="opt-ms-son" value="Son">पुत्र (Son)</option>
+                            <option id="opt-ms-daughter" value="Daughter">पुत्री (Daughter)</option>
+                        </select>
                     </div>
                     <div>
-                        <label id="lbl-ms-gotra" for="kg-ms-gotra" class="block text-gold-200 font-semibold mb-1">गोत्र (वैकल्पिक)</label>
-                        <input id="kg-ms-gotra" name="gotra" type="text" placeholder="गोत्र (यदि ज्ञात हो)" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                        <label id="lbl-ms-order" for="kg-ms-order" class="block text-gold-200 font-semibold mb-1">यह कौन-सी संतान है? *</label>
+                        <select id="kg-ms-order" name="childOrder" required class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
+                            <option id="opt-ms-first" value="First Child">प्रथम संतान (First Child)</option>
+                            <option id="opt-ms-second" value="Second Child">द्वितीय संतान (Second Child)</option>
+                            <option id="opt-ms-third" value="Third Child">तृतीय संतान (Third Child)</option>
+                            <option id="opt-ms-fourth" value="Fourth or More">चतुर्थ या अधिक (Fourth or More)</option>
+                        </select>
                     </div>
+                </div>
+
+                <div>
+                    <label id="lbl-ms-gotra" for="kg-ms-gotra" class="block text-gold-200 font-semibold mb-1">गोत्र (वैकल्पिक)</label>
+                    <input id="kg-ms-gotra" name="gotra" type="text" placeholder="गोत्र (यदि ज्ञात हो)" class="w-full rounded-xl bg-[#05060A] border border-gold-500/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-400">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -898,11 +977,18 @@
             document.getElementById("kg-ms-badge").innerText = hi ? "KAALGYA • मूल शांति पूजा" : "KAALGYA • MOOL SHANTI PUJA";
             document.getElementById("kg-ms-heading").innerText = hi ? "मूल शांति पूजा बुकिंग" : "Mool Shanti Puja Booking";
             document.getElementById("kg-ms-subtext").innerText = hi
-                ? "बच्चे का जन्म विवरण व अभिभावकों की जानकारी भरें।"
-                : "Fill in child's birth details and parents' information.";
+                ? "पुत्र/पुत्री, संतान क्रम, जन्म विवरण व अभिभावकों की जानकारी भरें।"
+                : "Select Son/Daughter, child order, birth details, and parents' information.";
 
-            document.getElementById("lbl-ms-child-name").innerText = hi ? "बच्चे का नाम *" : "Child's Name *";
-            document.getElementById("kg-ms-child-name").placeholder = hi ? "बच्चे का पूरा नाम" : "Child's full name";
+            document.getElementById("lbl-ms-gender").innerText = hi ? "पुत्र / पुत्री *" : "Son / Daughter *";
+            document.getElementById("opt-ms-son").innerText = hi ? "पुत्र (Son)" : "Son";
+            document.getElementById("opt-ms-daughter").innerText = hi ? "पुत्री (Daughter)" : "Daughter";
+
+            document.getElementById("lbl-ms-order").innerText = hi ? "यह कौन-सी संतान है? *" : "Child Order (First / Prior Children) *";
+            document.getElementById("opt-ms-first").innerText = hi ? "प्रथम संतान (First Child)" : "First Child";
+            document.getElementById("opt-ms-second").innerText = hi ? "द्वितीय संतान (Second Child)" : "Second Child";
+            document.getElementById("opt-ms-third").innerText = hi ? "तृतीय संतान (Third Child)" : "Third Child";
+            document.getElementById("opt-ms-fourth").innerText = hi ? "चतुर्थ या अधिक (Fourth or More)" : "Fourth or More";
 
             document.getElementById("lbl-ms-gotra").innerText = hi ? "गोत्र (वैकल्पिक)" : "Gotra (Optional)";
             document.getElementById("kg-ms-gotra").placeholder = hi ? "गोत्र (यदि ज्ञात हो)" : "Gotra (if known)";
@@ -975,7 +1061,8 @@
                 package_title: "Mool Shanti Puja",
                 language: hi ? "hi" : "en",
                 pageUrl: window.location.href,
-                childName: document.getElementById("kg-ms-child-name")?.value.trim() || "",
+                childGender: document.getElementById("kg-ms-gender")?.value || "",
+                childOrder: document.getElementById("kg-ms-order")?.value || "",
                 gotra: document.getElementById("kg-ms-gotra")?.value.trim() || "",
                 fatherName: document.getElementById("kg-ms-father")?.value.trim() || "",
                 motherName: document.getElementById("kg-ms-mother")?.value.trim() || "",
