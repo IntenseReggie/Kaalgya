@@ -286,7 +286,10 @@
             document.getElementById("langToggleBtn").innerText = isHi ? "EN" : "HI";
             document.getElementById("navBackText").innerText = isHi ? "मुख्य पृष्ठ" : "Main Home";
             document.getElementById("quickHomeReturn").innerText = isHi ? "← मुख्य पृष्ठ पर लौटें (Return to Home)" : "← Back to Main Homepage";
-            document.getElementById("navConsultBtn").innerText = isHi ? "परामर्श बुक करें" : "Book Consultation";
+            const consultBtn = document.getElementById("top-consult-btn");
+if (consultBtn) {
+    consultBtn.innerText = isHi ? "परामर्श बुक करें" : "Book Consultation";
+}
             document.getElementById("bannerTitle").innerText = isHi ? "द्वादश राशि गोचर चक्र" : "12 Signs Planetary Transit";
             
             document.getElementById("manifestoTag").innerText = isHi 
@@ -354,7 +357,7 @@ const wTextEn = (rashifalPayload && rashifalPayload.weekRangeEn) ? rashifalPaylo
                 const activeClasses = active ? "active-rashi-glow text-white" : "cosmic-glass-panel text-gray-300 hover:text-white";
                 return `
                     <button onclick="changeRashi(${r.id})" class="p-3.5 rounded-2xl ${activeClasses} flex flex-col items-center justify-center gap-1 transition-all cursor-pointer">
-                        <span class="text-2.5xl font-bold">${r.glyph}</span>
+                        <span class="text-2xl sm:text-3xl font-bold">${r.glyph}</span>
                         <span class="text-xs font-cinzel font-bold">${isHi ? r.nameHi : r.nameEn}</span>
                     </button>
                 `;
@@ -801,7 +804,7 @@ const wTextEn = (rashifalPayload && rashifalPayload.weekRangeEn) ? rashifalPaylo
             };
 
             try {
-                await fetch(KAALGYA_BACKEND_URL, {
+                await fetch(BACKEND_URL, {
                     method: "POST",
                     mode: "no-cors",
                     headers: { "Content-Type": "application/json" },
