@@ -16,11 +16,11 @@
     <meta property="og:description" content="सभी 16 संस्कारों का विस्तृत महत्व, देवता, विधान, फल और लाइव मुहूर्त—विवाह, गृह प्रवेश व भूमि पूजन सहित।">
     <meta property="og:image" content="https://kaalgya.com/guruji.jpg">
 
-    <link rel="preconnect" href="https://fonts.googleapis">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-
+    
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -475,7 +475,10 @@
             document.getElementById("muhurat-lang-btn").innerText = isMuhuratHindi ? "English" : "हिन्दी";
             document.getElementById("muhurat-return-top").innerText = isMuhuratHindi ? "← मुख्य पृष्ठ" : "← Main Page";
             document.getElementById("muhurat-return-bottom").innerText = isMuhuratHindi ? "← मुख्य पृष्ठ पर वापस जाएं" : "← Back to Main Page";
-            document.getElementById("muhurat-consult-top").innerText = isMuhuratHindi ? "परामर्श लें" : "Consult Now";
+            const consultTopBtn = document.getElementById("top-consult-btn");
+if (consultTopBtn) {
+    consultTopBtn.innerText = isMuhuratHindi ? "परामर्श लें" : "Consult Now";
+}
             document.getElementById("muhurat-main-title").innerText = isMuhuratHindi
                 ? "16 संस्कार मुहूर्त: शास्त्रीय महत्व, देवता, विधान, फल व अवरोध"
                 : "16 Sanskaar Muhurat: Significance, Deities, Protocol, Fruits & Pitfalls";
