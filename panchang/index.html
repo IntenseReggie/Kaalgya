@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>विस्तृत पंचांग, पर्व व भद्रा सारणी | KAALGYA</title>
-  <meta name="description" content="KAALGYA सूक्ष्म वैदिक पंचांग: तिथि, नक्षत्र, भद्रा समय (मुख/पुच्छ), आगामी भद्रा, पंचक, मूल, 24 एकादशी, स्नान-तीर्थ फ़िल्टर और 16 संस्कार मुहूर्त।">
-  <meta name="keywords" content="Kaalgya Panchang, Bhadra Timing, Mukha Puchha, Upcoming Bhadra, 24 Ekadashi, Snan Filter, 16 Sanskar Muhurat, Delhi Panchang">
+  <meta name="description" content="KAALGYA सूक्ष्म वैदिक पंचांग: सूर्योदय-सूर्यास्त, तिथि, नक्षत्र, भद्रा समय (मुख/पुच्छ), पंचक, मूल, 24 एकादशी, स्नान-तीर्थ फ़िल्टर और 16 संस्कार मुहूर्त।">
+  <meta name="keywords" content="Kaalgya Panchang, Bhadra Timing, Mukha Puchha, Upcoming Bhadra, Panchak, Gandmool, 24 Ekadashi, Snan Filter, Delhi Panchang">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#030305">
   <link rel="canonical" href="https://kaalgya.com/panchang/">
@@ -14,19 +14,17 @@
   <link rel="icon" type="image/jpeg" href="https://kaalgya.com/guruji.jpg">
   <link rel="apple-touch-icon" href="https://kaalgya.com/guruji.jpg">
 
-  <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KAALGYA">
   <meta property="og:url" content="https://kaalgya.com/panchang/">
   <meta property="og:title" content="विस्तृत पंचांग, पर्व व भद्रा सारणी | KAALGYA">
-  <meta property="og:description" content="लाइव तिथि, नक्षत्र, भद्रा समय (मुख/पुच्छ), आगामी भद्रा, पंचक, मूल और बहु-संप्रदाय पर्व सूची।">
+  <meta property="og:description" content="लाइव सूर्योदय-अस्त, तिथि, नक्षत्र, भद्रा (मुख/पुच्छ), पंचक, मूल और बहु-संप्रदाय पर्व सूची।">
   <meta property="og:image" content="https://kaalgya.com/banner-panchang.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="KAALGYA Panchang & Bhadra Schedule">
-  <meta name="twitter:description" content="Exact Bhadra timing, upcoming Bhadra, festivals, snan filters, and 16 sanskars.">
+  <meta name="twitter:description" content="Exact Bhadra timing, Panchak, Mool, festivals, snan filters, and 16 sanskars.">
   <meta name="twitter:image" content="https://kaalgya.com/banner-panchang.jpg">
 
-  <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -99,7 +97,7 @@
     </svg>
   </div>
 
-  <div class="max-w-6xl mx-auto space-y-8 relative z-10">
+  <div class="max-w-6xl mx-auto space-y-7 relative z-10">
     <!-- Top Bar -->
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gold-500/25 pb-4">
       <div class="flex items-center gap-4">
@@ -124,7 +122,7 @@
       </div>
     </div>
 
-    <!-- Panchang Master Banner -->
+    <!-- Banner -->
     <div class="master-banner-slot">
       <img src="banner-panchang.jpg" onerror="this.onerror=null; this.src='../banner-panchang.jpg';" alt="दैनिक सूक्ष्म वैदिक पंचांग">
       <div class="master-banner-badge">
@@ -132,15 +130,26 @@
       </div>
     </div>
 
-    <!-- Controls & Filters -->
-    <div class="glass rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+    <!-- Top Date & Vaar Header + Quick Switcher -->
+    <div class="glass rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div>
-        <label id="lDate" for="pDate" class="text-gold-300 block mb-1 font-semibold">दिनांक चुनें</label>
-        <input id="pDate" type="date" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white">
+        <div id="tSelectedLabel" class="text-[11px] font-mono uppercase tracking-widest text-gold-400">चयनित तिथि व वार</div>
+        <div id="pCalDate" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">लोड हो रहा है...</div>
+        <div id="pMasaPaksha" class="text-xs text-amber-200 mt-1">--</div>
       </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button type="button" onclick="shiftDate(-1)" class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-gold-500/40 text-gold-300 hover:text-white font-bold cursor-pointer">← <span id="tPrev">पिछला दिन</span></button>
+        <input id="pDate" type="date" onchange="loadAllPanchang()" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/50 text-white font-mono">
+        <button type="button" onclick="shiftDate(1)" class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-gold-500/40 text-gold-300 hover:text-white font-bold cursor-pointer"><span id="tNext">अगला दिन</span> →</button>
+        <button type="button" onclick="setToday()" id="tToday" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold cursor-pointer">आज</button>
+      </div>
+    </div>
+
+    <!-- Multi-Faith & River Filters -->
+    <div class="glass rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
       <div>
         <label id="lRel" for="fReligion" class="text-gold-300 block mb-1 font-semibold">धर्म</label>
-        <select id="fReligion" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white">
+        <select id="fReligion" onchange="loadAllPanchang()" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white">
           <option value="">सभी / All</option>
           <option value="हिन्दू">हिन्दू (Hindu)</option>
           <option value="जैन">जैन (Jain)</option>
@@ -149,7 +158,7 @@
       </div>
       <div>
         <label id="lCat" for="fCategory" class="text-gold-300 block mb-1 font-semibold">श्रेणी</label>
-        <select id="fCategory" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white">
+        <select id="fCategory" onchange="loadAllPanchang()" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white">
           <option value="">सभी / All</option>
           <option value="व्रत">व्रत (Vrat)</option>
           <option value="पर्व">पर्व (Festival)</option>
@@ -159,7 +168,7 @@
       </div>
       <div>
         <label id="lRiver" for="fRiver" class="text-gold-300 block mb-1 font-semibold">नदी / तीर्थ स्नान</label>
-        <select id="fRiver" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white">
+        <select id="fRiver" onchange="loadAllPanchang()" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-gold-500/35 text-white">
           <option value="">सभी / All</option>
           <option value="गंगा">गंगा (Ganga)</option>
           <option value="यमुना">यमुना (Yamuna)</option>
@@ -174,28 +183,113 @@
       </div>
     </div>
 
-    <!-- Summary Cards -->
+    <!-- Separate Core Boxes: Sunrise/Sunset, Tithi, Nakshatra -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-      <div class="glass rounded-2xl p-5 space-y-1.5">
-        <div id="hLunar" class="text-gold-400 font-mono uppercase">तिथि व नक्षत्र</div>
-        <div id="pCalDate" class="text-base font-bold text-white">लोड हो रहा है...</div>
-        <div id="pTithi" class="text-gray-200">--</div>
-        <div id="pNakshatra" class="text-gray-300">--</div>
-        <div id="pCombustion" class="text-amber-300 pt-1">--</div>
+      <!-- Sunrise / Sunset Box -->
+      <div class="glass rounded-2xl p-5 space-y-2.5 border-amber-400/45">
+        <div class="flex items-center justify-between">
+          <span id="hSunBox" class="text-amber-300 font-mono uppercase font-bold">सूर्योदय व सूर्यास्त</span>
+          <span class="text-lg">🌅🌇</span>
+        </div>
+        <div class="flex items-center justify-between bg-obsidian-900/90 px-3 py-2 rounded-xl border border-gold-500/20">
+          <span class="text-gray-300">🌅 <span id="lSunrise">सूर्योदय</span></span>
+          <strong id="pSunrise" class="text-amber-300 font-mono">--</strong>
+        </div>
+        <div class="flex items-center justify-between bg-obsidian-900/90 px-3 py-2 rounded-xl border border-gold-500/20">
+          <span class="text-gray-300">🌇 <span id="lSunset">सूर्यास्त</span></span>
+          <strong id="pSunset" class="text-orange-300 font-mono">--</strong>
+        </div>
+        <div class="flex items-center justify-between bg-obsidian-900/90 px-3 py-2 rounded-xl border border-gold-500/20">
+          <span class="text-gray-300">☀️ <span id="lNoon">मध्याह्न</span></span>
+          <strong id="pNoon" class="text-gold-300 font-mono">--</strong>
+        </div>
       </div>
-      <div class="glass rounded-2xl p-5 space-y-1.5">
-        <div id="hBhadra" class="text-rose-400 font-mono uppercase">भद्रा (विष्टि करण) समय</div>
-        <div id="pBhadraStatus" class="text-base font-bold text-white">--</div>
+
+      <!-- Tithi Box -->
+      <div class="glass rounded-2xl p-5 space-y-2 border-gold-400/45">
+        <div class="flex items-center justify-between">
+          <span id="hTithiBox" class="text-gold-300 font-mono uppercase font-bold">तिथि (Tithi)</span>
+          <span class="text-lg">🌙</span>
+        </div>
+        <div id="pTithiMain" class="text-base font-bold text-white">--</div>
+        <div id="pTithiSpan" class="text-gray-300 leading-relaxed">--</div>
+        <div id="pTithiNext" class="text-amber-300 text-[11px]">--</div>
+      </div>
+
+      <!-- Nakshatra Box -->
+      <div class="glass rounded-2xl p-5 space-y-2 border-indigo-400/40">
+        <div class="flex items-center justify-between">
+          <span id="hNakBox" class="text-indigo-300 font-mono uppercase font-bold">नक्षत्र (Nakshatra)</span>
+          <span class="text-lg">✨</span>
+        </div>
+        <div id="pNakMain" class="text-base font-bold text-white">--</div>
+        <div id="pNakSpan" class="text-gray-300 leading-relaxed">--</div>
+        <div id="pNakNext" class="text-indigo-200 text-[11px]">--</div>
+      </div>
+    </div>
+
+    <!-- Separate Dosha / Window Boxes: Bhadra, Panchak, Mool -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+      <!-- Bhadra Box -->
+      <div class="glass rounded-2xl p-5 space-y-2 border-rose-500/45">
+        <div class="flex items-center justify-between">
+          <span id="hBhadraBox" class="text-rose-400 font-mono uppercase font-bold">भद्रा (विष्टि करण)</span>
+          <span class="text-lg">⏳</span>
+        </div>
+        <div id="pBhadraStatus" class="text-sm font-bold text-white">--</div>
         <div id="pBhadraSpan" class="text-rose-200">--</div>
         <div id="pBhadraMP" class="text-gray-300">--</div>
-        <div id="pBhadraNext" class="text-amber-300 pt-1">--</div>
+        <div id="pBhadraNext" class="text-amber-300 text-[11px]">--</div>
       </div>
-      <div class="glass rounded-2xl p-5 space-y-1.5">
-        <div id="hSun" class="text-emerald-400 font-mono uppercase">सूर्य व पंचक / मूल</div>
-        <div id="pSun" class="text-white font-mono">--</div>
-        <div id="pPanchak" class="text-gray-200">--</div>
-        <div id="pMool" class="text-gray-300">--</div>
+
+      <!-- Panchak Box -->
+      <div class="glass rounded-2xl p-5 space-y-2 border-amber-500/45">
+        <div class="flex items-center justify-between">
+          <span id="hPanchakBox" class="text-amber-300 font-mono uppercase font-bold">पंचक (Panchak)</span>
+          <span class="text-lg">🔱</span>
+        </div>
+        <div id="pPanchakLabel" class="text-sm font-bold text-white">--</div>
+        <div id="pPanchakTiming" class="text-gray-300">--</div>
       </div>
+
+      <!-- Mool / Gandmool Box -->
+      <div class="glass rounded-2xl p-5 space-y-2 border-purple-400/45">
+        <div class="flex items-center justify-between">
+          <span id="hMoolBox" class="text-purple-300 font-mono uppercase font-bold">मूल / गंडमूल (Mool)</span>
+          <span class="text-lg">🪷</span>
+        </div>
+        <div id="pMoolLabel" class="text-sm font-bold text-white">--</div>
+        <div id="pMoolShanti" class="text-gray-300">--</div>
+      </div>
+    </div>
+
+    <!-- KAALGYA Edge Box: Muhurat, Rahu/Abhijit & Combustion -->
+    <div class="glass rounded-3xl p-6 space-y-4 border-gold-400/50">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="hEdgeBox" class="text-lg font-bold font-cinzel text-gold-300">✦ KAALGYA विशेष: शुभ-अशुभ काल, अस्त स्थिति व विश्वास मानक</h2>
+        <span id="pCombustionBadge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono text-[11px]">--</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-obsidian-900 border border-emerald-500/30">
+          <div class="text-emerald-300 font-semibold">अभिजीत मुहूर्त</div>
+          <div id="pAbhijit" class="text-white font-mono mt-1">--</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-obsidian-900 border border-rose-500/30">
+          <div class="text-rose-300 font-semibold">राहुकाल</div>
+          <div id="pRahu" class="text-white font-mono mt-1">--</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-obsidian-900 border border-amber-500/30">
+          <div class="text-amber-300 font-semibold">यमगण्ड / गुलिक</div>
+          <div id="pYamaGulika" class="text-white font-mono mt-1">--</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-obsidian-900 border border-gold-500/30">
+          <div class="text-gold-300 font-semibold">ब्रह्म मुहूर्त</div>
+          <div id="pBrahma" class="text-white font-mono mt-1">--</div>
+        </div>
+      </div>
+      <p id="pEdgeNote" class="text-xs text-gray-300 leading-relaxed">
+        सामान्य कैलेंडर केवल तारीख दिखाते हैं; KAALGYA में <strong>भद्रा (मुख/पुच्छ)</strong>, <strong>आगामी भद्रा</strong>, <strong>पंचक</strong>, <strong>गंडमूल शांति विंडो</strong>, <strong>गुरु-शुक्र अस्त चेतावनी</strong> और <strong>बहु-संप्रदाय/नदी-स्नान फ़िल्टर</strong> एक ही जगह मिलते हैं।
+      </p>
     </div>
 
     <!-- Events List -->
@@ -213,7 +307,7 @@
       <div id="pUpcomingBhadra" class="overflow-x-auto text-xs text-gray-200">लोड हो रहा है...</div>
     </div>
 
-    <!-- Disclaimer & Authority Box -->
+    <!-- Disclaimer -->
     <section class="glass rounded-3xl p-5 text-xs text-gray-300 leading-relaxed space-y-1.5">
       <strong id="tDiscHead" class="text-amber-300 block">⚠️ महत्वपूर्ण शास्त्रीय सूचना:</strong>
       <span id="tDiscBody">पंचांग गणना, भद्रा विंडो एवं पर्व सूची संदर्भ हेतु हैं। विशेष संस्कार, महा-अनुष्ठान या स्थानीय परंपरा के अनुसार सूक्ष्म निर्णय के लिए परामर्श लें।</span>
@@ -231,7 +325,7 @@
     </footer>
   </div>
 
-  <!-- Floating Social Buttons (YouTube, Instagram, Facebook, WhatsApp) -->
+  <!-- Floating Social Buttons -->
   <div class="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-2.5">
     <a href="https://youtube.com/@Kaalgya" target="_blank" rel="noopener noreferrer" title="YouTube @Kaalgya" aria-label="YouTube @Kaalgya" class="w-11 h-11 rounded-full bg-red-600 hover:bg-red-500 shadow-lg transition-all flex items-center justify-center hover:scale-110">
       <svg class="w-5 h-5 fill-current text-white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
@@ -247,7 +341,7 @@
     </a>
   </div>
 
-  <!-- Single Privacy & Terms Modal -->
+  <!-- Policy Modal -->
   <div id="kaalgya-policy-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
     <div class="max-w-xl w-full rounded-3xl border border-gold-500/40 bg-obsidian-900 p-6 sm:p-8 text-gray-200 space-y-4 relative shadow-2xl">
       <button type="button" onclick="closePolicyModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-obsidian-800 border border-gold-500/40 text-gold-300 hover:text-white flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold">×</button>
@@ -280,9 +374,13 @@
         title: "विस्तृत पंचांग, पर्व व भद्रा सारणी | KAALGYA",
         sub: "सूक्ष्म वैदिक पंचांग • भद्रा समय • पर्व, व्रत, स्नान व 16 संस्कार",
         banner: "दैनिक सूक्ष्म वैदिक पंचांग",
+        selected: "चयनित तिथि व वार", prev: "पिछला दिन", next: "अगला दिन", today: "आज",
         home: "← होमपेज", muhurat: "16 संस्कार", hora: "24 होरा चक्र", langBtn: "English",
-        lDate: "दिनांक चुनें", lRel: "धर्म", lCat: "श्रेणी", lRiver: "नदी / तीर्थ स्नान", update: "अपडेट करें",
-        hLunar: "तिथि व नक्षत्र", hBhadra: "भद्रा (विष्टि करण) समय", hSun: "सूर्य व पंचक / मूल",
+        lRel: "धर्म", lCat: "श्रेणी", lRiver: "नदी / तीर्थ स्नान", update: "अपडेट करें",
+        hSunBox: "सूर्योदय व सूर्यास्त", lSunrise: "सूर्योदय", lSunset: "सूर्यास्त", lNoon: "मध्याह्न",
+        hTithiBox: "तिथि (Tithi)", hNakBox: "नक्षत्र (Nakshatra)",
+        hBhadraBox: "भद्रा (विष्टि करण)", hPanchakBox: "पंचक (Panchak)", hMoolBox: "मूल / गंडमूल (Mool)",
+        hEdgeBox: "✦ KAALGYA विशेष: शुभ-अशुभ काल, अस्त स्थिति व विश्वास मानक",
         hEvents: "आज के व्रत, पर्व, स्नान व विशेष अवसर", hUpcoming: "आगामी भद्रा सारणी (Next 60 Days)",
         discHead: "⚠️ महत्वपूर्ण शास्त्रीय सूचना:",
         discBody: "पंचांग गणना, भद्रा विंडो एवं पर्व सूची संदर्भ हेतु हैं। विशेष संस्कार, महा-अनुष्ठान या स्थानीय परंपरा के अनुसार सूक्ष्म निर्णय के लिए परामर्श लें।",
@@ -293,9 +391,13 @@
         title: "Detailed Panchang, Festivals & Bhadra | KAALGYA",
         sub: "Micro Vedic Panchang • Bhadra Window • Vrats, Snan & 16 Sanskars",
         banner: "Daily Micro Vedic Panchang",
+        selected: "Selected Date & Vaar", prev: "Prev", next: "Next", today: "Today",
         home: "← Home", muhurat: "16 Sanskars", hora: "24 Hora", langBtn: "हिन्दी",
-        lDate: "Select Date", lRel: "Faith", lCat: "Category", lRiver: "River / Tirtha Snan", update: "Update",
-        hLunar: "Tithi & Nakshatra", hBhadra: "Bhadra (Vishti Karana) Window", hSun: "Solar, Panchak & Mool",
+        lRel: "Faith", lCat: "Category", lRiver: "River / Tirtha Snan", update: "Update",
+        hSunBox: "Sunrise & Sunset", lSunrise: "Sunrise", lSunset: "Sunset", lNoon: "Solar Noon",
+        hTithiBox: "Tithi", hNakBox: "Nakshatra",
+        hBhadraBox: "Bhadra (Vishti Karana)", hPanchakBox: "Panchak", hMoolBox: "Mool / Gandmool",
+        hEdgeBox: "✦ KAALGYA Edge: Auspicious/Inauspicious Windows, Combustion & Trust Standard",
         hEvents: "Today's Vrats, Festivals, Snan & Observances", hUpcoming: "Upcoming Bhadra Schedule (Next 60 Days)",
         discHead: "⚠️ Essential Shastric Advisory:",
         discBody: "Panchang calculations, Bhadra windows, and festival listings are for reference. Consult for custom Sanskars, Maha-Anushthans, or regional traditions.",
@@ -308,24 +410,17 @@
       const t = UI[isHi ? "hi" : "en"];
       document.documentElement.lang = isHi ? "hi" : "en";
       document.title = t.title;
-      document.getElementById("tSubtitle").innerText = t.sub;
-      document.getElementById("tBannerTitle").innerText = t.banner;
-      document.getElementById("tHome").innerText = t.home;
-      document.getElementById("tMuhurat").innerText = t.muhurat;
-      document.getElementById("tHora").innerText = t.hora;
-      document.getElementById("langBtn").innerText = t.langBtn;
-      document.getElementById("lDate").innerText = t.lDate;
-      document.getElementById("lRel").innerText = t.lRel;
-      document.getElementById("lCat").innerText = t.lCat;
-      document.getElementById("lRiver").innerText = t.lRiver;
-      document.getElementById("tUpdateBtn").innerText = t.update;
-      document.getElementById("hLunar").innerText = t.hLunar;
-      document.getElementById("hBhadra").innerText = t.hBhadra;
-      document.getElementById("hSun").innerText = t.hSun;
-      document.getElementById("hEvents").innerText = t.hEvents;
-      document.getElementById("hUpcoming").innerText = t.hUpcoming;
-      document.getElementById("tDiscHead").innerText = t.discHead;
-      document.getElementById("tDiscBody").innerText = t.discBody;
+      ["tSubtitle","tBannerTitle","tSelectedLabel","tPrev","tNext","tToday","tHome","tMuhurat","tHora","langBtn","lRel","lCat","lRiver","tUpdateBtn","hSunBox","lSunrise","lSunset","lNoon","hTithiBox","hNakBox","hBhadraBox","hPanchakBox","hMoolBox","hEdgeBox","hEvents","hUpcoming","tDiscHead","tDiscBody"].forEach(id => {
+        const el = document.getElementById(id);
+        const keyMap = {
+          tSubtitle:"sub", tBannerTitle:"banner", tSelectedLabel:"selected", tPrev:"prev", tNext:"next", tToday:"today",
+          tHome:"home", tMuhurat:"muhurat", tHora:"hora", langBtn:"langBtn", lRel:"lRel", lCat:"lCat", lRiver:"lRiver",
+          tUpdateBtn:"update", hSunBox:"hSunBox", lSunrise:"lSunrise", lSunset:"lSunset", lNoon:"lNoon",
+          hTithiBox:"hTithiBox", hNakBox:"hNakBox", hBhadraBox:"hBhadraBox", hPanchakBox:"hPanchakBox", hMoolBox:"hMoolBox",
+          hEdgeBox:"hEdgeBox", hEvents:"hEvents", hUpcoming:"hUpcoming", tDiscHead:"discHead", tDiscBody:"discBody"
+        };
+        if (el && t[keyMap[id]]) el.innerText = t[keyMap[id]];
+      });
       if (cachedPanchang) renderPanchang(cachedPanchang);
       if (cachedBhadra) renderBhadraTable(cachedBhadra);
     }
@@ -336,29 +431,64 @@
       applyLangUI();
     }
 
+    function shiftDate(deltaDays) {
+      const input = document.getElementById("pDate");
+      const base = input.value ? new Date(input.value + "T12:00:00") : new Date();
+      base.setDate(base.getDate() + deltaDays);
+      input.value = base.toISOString().slice(0, 10);
+      loadAllPanchang();
+    }
+
+    function setToday() {
+      document.getElementById("pDate").value = new Date().toISOString().slice(0, 10);
+      loadAllPanchang();
+    }
+
     function renderPanchang(data) {
       const t = UI[isHi ? "hi" : "en"];
-      document.getElementById("pCalDate").innerText = data.calendarDate || "--";
-      document.getElementById("pTithi").innerText = (isHi ? "तिथि: " : "Tithi: ") + (data.lunarFramework?.tithiSpan?.formattedString || "--");
-      document.getElementById("pNakshatra").innerText = (isHi ? "नक्षत्र: " : "Nakshatra: ") + (data.lunarFramework?.nakshatraSpan?.formattedString || "--");
-      document.getElementById("pCombustion").innerText = (isHi ? "अस्त स्थिति: " : "Combustion: ") + (data.lunarFramework?.combustion?.labelHi || "--");
-
-      const bd = data.lunarFramework?.bhadraDetails;
-      document.getElementById("pBhadraStatus").innerText = bd?.statusHi || "--";
-      document.getElementById("pBhadraSpan").innerText = bd?.active && bd.currentSpan
-        ? `${isHi ? "अवधि" : "Window"}: ${bd.currentSpan.start} – ${bd.currentSpan.end}`
-        : (isHi ? "वर्तमान में भद्रा सक्रिय नहीं" : "No active Bhadra currently");
-      document.getElementById("pBhadraMP").innerText = bd?.active && bd.currentSpan
-        ? `${isHi ? "पुच्छ" : "Puchha"}: ${bd.currentSpan.puchha} | ${isHi ? "मुख" : "Mukha"}: ${bd.currentSpan.mukha}`
-        : "";
-      document.getElementById("pBhadraNext").innerText = bd?.upcomingBhadra
-        ? `${isHi ? "अगली भद्रा" : "Next Bhadra"}: ${bd.upcomingBhadra.start} – ${bd.upcomingBhadra.end}`
-        : "";
-
+      const lf = data.lunarFramework || {};
       const sc = data.solarCoordinates || {};
-      document.getElementById("pSun").innerText = `${isHi ? "सूर्योदय" : "Sunrise"} ${sc.sunrise || "--"} • ${isHi ? "सूर्यास्त" : "Sunset"} ${sc.sunset || "--"}`;
-      document.getElementById("pPanchak").innerText = (isHi ? "पंचक: " : "Panchak: ") + (data.lunarFramework?.panchakInfo?.labelHi || "--");
-      document.getElementById("pMool").innerText = (isHi ? "मूल: " : "Mool: ") + (data.lunarFramework?.moolInfo?.labelHi || "--");
+      const ts = lf.tithiSpan || {};
+      const ns = lf.nakshatraSpan || {};
+
+      document.getElementById("pCalDate").innerText = data.calendarDate || "--";
+      document.getElementById("pMasaPaksha").innerText = `${lf.hinduMonth || "--"} • ${lf.paksha || "--"}`;
+
+      document.getElementById("pSunrise").innerText = sc.sunrise || "--";
+      document.getElementById("pSunset").innerText = sc.sunset || "--";
+      document.getElementById("pNoon").innerText = sc.solarNoon || "--";
+
+      document.getElementById("pTithiMain").innerText = ts.name || lf.currentTithi || "--";
+      document.getElementById("pTithiSpan").innerText = ts.start && ts.end ? `${ts.start} – ${ts.end}` : (ts.formattedString || "--");
+      document.getElementById("pTithiNext").innerText = ts.transition ? `${isHi ? "आगे" : "Next"}: ${ts.transition.name} (${ts.transition.startsAt})` : "";
+
+      document.getElementById("pNakMain").innerText = ns.name || "--";
+      document.getElementById("pNakSpan").innerText = ns.start && ns.end ? `${ns.start} – ${ns.end}` : (ns.formattedString || "--");
+      document.getElementById("pNakNext").innerText = ns.transition ? `${isHi ? "आगे" : "Next"}: ${ns.transition.name} (${ns.transition.startsAt})` : "";
+
+      const bd = lf.bhadraDetails || {};
+      document.getElementById("pBhadraStatus").innerText = bd.statusHi || lf.bhadraStatus || "--";
+      document.getElementById("pBhadraSpan").innerText = bd.active && bd.currentSpan ? `${bd.currentSpan.start} – ${bd.currentSpan.end}` : (isHi ? "वर्तमान में भद्रा सक्रिय नहीं" : "No active Bhadra");
+      document.getElementById("pBhadraMP").innerText = bd.active && bd.currentSpan ? `${isHi ? "पुच्छ" : "Puchha"}: ${bd.currentSpan.puchha} | ${isHi ? "मुख" : "Mukha"}: ${bd.currentSpan.mukha}` : "";
+      document.getElementById("pBhadraNext").innerText = bd.upcomingBhadra ? `${isHi ? "आगामी भद्रा" : "Next Bhadra"}: ${bd.upcomingBhadra.start} – ${bd.upcomingBhadra.end}` : "";
+
+      const pi = lf.panchakInfo || {};
+      document.getElementById("pPanchakLabel").innerText = pi.labelHi || "--";
+      document.getElementById("pPanchakTiming").innerText = pi.timingHi || (pi.startTime ? `${pi.startTime} – ${pi.endTime}` : "--");
+
+      const mi = lf.moolInfo || {};
+      document.getElementById("pMoolLabel").innerText = mi.labelHi || "--";
+      document.getElementById("pMoolShanti").innerText = mi.shantiWindowHi ? `${isHi ? "शांति विंडो" : "Shanti Window"}: ${mi.shantiWindowHi}` : (isHi ? "विशेष मूल शांति आवश्यक नहीं" : "No special Mool Shanti");
+
+      const comb = lf.combustion || {};
+      document.getElementById("pCombustionBadge").innerText = comb.labelHi || (isHi ? "अस्त स्थिति उपलब्ध नहीं" : "Combustion N/A");
+
+      const dw = data.auspiciousDailyWindows || {};
+      const cp = data.cautionaryPeriods || {};
+      document.getElementById("pAbhijit").innerText = dw.abhijitMuhurta || "--";
+      document.getElementById("pRahu").innerText = cp.rahuKaal || "--";
+      document.getElementById("pYamaGulika").innerText = `${cp.yamaganda || "--"} / ${cp.gulikaKaal || "--"}`;
+      document.getElementById("pBrahma").innerText = dw.brahmaMuhurta || "--";
 
       const evWrap = document.getElementById("pEvents");
       const events = data.events || [];
@@ -428,17 +558,10 @@
 
       if (type === "terms") {
         title.innerText = "Terms & Conditions — KAALGYA";
-        body.innerHTML = `
-          <p>KAALGYA पर उपलब्ध पंचांग गणना, भद्रा विंडो, पर्व सूची एवं मार्गदर्शन संदर्भ हेतु हैं।</p>
-          <p>महत्वपूर्ण निर्णयों में व्यक्तिगत विवेक और विशेषज्ञ परामर्श आवश्यक है।</p>
-          <p>संपर्क: <strong>kaalgya@gmail.com</strong> | WhatsApp: <strong>+91 95067 95756</strong></p>
-        `;
+        body.innerHTML = `<p>KAALGYA पर उपलब्ध पंचांग गणना, भद्रा विंडो, पर्व सूची एवं मार्गदर्शन संदर्भ हेतु हैं।</p><p>संपर्क: <strong>kaalgya@gmail.com</strong> | WhatsApp: <strong>+91 95067 95756</strong></p>`;
       } else {
         title.innerText = "Privacy Policy — KAALGYA";
-        body.innerHTML = `
-          <p>KAALGYA उपयोगकर्ता की गोपनीयता का सम्मान करता है। आपका व्यक्तिगत विवरण किसी तीसरे पक्ष को बेचा नहीं जाता।</p>
-          <p>संपर्क: <strong>kaalgya@gmail.com</strong> | WhatsApp: <strong>+91 95067 95756</strong></p>
-        `;
+        body.innerHTML = `<p>KAALGYA उपयोगकर्ता की गोपनीयता का सम्मान करता है। आपका व्यक्तिगत विवरण किसी तीसरे पक्ष को बेचा नहीं जाता।</p><p>संपर्क: <strong>kaalgya@gmail.com</strong> | WhatsApp: <strong>+91 95067 95756</strong></p>`;
       }
       modal.classList.remove("hidden");
       modal.classList.add("flex");
