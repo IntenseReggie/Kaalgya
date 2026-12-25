@@ -690,21 +690,28 @@
                 </div>
 
                 <!-- Lunar Details -->
-                <div class="p-4 md:p-5 rounded-2xl bg-obsidian-900 border border-gold-500/30">
-                    <div id="kgFestivalBanner" style="display: none;" class="bg-gold-500 text-black font-bold text-xs px-3 py-1 rounded mb-3 inline-block"></div>
-                    <div id="kgEkadashiBanner" style="display: none;" class="bg-gold-500 text-black font-bold text-xs px-3 py-1 rounded mb-3 inline-block"></div>
-                    
+                <div class="p-4 md:p-5 rounded-2xl bg-obsidian-900 border border-gold-500/30 space-y-3">
+                    <div id="kgFestivalBanner" style="display: none;" class="bg-gold-500 text-black font-bold text-xs px-3 py-1 rounded inline-block"></div>
+                    <div id="kgEkadashiBanner" style="display: none;" class="bg-gold-500 text-black font-bold text-xs px-3 py-1 rounded inline-block"></div>
+
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
                         <div><strong class="text-gold-400 block mb-1" data-i18n="lblTithi">तिथि (Tithi):</strong> <span id="kgTithi" class="text-gray-200">--</span></div>
                         <div><strong class="text-gold-400 block mb-1" data-i18n="lblNakshatra">नक्षत्र (Nakshatra):</strong> <span id="kgNakshatra" class="text-gray-200">--</span></div>
-                        <div><strong class="text-gold-400 block mb-1" data-i18n="lblBhadra">भद्रा स्थिति:</strong> <span id="kgBhadra" class="text-rose-300">--</span></div>
+                        <div>
+                            <strong class="text-gold-400 block mb-1" data-i18n="lblBhadra">भद्रा स्थिति:</strong>
+                            <span id="kgBhadra" class="text-rose-300">--</span>
+                            <div id="kgBhadraSub" class="text-[11px] text-amber-200/90 mt-1"></div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Dedicated Link for Shubh/Ashubh & Hora Page -->
-                <div class="text-center pt-4">
-                    <a href="/hora/" class="px-8 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-black font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-xl inline-flex items-center gap-2 transition-transform hover:scale-105">
+                <!-- Dedicated Links: Hora + Detailed /panchang/ -->
+                <div class="text-center pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="/hora/" class="px-7 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-black font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-xl inline-flex items-center gap-2 transition-transform hover:scale-105">
                         <i data-lucide="sparkles" class="w-4 h-4"></i> <span data-i18n="btnViewHora">आज के शुभ, अशुभ मुहूर्त और होरा देखें →</span>
+                    </a>
+                    <a href="/panchang/" class="px-7 py-4 rounded-xl cosmic-glass border border-gold-400/70 hover:border-gold-300 text-gold-200 font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-xl inline-flex items-center gap-2 transition-transform hover:scale-105">
+                        <i data-lucide="compass" class="w-4 h-4 text-gold-400"></i> <span>विस्तृत पंचांग, पर्व व भद्रा देखें →</span>
                     </a>
                 </div>
             </div>
@@ -1566,6 +1573,22 @@
                 if (document.getElementById("kgNakshatra")) document.getElementById("kgNakshatra").innerText = data.lunarFramework?.nakshatraSpan?.formattedString || data.lunarFramework?.nakshatraSpan?.name || "--";
                 if (document.getElementById("kgBhadra")) document.getElementById("kgBhadra").innerText = data.lunarFramework?.bhadraStatus || "--";
 
+                const bDetails = data.lunarFramework?.bhadraDetails;
+                const bhadraSub = document.getElementById("kgBhadraSub");
+                if (bhadraSub) {
+                    if (bDetails?.active && bDetails.currentSpan) {
+                        bhadraSub.innerText = isHindi
+                            ? `समय: ${bDetails.currentSpan.start} – ${bDetails.currentSpan.end} | मुख: ${bDetails.currentSpan.mukha} | पुच्छ: ${bDetails.currentSpan.puchha}`
+                            : `Window: ${bDetails.currentSpan.start} – ${bDetails.currentSpan.end} | Mukha: ${bDetails.currentSpan.mukha} | Puchha: ${bDetails.currentSpan.puchha}`;
+                    } else if (bDetails?.upcomingBhadra) {
+                        bhadraSub.innerText = isHindi
+                            ? `आगामी भद्रा: ${bDetails.upcomingBhadra.start} – ${bDetails.upcomingBhadra.end}`
+                            : `Upcoming Bhadra: ${bDetails.upcomingBhadra.start} – ${bDetails.upcomingBhadra.end}`;
+                    } else {
+                        bhadraSub.innerText = "";
+                    }
+                }
+
                 const festivalBanner = document.getElementById("kgFestivalBanner");
                 if (festivalBanner) {
                     const festName = data.lunarFramework?.festivalOrSpecialName || "";
@@ -1591,7 +1614,7 @@
                 console.error("Fetch Error:", err);
             }
         }
-
+        
         // ========================================================
         // 5. TIJORI SUBMISSION ENGINE
         // ========================================================
