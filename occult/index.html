@@ -118,6 +118,11 @@
             border: 1.5px solid rgba(239, 68, 68, 0.45);
             box-shadow: 0 0 42px rgba(185, 28, 28, 0.22);
         }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.8) sepia(1) saturate(5) hue-rotate(5deg);
+            cursor: pointer;
+        }
     </style>
 
     <link rel="icon" type="image/jpeg" href="https://kaalgya.com/guruji.jpg">
@@ -168,7 +173,7 @@
     <!-- Main Occult Sanctum -->
     <main class="relative z-10 py-10 sm:py-14 px-4 max-w-5xl mx-auto space-y-14">
 
-        <!-- Sanctum Intro & Switcher -->
+        <!-- Sanctum Intro & Direct Booking Bar -->
         <section class="tantric-glass crimson-border-glow rounded-3xl p-6 sm:p-10 text-center space-y-5">
             <span data-occult-i18n="sanctumBadge" class="inline-block px-4 py-1 rounded-full bg-red-950/70 border border-red-500/40 text-red-300 text-xs font-mono uppercase tracking-widest">
                 ✦ KAALGYA OCCULT SANCTUM • गूढ़ तांत्रिक एवं संकल्प पीठ ✦
@@ -180,13 +185,23 @@
                 जहाँ सामान्य उपायों की सीमाएँ समाप्त होती हैं, वहाँ संकल्प की गंभीरता, मंत्र की शुद्धता और शास्त्रीय अनुशासन से दोनों विधानों का पूर्ण विवरण यहाँ संचित है।
             </p>
 
-            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <a href="#brahmastra-sanctum" data-occult-i18n="tabBrahma" class="px-6 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-transform">
-                    ⚡ ब्रह्मास्त्र विधान (₹5,00,000+)
-                </a>
-                <a href="#pratyangira-sanctum" data-occult-i18n="tabPratag" class="px-6 py-3 rounded-xl bg-gradient-to-r from-red-700 to-red-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-transform">
-                    🔥 माँ विपरीत प्रत्यंगिरा (₹71,000+)
-                </a>
+            <!-- Direct Booking Strip (Instant Modal Trigger) -->
+            <div class="p-4 rounded-2xl bg-obsidian-950/85 border border-gold-500/30 space-y-3">
+                <div data-occult-i18n="bookingStripLabel" class="text-[11px] font-mono uppercase tracking-wider text-gold-300">
+                    ✦ त्वरित संकल्प एवं अनुष्ठान बुकिंग (सीधे वेबसाइट फॉर्म) ✦
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" onclick="openBookingModal('brahmastra', 'ब्रह्मास्त्र विधान संकल्प (₹5,00,000 Onwards)', '500000')" data-occult-i18n="tabBrahma" class="px-6 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                        ⚡ ब्रह्मास्त्र विधान बुक करें (₹5,00,000+)
+                    </button>
+                    <button type="button" onclick="openBookingModal('pratyangira', 'विपरीत प्रत्यंगिरा महाकवच (₹71,000 Onwards)', '71000')" data-occult-i18n="tabPratag" class="px-6 py-3 rounded-xl bg-gradient-to-r from-red-700 to-red-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                        🔥 माँ विपरीत प्रत्यंगिरा बुक करें (₹71,000+)
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-gray-400 pt-1">
+                    <a href="#brahmastra-sanctum" data-occult-i18n="readBrahma" class="hover:text-gold-300 underline">ब्रह्मास्त्र विवरण पढ़ें ↓</a>
+                    <a href="#pratyangira-sanctum" data-occult-i18n="readPratag" class="hover:text-red-300 underline">प्रत्यंगिरा विवरण पढ़ें ↓</a>
+                </div>
             </div>
         </section>
 
@@ -274,6 +289,78 @@
         </a>
     </div>
 
+    <!-- KAALGYA SMART BOOKING MODAL (WEBSITE CRM FLOW) -->
+    <div id="kaalgya-smart-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="tantric-glass gold-border-glow rounded-3xl w-full max-w-2xl p-6 sm:p-8 relative my-auto shadow-2xl border border-gold-500/50">
+            <button type="button" onclick="closeKaalgyaModal()" aria-label="Close Modal" class="w-9 h-9 rounded-full bg-obsidian-900 border border-gold-500/40 text-gold-300 hover:text-white flex items-center justify-center absolute top-4 right-4 cursor-pointer text-lg font-bold">
+                ×
+            </button>
+
+            <div class="mb-4 pr-8">
+                <span id="kg-modal-badge" class="text-[11px] font-mono uppercase tracking-widest text-gold-400 block mb-1">KAALGYA OCCULT BOOKING</span>
+                <h3 id="kg-modal-title" class="text-xl sm:text-2xl font-bold font-cinzel text-white">संकल्प एवं अनुष्ठान बुकिंग</h3>
+                <p id="kg-modal-subtitle" class="text-xs text-gray-300 mt-1">कृपया अपना विवरण भरें — मार्गदर्शन के लिए शीघ्र संपर्क किया जाएगा।</p>
+            </div>
+
+            <form id="kg-smart-booking-form" onsubmit="submitKaalgyaBooking(event)" class="space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-gold-300 font-semibold mb-1">आपका नाम / Name *</label>
+                        <input id="kg-f-name" type="text" required placeholder="पूरा नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label class="block text-gold-300 font-semibold mb-1">व्हाट्सएप नंबर / WhatsApp *</label>
+                        <input id="kg-f-phone" type="tel" required placeholder="10-digit mobile / WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gold-300 font-semibold mb-1">ईमेल आईडी / Email *</label>
+                    <input id="kg-f-email" type="email" required placeholder="name@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                </div>
+
+                <div id="kg-dyn-select-wrap">
+                    <label id="kg-dyn-select-label" class="block text-gold-300 font-semibold mb-1">विकल्प चुनें *</label>
+                    <select id="kg-dyn-select" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white font-semibold focus:outline-none focus:border-gold-400"></select>
+                </div>
+
+                <div id="kg-birth-grid" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-gold-300 font-semibold mb-1">जन्म तिथि / Date of Birth (DOB)</label>
+                            <input id="kg-f-dob" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div>
+                            <label class="block text-gold-300 font-semibold mb-1">जन्म समय / Time of Birth (TOB)</label>
+                            <input id="kg-f-tob" type="time" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-gold-300 font-semibold mb-1">जन्म स्थान / Birth Place</label>
+                            <input id="kg-f-place" type="text" placeholder="जैसे: लखनऊ / कानपुर / हरदोई" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div>
+                            <label class="block text-gold-300 font-semibold mb-1">जिला एवं राज्य / District &amp; State</label>
+                            <input id="kg-f-dist-state" type="text" placeholder="जैसे: लखनऊ, उत्तर प्रदेश" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gold-300 font-semibold mb-1">संकल्प / परिस्थिति का संक्षिप्त विवरण *</label>
+                    <textarea id="kg-f-message" rows="3" required placeholder="अपना संकल्प या समस्या संक्षेप में लिखें..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-gold-500/30 text-white focus:outline-none focus:border-gold-400"></textarea>
+                </div>
+
+                <div id="kg-form-status" class="hidden text-xs font-semibold rounded-xl p-2.5"></div>
+
+                <button id="kg-f-submit" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-black font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-xl transition-transform hover:scale-[1.01]">
+                    संकल्प अनुरोध भेजें / Submit Request →
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- PRIVACY & TERMS MODAL -->
     <div id="kaalgya-policy-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
         <div class="max-w-xl w-full rounded-3xl border border-gold-500/40 bg-[#0B0D14] p-6 sm:p-8 text-gray-200 space-y-4 relative shadow-2xl">
@@ -297,10 +384,158 @@
     </div>
 
     <script>
-        const GOOGLE_FORM_URL = "https://forms.gle/TqZrbxcDQFmxy6iH9";
+        const KAALGYA_BACKEND_URL = "https://script.google.com/macros/s/AKfycbw9PfIaOjI31X8cQh17Q6Q4EBH2HA2T4ngpGsm4HxPA-m4gJyLF4cuEXxOXdq3IyDE/exec";
         let isOccultHindi = localStorage.getItem("kaalgya_lang") !== null
             ? (localStorage.getItem("kaalgya_lang") === "hi")
             : true;
+
+        let currentBookingMeta = {
+            formatKey: "brahmastra",
+            packageTitle: "ब्रह्मास्त्र विधान संकल्प",
+            dealValue: "500000",
+            pricingMode: "₹5,00,000 Onwards"
+        };
+
+        function fillSelectOptions(selectEl, optionsArr) {
+            selectEl.innerHTML = optionsArr.map(opt => `<option value="${opt}">${opt}</option>`).join("");
+        }
+
+        function openBookingModal(formatKey, packageTitle, dealValue = "0") {
+            const modal = document.getElementById("kaalgya-smart-modal");
+            if (!modal) return;
+
+            currentBookingMeta = {
+                formatKey: formatKey || "brahmastra",
+                packageTitle: packageTitle || "Occult Sankalp",
+                dealValue: String(dealValue || "0"),
+                pricingMode: dealValue && dealValue !== "0" ? "₹" + Number(dealValue).toLocaleString("en-IN") + " Onwards" : "Consultation"
+            };
+
+            document.getElementById("kg-modal-title").innerText = packageTitle;
+            document.getElementById("kg-form-status").className = "hidden text-xs font-semibold rounded-xl p-2.5";
+            document.getElementById("kg-form-status").innerText = "";
+
+            const selLabel = document.getElementById("kg-dyn-select-label");
+            const selEl = document.getElementById("kg-dyn-select");
+
+            if (formatKey === "pratyangira") {
+                document.getElementById("kg-modal-badge").innerText = "VIPARITA PRATYANGIRA • MAHAKAVACH";
+                document.getElementById("kg-modal-subtitle").innerText = isOccultHindi
+                    ? "प्रारंभिक दक्षिणा ₹71,000 से शुरू — रक्षा व साधना का उद्देश्य चुनें।"
+                    : "Starting Dakshina ₹71,000 Onwards — select your protection or Sadhana objective.";
+                selLabel.innerText = isOccultHindi ? "उपासना / संरक्षण का विषय *" : "Protection / Sadhana Objective *";
+                fillSelectOptions(selEl, isOccultHindi ? [
+                    "नकारात्मक प्रभाव / अभिचार आशंका",
+                    "लगातार अवरोध / भय या अशांति",
+                    "शत्रु / विरोधी बाधा",
+                    "पितृ / अशांत ऊर्जा शांति",
+                    "आध्यात्मिक कवच / शक्ति उपासना"
+                ] : [
+                    "Abhichara / Negative Vector Apprehension",
+                    "Persistent Obstacles / Fear or Restlessness",
+                    "Adversaries / Hostile Opposition",
+                    "Ancestral / Restless Energy Pacification",
+                    "Spiritual Armor / Shakti Sadhana"
+                ]);
+            } else {
+                document.getElementById("kg-modal-badge").innerText = "BRAHMASTRA VIDHANAM • SANKALP";
+                document.getElementById("kg-modal-subtitle").innerText = isOccultHindi
+                    ? "प्रारंभिक दक्षिणा ₹5,00,000 से शुरू — संकल्प व स्थिति का संक्षिप्त विवरण दें।"
+                    : "Starting Dakshina ₹5,00,000 Onwards — share your Sankalp category and context.";
+                selLabel.innerText = isOccultHindi ? "मुख्य संकल्प श्रेणी / Sankalp Goal *" : "Primary Sankalp Category *";
+                fillSelectOptions(selEl, isOccultHindi ? [
+                    "करियर / मनचाहा पद",
+                    "धन / संपत्ति / आर्थिक उन्नति",
+                    "व्यवसाय विस्तार",
+                    "संतान सुख",
+                    "विरोध / प्रतिकूल परिस्थिति",
+                    "भूमि / भवन / वाहन",
+                    "अन्य विशेष संकल्प"
+                ] : [
+                    "Desired Designation / Career Elevation",
+                    "Wealth / Assets / Financial Prosperity",
+                    "Enterprise Growth & Expansion",
+                    "Progeny Blessings",
+                    "Opposition / Unfavorable Conditions",
+                    "Land / Property / Vehicle",
+                    "Other Extraordinary Resolve"
+                ]);
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeKaalgyaModal() {
+            const modal = document.getElementById("kaalgya-smart-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        async function submitKaalgyaBooking(e) {
+            e.preventDefault();
+            const statusEl = document.getElementById("kg-form-status");
+            const submitBtn = document.getElementById("kg-f-submit");
+            const origText = submitBtn.innerText;
+
+            const params = new URLSearchParams(window.location.search || "");
+            const payload = {
+                type: "booking_lead",
+                format_key: currentBookingMeta.formatKey,
+                service_interest: currentBookingMeta.packageTitle,
+                package_title: currentBookingMeta.packageTitle,
+                pricing_mode: currentBookingMeta.pricingMode,
+                deal_value: currentBookingMeta.dealValue,
+                context_option: document.getElementById("kg-dyn-select").value,
+                dob: document.getElementById("kg-f-dob").value.trim(),
+                tob: document.getElementById("kg-f-tob").value.trim(),
+                birth_place: document.getElementById("kg-f-place").value.trim(),
+                district_state: document.getElementById("kg-f-dist-state").value.trim(),
+                name: document.getElementById("kg-f-name").value.trim(),
+                phone: document.getElementById("kg-f-phone").value.trim(),
+                email: document.getElementById("kg-f-email").value.trim(),
+                message: document.getElementById("kg-f-message").value.trim(),
+                page_source: window.location.pathname || "/occult/",
+                utm_source: params.get("utm_source") || "",
+                utm_medium: params.get("utm_medium") || "",
+                utm_campaign: params.get("utm_campaign") || ""
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = isOccultHindi ? "भेजा जा रहा है..." : "Submitting...";
+
+            try {
+                await fetch(KAALGYA_BACKEND_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+
+                if (typeof gtag === "function") {
+                    gtag("event", "generate_lead", {
+                        service_type: currentBookingMeta.formatKey,
+                        package_name: currentBookingMeta.packageTitle,
+                        page_location: window.location.pathname
+                    });
+                }
+
+                statusEl.className = "text-xs font-semibold rounded-xl p-2.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+                statusEl.innerText = isOccultHindi
+                    ? "✓ आपका संकल्प दर्ज हो गया है। शीघ्र ही संपर्क किया जाएगा।"
+                    : "✓ Your Sankalp request has been recorded. Our team will contact you shortly.";
+                document.getElementById("kg-smart-booking-form").reset();
+                setTimeout(() => closeKaalgyaModal(), 1500);
+            } catch (err) {
+                statusEl.className = "text-xs font-semibold rounded-xl p-2.5 bg-amber-500/15 border border-amber-500/40 text-amber-300";
+                statusEl.innerText = isOccultHindi
+                    ? "नेटवर्क त्रुटि — कृपया WhatsApp (+91 95067 95756) या Email (kaalgya@gmail.com) से संपर्क करें।"
+                    : "Network error — please contact via WhatsApp (+91 95067 95756) or Email (kaalgya@gmail.com).";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = origText;
+            }
+        }
 
         const occultTranslations = {
             hi: {
@@ -308,8 +543,11 @@
                 sanctumBadge: "✦ KAALGYA OCCULT SANCTUM • गूढ़ तांत्रिक एवं संकल्प पीठ ✦",
                 sanctumTitle: 'ब्रह्मास्त्र विधान <span class="gold-gradient-text">&amp;</span> माँ विपरीत <span class="crimson-gradient-text">प्रत्यंगिरा</span>',
                 sanctumSub: "जहाँ सामान्य उपायों की सीमाएँ समाप्त होती हैं, वहाँ संकल्प की गंभीरता, मंत्र की शुद्धता और शास्त्रीय अनुशासन से दोनों विधानों का पूर्ण विवरण यहाँ संचित है।",
-                tabBrahma: "⚡ ब्रह्मास्त्र विधान (₹5,00,000+)",
-                tabPratag: "🔥 माँ विपरीत प्रत्यंगिरा (₹71,000+)",
+                bookingStripLabel: "✦ त्वरित संकल्प एवं अनुष्ठान बुकिंग (सीधे वेबसाइट फॉर्म) ✦",
+                tabBrahma: "⚡ ब्रह्मास्त्र विधान बुक करें (₹5,00,000+)",
+                tabPratag: "🔥 माँ विपरीत प्रत्यंगिरा बुक करें (₹71,000+)",
+                readBrahma: "ब्रह्मास्त्र विवरण पढ़ें ↓",
+                readPratag: "प्रत्यंगिरा विवरण पढ़ें ↓",
                 bvCaption: '"जब संकल्प असाधारण हो, तो विधान भी विशिष्ट होना चाहिए।"',
                 mpCap2: "तंत्र की गहन परंपरा। मंत्र की शुद्धता। शक्ति का अनुशासन।",
                 mpCap3: "जहाँ कामना हो शांति की, वहाँ प्रार्थना हो सद्गति की।",
@@ -364,8 +602,8 @@
                         </div>
                     </div>
                     <div class="text-center pt-6 border-t border-gold-500/25">
-                        <button type="button" onclick="window.open(GOOGLE_FORM_URL, '_blank')" class="px-10 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-[0_0_30px_rgba(212,175,55,0.45)] inline-flex items-center gap-2 transition-transform hover:scale-105">
-                            <i data-lucide="zap" class="w-4 h-4"></i> अपना अनुष्ठान संकल्प बुक करें (₹5,00,000+) →
+                        <button type="button" onclick="openBookingModal('brahmastra', 'ब्रह्मास्त्र विधान संकल्प (₹5,00,000 Onwards)', '500000')" class="px-10 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-[0_0_30px_rgba(212,175,55,0.45)] inline-flex items-center gap-2 transition-transform hover:scale-105">
+                            <i data-lucide="zap" class="w-4 h-4"></i> अपना अनुष्ठान संकल्प बुक करें →
                         </button>
                     </div>
                 `,
@@ -419,7 +657,7 @@
                     <p class="text-sm sm:text-lg text-gold-200 font-serif italic max-w-3xl mx-auto leading-relaxed">"महाशक्ति का स्मरण वहाँ किया जाता है, जहाँ साधक अपने भय, संशय और प्रतिकूलताओं से ऊपर उठकर दिव्य संरक्षण की शरण ग्रहण करता है।"</p>
                     <div class="text-xs font-mono text-red-300 font-bold tracking-widest uppercase">विपरीत प्रत्यंगिरा — KAALGYA (₹71,000 Onwards)</div>
                     <div class="pt-2">
-                        <button type="button" onclick="window.open(GOOGLE_FORM_URL, '_blank')" class="px-10 py-4 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-[0_0_30px_rgba(220,38,38,0.5)] inline-flex items-center gap-2 transition-transform hover:scale-105">
+                        <button type="button" onclick="openBookingModal('pratyangira', 'विपरीत प्रत्यंगिरा महाकवच (₹71,000 Onwards)', '71000')" class="px-10 py-4 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-[0_0_30px_rgba(220,38,38,0.5)] inline-flex items-center gap-2 transition-transform hover:scale-105">
                             <i data-lucide="shield-check" class="w-4 h-4"></i> अपना महाकवच प्राप्त करें →
                         </button>
                     </div>
@@ -430,8 +668,11 @@
                 sanctumBadge: "✦ KAALGYA OCCULT SANCTUM • ESOTERIC SANKALP PEETH ✦",
                 sanctumTitle: 'BRAHMASTRA VIDHANAM <span class="gold-gradient-text">&amp;</span> MAA VIPARITA <span class="crimson-gradient-text">PRATYANGIRA</span>',
                 sanctumSub: "Where ordinary measures reach their limit, complete classical protocols, Sankalp frameworks, and protective rites are preserved here.",
-                tabBrahma: "⚡ Brahmastra Vidhanam (₹5,00,000+)",
-                tabPratag: "🔥 Maa Viparita Pratyangira (₹71,000+)",
+                bookingStripLabel: "✦ Instant Sankalp & Anushthan Booking (Direct Website Form) ✦",
+                tabBrahma: "⚡ Book Brahmastra Vidhan (₹5,00,000+)",
+                tabPratag: "🔥 Book Viparita Pratyangira (₹71,000+)",
+                readBrahma: "Read Brahmastra Details ↓",
+                readPratag: "Read Pratyangira Details ↓",
                 bvCaption: '"When the resolve is extraordinary, the ritual protocol must be equally distinguished."',
                 mpCap2: "Profound Tantric Lineage. Phonetic Purity of Mantra. Discipline of Shakti.",
                 mpCap3: "Where the aspiration is peace, the prayer is for liberation and Sadgati.",
@@ -468,8 +709,8 @@
                         </div>
                     </div>
                     <div class="text-center pt-6 border-t border-gold-500/25">
-                        <button type="button" onclick="window.open(GOOGLE_FORM_URL, '_blank')" class="px-10 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-xl inline-flex items-center gap-2">
-                            <i data-lucide="zap" class="w-4 h-4"></i> Book Brahmastra Sankalpa (₹5,00,000+) →
+                        <button type="button" onclick="openBookingModal('brahmastra', 'Brahmastra Vidhan Sankalp (₹5,00,000 Onwards)', '500000')" class="px-10 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-xl inline-flex items-center gap-2">
+                            <i data-lucide="zap" class="w-4 h-4"></i> Book Brahmastra Sankalpa →
                         </button>
                     </div>
                 `,
@@ -500,7 +741,7 @@
                     <p class="text-sm sm:text-lg text-gold-200 font-serif italic max-w-3xl mx-auto leading-relaxed">"Mahashakti is invoked where the seeker rises above fear, doubt, and adversity to take refuge in sovereign divine protection."</p>
                     <div class="text-xs font-mono text-red-300 font-bold tracking-widest uppercase">VIPARITA PRATYANGIRA — KAALGYA (₹71,000 Onwards)</div>
                     <div class="pt-2">
-                        <button type="button" onclick="window.open(GOOGLE_FORM_URL, '_blank')" class="px-10 py-4 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-xl inline-flex items-center gap-2">
+                        <button type="button" onclick="openBookingModal('pratyangira', 'Viparita Pratyangira Mahakavach (₹71,000 Onwards)', '71000')" class="px-10 py-4 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer shadow-xl inline-flex items-center gap-2">
                             <i data-lucide="shield-check" class="w-4 h-4"></i> Acquire Your Mahakavach →
                         </button>
                     </div>
