@@ -170,8 +170,8 @@
 
         <div id="mobile-menu-drawer" class="xl:hidden hidden mt-3 pt-3 pb-4 border-t border-gold-500/20 space-y-1.5 text-sm">
             <div class="grid grid-cols-2 gap-2 pb-1">
-                <button type="button" onclick="navigateToPage('about')" class="py-2 rounded-xl bg-obsidian-900 border border-gold-500/25 text-xs text-gold-200" data-i18n="navAbout">मेरे बारे में</button>
-                <button type="button" onclick="navigateToPage('vision')" class="py-2 rounded-xl bg-obsidian-900 border border-gold-500/25 text-xs text-gold-200" data-i18n="navVision">मेरा सपना</button>
+                <button type="button" onclick="navigateToPage('about')" class="py-2 rounded-xl bg-obsidian-900 border border-gold-500/25 text-xs text-gold-200 cursor-pointer" data-i18n="navAbout">मेरे बारे में</button>
+                <button type="button" onclick="navigateToPage('vision')" class="py-2 rounded-xl bg-obsidian-900 border border-gold-500/25 text-xs text-gold-200 cursor-pointer" data-i18n="navVision">मेरा सपना</button>
             </div>
             <a href="/occult/" class="block px-3 py-2 rounded-xl bg-red-950/40 text-red-200 font-bold" data-i18n="navOccult">KAALGYA OCCULT</a>
             <a href="/hora/" class="block px-3 py-2 rounded-xl hover:bg-gold-500/10 text-gold-200" data-i18n="navHora">24 होरा चक्र</a>
@@ -268,7 +268,7 @@
             </div>
         </section>
 
-        <!-- LIVE PANCHANG INSTRUMENT (With Festival & Ekadashi Below Date) -->
+        <!-- LIVE PANCHANG INSTRUMENT -->
         <section id="panchang-section" class="py-12 px-4 max-w-6xl mx-auto">
             <div class="glass-panel-gold rounded-3xl p-6 md:p-8 space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gold-500/25 pb-4">
@@ -344,7 +344,7 @@
             </div>
         </section>
 
-        <!-- SUKOON KAKSH (Uncompromised 5 Categories) -->
+        <!-- SUKOON KAKSH -->
         <section id="sukoon-kaksh" class="py-12 px-4 max-w-5xl mx-auto">
             <div class="glass-panel rounded-3xl p-6 md:p-8 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
@@ -523,7 +523,7 @@
             <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- UNCHANGED CASE-STUDY FAQs + /samadhan/ CTA -->
+        <!-- CASE-STUDY FAQs + /samadhan/ CTA -->
         <section id="faq-section" class="py-14 px-4 max-w-5xl mx-auto space-y-5">
             <h2 class="text-2xl md:text-4xl font-bold font-cinzel text-center text-white" data-i18n="faqHeading"></h2>
             <div id="faqContainer" class="space-y-5"></div>
@@ -571,13 +571,11 @@
             </div>
 
             <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4 text-sm text-gray-200 leading-relaxed" data-i18n="visionUddeshyaHtml"></div>
-
             <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5 text-sm text-gray-200 leading-relaxed" data-i18n="visionProcessHtml"></div>
-
             <div class="glass-panel rounded-2xl p-6 border border-gold-500/40 text-center space-y-1.5" data-i18n="kaalgyaSealHtml"></div>
         </div>
     </div>
-    
+
     <!-- Footer -->
     <footer class="glass-panel border-t border-gold-500/20 py-10 px-4 text-center text-xs text-gray-400 space-y-3">
         <div class="font-cinzel font-black text-lg gold-text">KAALGYA</div>
@@ -588,7 +586,7 @@
         </div>
     </footer>
 
-    <!-- Floating Audio + Social Monograms (Same Place & Monograms) -->
+    <!-- Floating Audio + Social Monograms -->
     <audio id="bgMusic" loop preload="auto"><source src="./ambient.mp3" type="audio/mpeg"></audio>
     <div id="ambientPlayerContainer" style="position: fixed; bottom: 24px; left: 24px; z-index: 99999; display: flex; align-items: center; gap: 10px; background: rgba(12, 10, 26, 0.95); border: 1px solid rgba(212, 175, 55, 0.5); padding: 8px 16px; border-radius: 30px; backdrop-filter: blur(12px);">
         <button id="musicToggleBtn" type="button" onclick="toggleAudio()" style="background: transparent; border: none; color: #e6ca65; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 0;">
@@ -614,28 +612,43 @@
         </a>
     </div>
 
-    <!-- SINGLE BOOKING MODAL -->
+    <!-- Smart Booking Modal -->
     <div id="kaalgya-smart-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
         <div class="glass-panel-gold rounded-3xl w-full max-w-xl p-6 sm:p-8 relative space-y-4">
             <button type="button" onclick="closeKaalgyaModal()" class="w-9 h-9 rounded-full bg-obsidian-950 border border-gold-500/40 text-gold-300 absolute top-4 right-4 cursor-pointer font-bold">×</button>
-            <h3 id="kg-modal-title" class="text-xl font-bold font-cinzel text-white">परामर्श बुकिंग</h3>
+            <div>
+                <div id="kg-modal-badge" class="text-[10px] font-mono text-gold-400 uppercase">KAALGYA BOOKING</div>
+                <h3 id="kg-modal-title" class="text-xl font-bold font-cinzel text-white mt-0.5">परामर्श बुकिंग</h3>
+            </div>
             <form id="kg-smart-booking-form" onsubmit="submitKaalgyaBooking(event)" class="space-y-3 text-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input id="kg-f-name" type="text" required placeholder="पूरा नाम / Full Name *" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
+                    <input id="kg-f-name" type="text" required placeholder="पूरा नाम *" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
                     <input id="kg-f-phone" type="tel" required placeholder="WhatsApp / Mobile *" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
                 </div>
                 <input id="kg-f-email" type="email" required placeholder="Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
-                <div id="kg-dyn-select-wrap" class="hidden"><select id="kg-dyn-select" onchange="onDynamicSelectChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white"></select></div>
-                <div id="kg-vastu-loc-wrap" class="hidden"><input id="kg-f-vastu-loc" type="text" placeholder="संपत्ति का स्थान व दिशा *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white"></div>
+                <div id="kg-dyn-select-wrap" class="hidden">
+                    <label id="kg-dyn-select-label" class="block text-gold-300 mb-1">विकल्प</label>
+                    <select id="kg-dyn-select" onchange="onDynamicSelectChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white"></select>
+                </div>
+                <div id="kg-birth-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="kg-f-dob" type="date" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
+                    <input id="kg-f-tob" type="time" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
+                    <input id="kg-f-place" type="text" placeholder="जन्म स्थान" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
+                    <input id="kg-f-dist-state" type="text" placeholder="जिला / राज्य" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
+                </div>
+                <div id="kg-vastu-loc-wrap" class="hidden">
+                    <input id="kg-f-vastu-loc" type="text" placeholder="संपत्ति का स्थान व दिशा *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white">
+                </div>
+                <div id="kg-vastu-tier-display" class="hidden text-gold-300 font-semibold"></div>
                 <div id="kg-dyn-note-box" class="hidden p-3 rounded-xl bg-obsidian-950 border border-gold-500/30 text-amber-200"></div>
-                <textarea id="kg-f-message" rows="3" required placeholder="संक्षिप्त विवरण / Brief details *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white"></textarea>
+                <textarea id="kg-f-message" rows="3" required placeholder="संक्षिप्त विवरण *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-500/30 text-white"></textarea>
                 <div id="kg-form-status" class="hidden rounded-xl p-2.5 font-semibold"></div>
                 <button id="kg-f-submit" type="submit" class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-extrabold text-xs uppercase cursor-pointer">अनुरोध भेजें →</button>
             </form>
         </div>
     </div>
 
-    <!-- POLICY MODAL -->
+    <!-- Policy Modal -->
     <div id="kaalgya-policy-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 p-4">
         <div class="glass-panel rounded-3xl max-w-lg w-full p-6 relative space-y-3">
             <button type="button" onclick="closePolicyModal()" class="w-8 h-8 rounded-full bg-obsidian-950 text-gold-300 absolute top-4 right-4 cursor-pointer">×</button>
@@ -644,18 +657,19 @@
         </div>
     </div>
 
-    <!-- SINGLE MASTER SCRIPT -->
+    <!-- SINGLE CLEAN MASTER SCRIPT -->
     <script>
         const KAALGYA_BACKEND_URL = "https://script.google.com/macros/s/AKfycbw9PfIaOjI31X8cQh17Q6Q4EBH2HA2T4ngpGsm4HxPA-m4gJyLF4cuEXxOXdq3IyDE/exec";
         let isHindi = localStorage.getItem("kaalgya_lang") !== "en";
         let lastCachedPanchangData = null;
-        let currentBookingMeta = { formatKey: "complete_analysis", packageTitle: "परामर्श", dealValue: "5100" };
+        let currentBookingMeta = { formatKey: "complete_analysis", packageTitle: "परामर्श", dealValue: "5100", pricingMode: "Fixed" };
 
         const VASTU_TIER_MAP = {
-            "घर / Residence (Standard)": { amount: "21000", note: "मानक आवास हेतु प्रारंभिक शुल्क ₹21,000 Onwards।" },
-            "ऑफिस / Commercial": { amount: "21000", note: "व्यावसायिक परिसर हेतु प्रारंभिक शुल्क ₹21,000 Onwards।" },
-            "डबल स्टोरी / Double Storey": { amount: "35000", note: "डबल स्टोरी भवन हेतु प्रारंभिक शुल्क ₹35,000 Onwards।" },
-            "फैक्ट्री / Industrial": { amount: "111000", note: "इंडस्ट्रियल परिसर हेतु प्रारंभिक शुल्क ₹1,11,000 Onwards।" }
+            "घर / Residence (Standard)": { amount: "21000", mode: "₹21,000 Onwards", note: "मानक आवास हेतु प्रारंभिक शुल्क। साइट विजिट पर यात्रा/ठहरना अतिरिक्त।" },
+            "ऑफिस / Commercial": { amount: "21000", mode: "₹21,000 Onwards", note: "आकार व स्कोप के अनुसार समीक्षा।" },
+            "डबल स्टोरी / Double Storey": { amount: "35000", mode: "₹35,000 Onwards", note: "डबल स्टोरी भवन हेतु।" },
+            "फैक्ट्री / Industrial": { amount: "111000", mode: "₹1,11,000 Onwards", note: "इंडस्ट्रियल परिसर हेतु।" },
+            "Large Commercial / Institutions": { amount: "0", mode: "Custom Quotation", note: "परियोजना के अनुसार अलग प्रस्ताव।" }
         };
 
         const sukoonData = {
@@ -679,177 +693,177 @@
         ];
 
         const exactFaqs = [
-    {
-        qHi: "१. क्या मारक या बाधक ग्रह का उपाय हानिकारक हो सकता है? KAALGYA का 'भाव-आधारित निदान' क्या है?",
-        qEn: "1. Can generic remedies for Maraka or Badhaka planets cause harm? What is KAALGYA's 'Bhava-based Diagnosis'?",
-        aHi: `
-            <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">१. प्रचलित ज्योतिषीय भूल (Conventional Blunder):</strong>
-                    <p class="text-gray-300">बाज़ारू ज्योतिष में ग्रहों को केवल दो साँचों में बाँट दिया जाता है—शुभ ग्रह या अशुभ ग्रह। किसी की कुंडली में ग्रह यदि मारक अथवा बाधक बन रहा हो, तो पंडित या तो जातक को डराकर महंगे अनुष्ठान में उलझा देते हैं, या फिर योगकारक ग्रह का विचार किए बिना अंधाधुंध रत्न पहना देते हैं। सत्य यह है कि कोई भी ग्रह स्वतंत्र रूप से शुभ या अशुभ नहीं होता; वह केवल <strong>ऊर्जा का संवाहक (Energy Conduit)</strong> है।</p>
-                </div>
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">२. KAALGYA का भाव-आधारित ऊर्जा संतुलन:</strong>
-                    <p class="text-gray-300">हमारा सिद्धांत स्पष्ट है: <strong>"ग्रह की शक्ति लग्न चक्र (D1) के उस भाव से नियंत्रित होती है, जहाँ वह भौतिक रूप से उपस्थित है।"</strong> उपचार ग्रह का नहीं, उस <strong>भाव के तत्व</strong> का किया जाता है। जब ग्रह के भाव-तत्व को सही माध्यम मिल जाता है, तो वही ग्रह कुंडली में मारक, बाधक अथवा नीच का होने पर भी अपनी अनिष्ट रश्मियों को त्यागकर जातक के अनुकूल कार्य करने के लिए विवश हो जाता है।</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
-                    <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ केस स्टडी: सूर्य का भाव-विपरीत संतुलन</div>
-                    <p class="text-gray-300 text-xs leading-relaxed">
-                        <strong>स्थिति:</strong> मेष लग्न के एक जातक की कुंडली में सूर्य पंचमेश होकर परम 'योगकारक' थे, परंतु द्वादश भाव में बैठे थे। सवा सात रत्ती का 'माणिक्य' पहनने से द्वादश भाव (अस्पताल, कोर्ट, अनिद्रा) भड़का, नेत्र संक्रमण, पिता का स्वास्थ्य और टैक्स पेनल्टी आई।<br>
-                        <strong>KAALGYA शोधन:</strong> माणिक्य उतारकर द्वादश भाव के जल व आकाश तत्व के नियमों से संतुलन करने पर 40 दिनों में नेत्र रोग शांत हुआ और विदेश से नए व्यापारिक अनुबंध बने।
-                    </p>
-                </div>
-                <p class="text-gold-200 text-xs">और प्रश्नों के लिए <a href="/samadhan/" class="text-gold-300 underline font-semibold">समाधान विश्वकोश</a> देखें।</p>
-            </div>
-        `,
-        aEn: `
-            <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">1. The Conventional Astrological Blunder:</strong>
-                    <p class="text-gray-300">Commercial astrology broadly pigeonholes planets into 'good' or 'bad'. When a planet becomes a Maraka or Badhaka, astrologers either induce panic or blindly prescribe gemstones without auditing functional beneficence. No planet is inherently malefic; it is purely an <strong>Energy Conduit</strong>.</p>
-                </div>
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">2. KAALGYA's Bhava-Placement Dynamic:</strong>
-                    <p class="text-gray-300">Our principle is definitive: <strong>"A planet's potency is governed by the physical house (Bhava) it occupies in the D1 Ascendant chart."</strong> The remedy targets the <strong>Pancha Mahabhuta element of that specific house</strong>, not the planet in isolation.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
-                    <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ Case Study: Inverting Solar Radiation</div>
-                    <p class="text-gray-300 text-xs leading-relaxed">
-                        <strong>Context:</strong> An Aries Ascendant native with 5th-lord Sun in the 12th house suffered ocular infections, paternal health decline, and tax penalties after wearing a 7.25-carat Ruby.<br>
-                        <strong>KAALGYA Rectification:</strong> Removing the Ruby and calibrating the 12th-house water/ether balance resolved the infection within 40 days and turned the 12th-house solar frequency into export contracts.
-                    </p>
-                </div>
-                <p class="text-gold-200 text-xs">For more answers, visit <a href="/samadhan/" class="text-gold-300 underline font-semibold">Samadhan Vishwakosh</a>.</p>
-            </div>
-        `
-    },
-    {
-        qHi: "२. क्या हर कोई तंत्र साधना कर सकता है? तंत्र-बाधा, पूर्वजन्म दोष और साधारण नकारात्मकता में क्या भेद है?",
-        qEn: "2. Can anyone undertake Tantric Sadhana? What distinguishes Tantric vectors from ancestral debts and mundane anxiety?",
-        aHi: `
-            <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">१. नाड़ी-तंत्र और धारणा शक्ति का वैज्ञानिक आधार:</strong>
-                    <p class="text-gray-300">तंत्र कोई खेल या चमत्कार नहीं है; यह ब्रह्मांडीय हाई-वोल्टेज ऊर्जा तरंगों का संचरण है। यदि जातक का नाड़ी-तंत्र उस प्रचंड ऊर्जा को धारण करने योग्य न हो, तो साधना लाभ के स्थान पर मस्तिष्क पक्षाघात, उन्माद, डिप्रेशन अथवा रक्त विकारों का कारण बन जाती है।</p>
-                </div>
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">२. अंधेरे में तीर नहीं—कुंडली आधारित सूक्ष्म परीक्षण:</strong>
-                    <p class="text-gray-300">आज 95% मामलों में लोग सामान्य घरेलू क्लेश, वास्तु जनित भारीपन या डिप्रेशन को 'काला जादू' मान लेते हैं। जब तक राहु-केतु का अष्टमेश से संबंध और लग्न पर विशिष्ट आघात न दिखे, तब तक उसे तंत्र-बाधा नहीं माना जाता।</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
-                    <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ केस स्टडी: काले जादू का भ्रम बनाम वास्तविक ग्रह स्थिति</div>
-                    <p class="text-gray-300 text-xs leading-relaxed">
-                        <strong>स्थिति:</strong> एक परिवार 18 महीने से कंपन, ठप काम और रात की आवाज़ों को 'मारण प्रयोग' मानकर तांत्रिकों को लाखों दे चुका था। ऑडिट में षष्ठ भाव में केतु के नक्षत्र से पीड़ित चंद्रमा और ईशान कोण में कबाड़/सीवर लीकेज मिला।<br>
-                        <strong>समाधान:</strong> ईशान कोण के शोधन व चंद्र संतुलन से 21 दिनों में स्वप्न शांत हुए और 45 दिनों में कारोबार लौटा।
-                    </p>
-                </div>
-            </div>
-        `,
-        aEn: `
-            <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">1. The Biological Base of Containment (Dharana Shakti):</strong>
-                    <p class="text-gray-300">Tantra transmits high-voltage cosmic current; without constitutional readiness, intense Sadhana can trigger neurological collapse, mania, depression, or blood disorders.</p>
-                </div>
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">2. Mathematical Chart Verification vs. Illusions:</strong>
-                    <p class="text-gray-300">In 95% of cases, domestic discord, depression, Vastu heaviness, or generational debts are mistaken for black magic. External malice is not assumed without Rahu-Ketu/8th-lord and Ascendant signatures.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
-                    <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ Case Study: Sorcery Illusion vs. Planetary Reality</div>
-                    <p class="text-gray-300 text-xs leading-relaxed">
-                        <strong>Context:</strong> A family facing tremors and stalled trade had no black magic—their 6th-house Moon in Ketu's Nakshatra coincided with a polluted Northeast (Ishanya) zone and sewer leak.<br>
-                        <strong>Resolution:</strong> Cleansing Ishanya and stabilizing Moon energy stopped hallucinations in 21 days and restored business in 45 days.
-                    </p>
-                </div>
-            </div>
-        `
-    },
-    {
-        qHi: "३. क्या शेरमुखी मकान सदैव अशुभ और गोमुखी सदैव शुभ होता है? वास्तु का चयन जातक के प्रोफेशन से कैसे तय होता है?",
-        qEn: "3. Are Shermukhi properties always inauspicious and Gaumukhi always auspicious? How does profession dictate Vastu?",
-        aHi: `
-            <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">१. स्थापत्य शास्त्र का मूल रहस्य:</strong>
-                    <p class="text-gray-300">गोमुखी भूमि <strong>संकुचन, संरक्षण और आंतरिक शांति (Containment Energy)</strong> का प्रतीक है—संतों, लेखकों या सेवानिवृत्त जीवन के लिए उत्तम। शेरमुखी भूमि <strong>आक्रामक विस्तार, प्रभुत्व और तीव्र गति (Dynamic Expansion &amp; Dominance)</strong> उत्पन्न करती है।</p>
-                </div>
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">२. कर्मक्षेत्र (दशम भाव) के सापेक्ष वास्तु निर्धारण:</strong>
-                    <p class="text-gray-300">उद्योगपतियों, राजनेताओं और बड़े व्यापारियों को निरंतर वर्चस्व की आवश्यकता होती है; शांत गोमुखी भवन उनकी विस्तारवादी ऊर्जा को सुस्त कर सकता है।</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
-                    <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ केस स्टडी: गोमुखी में पतन, शेरमुखी में साम्राज्य विस्तार</div>
-                    <p class="text-gray-300 text-xs leading-relaxed">
-                        <strong>स्थिति:</strong> लुधियाना के एक हेवी मशीनरी निर्यातक के 'गोमुखी' ऑफिस में 18 महीने बाद टेंडर रद्द होने लगे और कैश-फ्लो रुका।<br>
-                        <strong>KAALGYA सुधार:</strong> बिना तोड़-फोड़ शेरमुखी ऊर्जा-प्रवाह व 32 पद-देवता संतुलन के बाद 5 महीनों में ₹3.5 करोड़ का भुगतान क्लियर हुआ और दो नए अंतरराष्ट्रीय रूट मिले।
-                    </p>
-                </div>
-            </div>
-        `,
-        aEn: `
-            <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">1. The Core Sthapatya Principle:</strong>
-                    <p class="text-gray-300">Gaumukhi land represents <strong>containment, conservation, and internal peace</strong>; Shermukhi land generates <strong>dynamic expansion, dominance, and high velocity</strong>.</p>
-                </div>
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">2. Alignment with the 10th House of Enterprise:</strong>
-                    <p class="text-gray-300">Industrialists and leaders needing market dominance can feel choked inside a passive Gaumukhi layout.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
-                    <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ Case Study: Collapse in Gaumukhi, Empire in Shermukhi</div>
-                    <p class="text-gray-300 text-xs leading-relaxed">
-                        <strong>Context:</strong> A heavy-machinery exporter's Gaumukhi HQ saw frozen cash flow for 18 months.<br>
-                        <strong>KAALGYA Remediation:</strong> Non-demolition restructuring toward a wide inflow (Shermukhi) matrix and 32-Pada calibration cleared ₹3.5 crore in 5 months and unlocked two international routes.
-                    </p>
-                </div>
-            </div>
-        `
-    },
-    {
-        qHi: "४. मांगलिक होना 'दोष' है या प्रचंड योग? इसे नियंत्रित करने के बजाय चैनलाइज क्यों करना पड़ता है?",
-        qEn: "4. Is Manglik placement a curse or immense kinetic potential? Why must it be channeled rather than suppressed?",
-        aHi: `
-            <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">१. भौतिकी और अध्यात्म का शाश्वत नियम:</strong>
-                    <p class="text-gray-300">मंगल विशुद्ध रूप से ब्रह्मांडीय गतिज ऊर्जा (Kinetic Fire &amp; Blood Drive) है। 1, 4, 7, 8 या 12वें भाव में मंगल होने का अर्थ दोगुनी अग्नि है; इसे केवल अनुष्ठान से नष्ट नहीं किया जा सकता, रूपांतरित किया जाता है।</p>
-                </div>
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">२. जब ऊर्जा चैनलाइज न हो:</strong>
-                    <p class="text-gray-300">रचनात्मक या शारीरिक निकास न मिले तो यह ऊर्जा अल्सर, एसिडिटी, उच्च रक्तचाप, त्वचा विकार या क्रोधावेश के रूप में दिखती है।</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
-                    <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ केस स्टडी: मांगलिक ऊर्जा का रूपांतरण व विवाह संतुलन</div>
-                    <p class="text-gray-300 text-xs leading-relaxed">
-                        <strong>स्थिति:</strong> 29 वर्षीय सॉफ्टवेयर इंजीनियर को लग्न के वक्री मंगल व लंबे समय तक बैठने के कारण अल्सर और तीव्र क्रोध था।<br>
-                        <strong>चैनलाइजेशन:</strong> कॉम्बैट स्पोर्ट्स व वेट-ट्रेनिंग से 2 महीने में अल्सर 60% घटा और अग्नि-डिग्री के अनुरूप मिलान से दांपत्य संतुलन बना।
-                    </p>
-                </div>
-            </div>
-        `,
-        aEn: `
-            <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">1. The Law of Kinetic Fire:</strong>
-                    <p class="text-gray-300">Mars in houses 1, 4, 7, 8, or 12 signifies heightened kinetic drive that must be channeled rather than merely suppressed.</p>
-                </div>
-                <div>
-                    <strong class="text-gold-300 block text-sm font-semibold mb-1">2. Pathology of Unchanneled Fire:</strong>
-                    <p class="text-gray-300">Without physical or creative outlets, it can manifest as ulcers, acidity, hypertension, eruptions, or sudden anger.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
-                    <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ Case Study: Transmuting Manglik Energy into Marital Bliss</div>
-                    <p class="text-gray-300 text-xs leading-relaxed">
-                        <strong>Context:</strong> A 29-year-old engineer with retrograde Mars in the 1st house and 14-hour desk work reduced ulcers by 60% in 2 months through combat sports and strength training, followed by fire-degree-compatible marriage matching.
-                    </p>
-                </div>
-            </div>
-        `
-    }
-];
-        
+            {
+                qHi: "१. क्या मारक या बाधक ग्रह का उपाय हानिकारक हो सकता है? KAALGYA का 'भाव-आधारित निदान' क्या है?",
+                qEn: "1. Can generic remedies for Maraka or Badhaka planets cause harm? What is KAALGYA's 'Bhava-based Diagnosis'?",
+                aHi: `
+                    <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">१. प्रचलित ज्योतिषीय भूल (Conventional Blunder):</strong>
+                            <p class="text-gray-300">बाज़ारू ज्योतिष में ग्रहों को केवल दो साँचों में बाँट दिया जाता है—शुभ ग्रह या अशुभ ग्रह। किसी की कुंडली में ग्रह यदि मारक अथवा बाधक बन रहा हो, तो पंडित या तो जातक को डराकर महंगे अनुष्ठान में उलझा देते हैं, या फिर योगकारक ग्रह का विचार किए बिना अंधाधुंध रत्न पहना देते हैं। सत्य यह है कि कोई भी ग्रह स्वतंत्र रूप से शुभ या अशुभ नहीं होता; वह केवल <strong>ऊर्जा का संवाहक (Energy Conduit)</strong> है।</p>
+                        </div>
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">२. KAALGYA का भाव-आधारित ऊर्जा संतुलन:</strong>
+                            <p class="text-gray-300">हमारा सिद्धांत स्पष्ट है: <strong>"ग्रह की शक्ति लग्न चक्र (D1) के उस भाव से नियंत्रित होती है, जहाँ वह भौतिक रूप से उपस्थित है।"</strong> उपचार ग्रह का नहीं, उस <strong>भाव के तत्व</strong> का किया जाता है। जब ग्रह के भाव-तत्व को सही माध्यम मिल जाता है, तो वही ग्रह कुंडली में मारक, बाधक अथवा नीच का होने पर भी अपनी अनिष्ट रश्मियों को त्यागकर जातक के अनुकूल कार्य करने के लिए विवश हो जाता है।</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
+                            <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ केस स्टडी: सूर्य का भाव-विपरीत संतुलन</div>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong>स्थिति:</strong> मेष लग्न के एक जातक की कुंडली में सूर्य पंचमेश होकर परम 'योगकारक' थे, परंतु द्वादश भाव में बैठे थे। सवा सात रत्ती का 'माणिक्य' पहनने से द्वादश भाव (अस्पताल, कोर्ट, अनिद्रा) भड़का, नेत्र संक्रमण, पिता का स्वास्थ्य और टैक्स पेनल्टी आई।<br>
+                                <strong>KAALGYA शोधन:</strong> माणिक्य उतारकर द्वादश भाव के जल व आकाश तत्व के नियमों से संतुलन करने पर 40 दिनों में नेत्र रोग शांत हुआ और विदेश से नए व्यापारिक अनुबंध बने।
+                            </p>
+                        </div>
+                        <p class="text-gold-200 text-xs">और प्रश्नों के लिए <a href="/samadhan/" class="text-gold-300 underline font-semibold">समाधान विश्वकोश</a> देखें।</p>
+                    </div>
+                `,
+                aEn: `
+                    <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">1. The Conventional Astrological Blunder:</strong>
+                            <p class="text-gray-300">Commercial astrology broadly pigeonholes planets into 'good' or 'bad'. When a planet becomes a Maraka or Badhaka, astrologers either induce panic or blindly prescribe gemstones without auditing functional beneficence. No planet is inherently malefic; it is purely an <strong>Energy Conduit</strong>.</p>
+                        </div>
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">2. KAALGYA's Bhava-Placement Dynamic:</strong>
+                            <p class="text-gray-300">Our principle is definitive: <strong>"A planet's potency is governed by the physical house (Bhava) it occupies in the D1 Ascendant chart."</strong> The remedy targets the <strong>Pancha Mahabhuta element of that specific house</strong>, not the planet in isolation.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
+                            <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ Case Study: Inverting Solar Radiation</div>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong>Context:</strong> An Aries Ascendant native with 5th-lord Sun in the 12th house suffered ocular infections, paternal health decline, and tax penalties after wearing a 7.25-carat Ruby.<br>
+                                <strong>KAALGYA Rectification:</strong> Removing the Ruby and calibrating the 12th-house water/ether balance resolved the infection within 40 days and turned the 12th-house solar frequency into export contracts.
+                            </p>
+                        </div>
+                        <p class="text-gold-200 text-xs">For more answers, visit <a href="/samadhan/" class="text-gold-300 underline font-semibold">Samadhan Vishwakosh</a>.</p>
+                    </div>
+                `
+            },
+            {
+                qHi: "२. क्या हर कोई तंत्र साधना कर सकता है? तंत्र-बाधा, पूर्वजन्म दोष और साधारण नकारात्मकता में क्या भेद है?",
+                qEn: "2. Can anyone undertake Tantric Sadhana? What distinguishes Tantric vectors from ancestral debts and mundane anxiety?",
+                aHi: `
+                    <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">१. नाड़ी-तंत्र और धारणा शक्ति का वैज्ञानिक आधार:</strong>
+                            <p class="text-gray-300">तंत्र कोई खेल या चमत्कार नहीं है; यह ब्रह्मांडीय हाई-वोल्टेज ऊर्जा तरंगों का संचरण है। यदि जातक का नाड़ी-तंत्र उस प्रचंड ऊर्जा को धारण करने योग्य न हो, तो साधना लाभ के स्थान पर मस्तिष्क पक्षाघात, उन्माद, डिप्रेशन अथवा रक्त विकारों का कारण बन जाती है।</p>
+                        </div>
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">२. अंधेरे में तीर नहीं—कुंडली आधारित सूक्ष्म परीक्षण:</strong>
+                            <p class="text-gray-300">आज 95% मामलों में लोग सामान्य घरेलू क्लेश, वास्तु जनित भारीपन या डिप्रेशन को 'काला जादू' मान लेते हैं। जब तक राहु-केतु का अष्टमेश से संबंध और लग्न पर विशिष्ट आघात न दिखे, तब तक उसे तंत्र-बाधा नहीं माना जाता।</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
+                            <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ केस स्टडी: काले जादू का भ्रम बनाम वास्तविक ग्रह स्थिति</div>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong>स्थिति:</strong> एक परिवार 18 महीने से कंपन, ठप काम और रात की आवाज़ों को 'मारण प्रयोग' मानकर तांत्रिकों को लाखों दे चुका था। ऑडिट में षष्ठ भाव में केतु के नक्षत्र से पीड़ित चंद्रमा और ईशान कोण में कबाड़/सीवर लीकेज मिला।<br>
+                                <strong>समाधान:</strong> ईशान कोण के शोधन व चंद्र संतुलन से 21 दिनों में स्वप्न शांत हुए और 45 दिनों में कारोबार लौटा।
+                            </p>
+                        </div>
+                    </div>
+                `,
+                aEn: `
+                    <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">1. The Biological Base of Containment (Dharana Shakti):</strong>
+                            <p class="text-gray-300">Tantra transmits high-voltage cosmic current; without constitutional readiness, intense Sadhana can trigger neurological collapse, mania, depression, or blood disorders.</p>
+                        </div>
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">2. Mathematical Chart Verification vs. Illusions:</strong>
+                            <p class="text-gray-300">In 95% of cases, domestic discord, depression, Vastu heaviness, or generational debts are mistaken for black magic. External malice is not assumed without Rahu-Ketu/8th-lord and Ascendant signatures.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
+                            <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ Case Study: Sorcery Illusion vs. Planetary Reality</div>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong>Context:</strong> A family facing tremors and stalled trade had no black magic—their 6th-house Moon in Ketu's Nakshatra coincided with a polluted Northeast (Ishanya) zone and sewer leak.<br>
+                                <strong>Resolution:</strong> Cleansing Ishanya and stabilizing Moon energy stopped hallucinations in 21 days and restored business in 45 days.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                qHi: "३. क्या शेरमुखी मकान सदैव अशुभ और गोमुखी सदैव शुभ होता है? वास्तु का चयन जातक के प्रोफेशन से कैसे तय होता है?",
+                qEn: "3. Are Shermukhi properties always inauspicious and Gaumukhi always auspicious? How does profession dictate Vastu?",
+                aHi: `
+                    <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">१. स्थापत्य शास्त्र का मूल रहस्य:</strong>
+                            <p class="text-gray-300">गोमुखी भूमि <strong>संकुचन, संरक्षण और आंतरिक शांति (Containment Energy)</strong> का प्रतीक है—संतों, लेखकों या सेवानिवृत्त जीवन के लिए उत्तम। शेरमुखी भूमि <strong>आक्रामक विस्तार, प्रभुत्व और तीव्र गति (Dynamic Expansion &amp; Dominance)</strong> उत्पन्न करती है।</p>
+                        </div>
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">२. कर्मक्षेत्र (दशम भाव) के सापेक्ष वास्तु निर्धारण:</strong>
+                            <p class="text-gray-300">उद्योगपतियों, राजनेताओं और बड़े व्यापारियों को निरंतर वर्चस्व की आवश्यकता होती है; शांत गोमुखी भवन उनकी विस्तारवादी ऊर्जा को सुस्त कर सकता है।</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
+                            <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ केस स्टडी: गोमुखी में पतन, शेरमुखी में साम्राज्य विस्तार</div>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong>स्थिति:</strong> लुधियाना के एक हेवी मशीनरी निर्यातक के 'गोमुखी' ऑफिस में 18 महीने बाद टेंडर रद्द होने लगे और कैश-फ्लो रुका।<br>
+                                <strong>KAALGYA सुधार:</strong> बिना तोड़-फोड़ शेरमुखी ऊर्जा-प्रवाह व 32 पद-देवता संतुलन के बाद 5 महीनों में ₹3.5 करोड़ का भुगतान क्लियर हुआ और दो नए अंतरराष्ट्रीय रूट मिले।
+                            </p>
+                        </div>
+                    </div>
+                `,
+                aEn: `
+                    <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">1. The Core Sthapatya Principle:</strong>
+                            <p class="text-gray-300">Gaumukhi land represents <strong>containment, conservation, and internal peace</strong>; Shermukhi land generates <strong>dynamic expansion, dominance, and high velocity</strong>.</p>
+                        </div>
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">2. Alignment with the 10th House of Enterprise:</strong>
+                            <p class="text-gray-300">Industrialists and leaders needing market dominance can feel choked inside a passive Gaumukhi layout.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
+                            <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ Case Study: Collapse in Gaumukhi, Empire in Shermukhi</div>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong>Context:</strong> A heavy-machinery exporter's Gaumukhi HQ saw frozen cash flow for 18 months.<br>
+                                <strong>KAALGYA Remediation:</strong> Non-demolition restructuring toward a wide inflow (Shermukhi) matrix and 32-Pada calibration cleared ₹3.5 crore in 5 months and unlocked two international routes.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                qHi: "४. मांगलिक होना 'दोष' है या प्रचंड योग? इसे नियंत्रित करने के बजाय चैनलाइज क्यों करना पड़ता है?",
+                qEn: "4. Is Manglik placement a curse or immense kinetic potential? Why must it be channeled rather than suppressed?",
+                aHi: `
+                    <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">१. भौतिकी और अध्यात्म का शाश्वत नियम:</strong>
+                            <p class="text-gray-300">मंगल विशुद्ध रूप से ब्रह्मांडीय गतिज ऊर्जा (Kinetic Fire &amp; Blood Drive) है। 1, 4, 7, 8 या 12वें भाव में मंगल होने का अर्थ दोगुनी अग्नि है; इसे केवल अनुष्ठान से नष्ट नहीं किया जा सकता, रूपांतरित किया जाता है।</p>
+                        </div>
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">२. जब ऊर्जा चैनलाइज न हो:</strong>
+                            <p class="text-gray-300">रचनात्मक या शारीरिक निकास न मिले तो यह ऊर्जा अल्सर, एसिडिटी, उच्च रक्तचाप, त्वचा विकार या क्रोधावेश के रूप में दिखती है।</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
+                            <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ केस स्टडी: मांगलिक ऊर्जा का रूपांतरण व विवाह संतुलन</div>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong>स्थिति:</strong> 29 वर्षीय सॉफ्टवेयर इंजीनियर को लग्न के वक्री मंगल व लंबे समय तक बैठने के कारण अल्सर और तीव्र क्रोध था।<br>
+                                <strong>चैनलाइजेशन:</strong> कॉम्बैट स्पोर्ट्स व वेट-ट्रेनिंग से 2 महीने में अल्सर 60% घटा और अग्नि-डिग्री के अनुरूप मिलान से दांपत्य संतुलन बना।
+                            </p>
+                        </div>
+                    </div>
+                `,
+                aEn: `
+                    <div class="space-y-4 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">1. The Law of Kinetic Fire:</strong>
+                            <p class="text-gray-300">Mars in houses 1, 4, 7, 8, or 12 signifies heightened kinetic drive that must be channeled rather than merely suppressed.</p>
+                        </div>
+                        <div>
+                            <strong class="text-gold-300 block text-sm font-semibold mb-1">2. Pathology of Unchanneled Fire:</strong>
+                            <p class="text-gray-300">Without physical or creative outlets, it can manifest as ulcers, acidity, hypertension, eruptions, or sudden anger.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/30 space-y-2">
+                            <div class="text-gold-300 font-bold text-xs uppercase tracking-wider">✦ Case Study: Transmuting Manglik Energy into Marital Bliss</div>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong>Context:</strong> A 29-year-old engineer with retrograde Mars in the 1st house and 14-hour desk work reduced ulcers by 60% in 2 months through combat sports and strength training, followed by fire-degree-compatible marriage matching.
+                            </p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
         const i18n = {
             hi: {
                 pravasTitle: "आगामी प्रवास:", pravasText: "दिल्ली NCR एवं लखनऊ प्रवास निश्चित है।", bookSeat: "स्थान सुरक्षित करें →",
@@ -883,68 +897,53 @@
                 bannerReviews: "समीक्षा कोष (9 प्रमाणित अनुभव)", faqHeading: "अक्सर पूछे जाने वाले गूढ़ प्रश्न",
                 btnMoreFaq: "और प्रश्नों के समाधान के लिए समाधान विश्वकोश देखें →",
                 aboutFullHtml: `
-    <h1 class="text-2xl sm:text-3xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">मेरे बारे में</h1>
-    <p class="text-white font-bold text-base">नमस्कार!</p>
-    <p>मेरा मानना है कि जीवन में हर व्यक्ति कभी न कभी ऐसे दौर से गुजरता है, जब उसके मन में कई प्रश्न होते हैं। कुछ प्रश्न भविष्य को लेकर होते हैं, कुछ परिवार और विवाह को लेकर, कुछ करियर और व्यवसाय को लेकर, तो कुछ ऐसे होते हैं जिन्हें व्यक्ति किसी से कह भी नहीं पाता।</p>
-    <p>ऐसे समय में व्यक्ति केवल भविष्य जानना नहीं चाहता, बल्कि यह समझना चाहता है कि उसकी परिस्थितियाँ ऐसी क्यों हैं और उसे आगे किस दिशा में बढ़ना चाहिए।</p>
-    <p class="text-gold-200 font-medium">यहीं से ज्योतिष की भूमिका शुरू होती है।</p>
-    <p>मेरे लिए ज्योतिष केवल यह बता देना नहीं है कि आगे क्या होने वाला है। यह एक ऐसा गहन विषय है, जिसमें ग्रहों की स्थिति, भाव, राशि, दशा, अंतर्दशा, गोचर और अनेक दूसरे सिद्धांतों को एक साथ समझना पड़ता है।</p>
-    <p>एक कुंडली को ठीक से समझने के लिए केवल कुछ योग देख लेना पर्याप्त नहीं होता। उसके पीछे बहुत अध्ययन, गणना, अनुभव, धैर्य और समय देना पड़ता है।</p>
-    <p>मैं हमेशा यही प्रयास करता हूँ कि ज्योतिष के इस गहरे ज्ञान को सरल भाषा में समझ सकूँ, ताकि सामान्य से सामान्य व्यक्ति भी अपनी परिस्थितियों को बेहतर ढंग से समझ पाए।</p>
-    <p>मेरा उद्देश्य किसी के मन में भय पैदा करना, भविष्य को लेकर अनावश्यक चिंता बढ़ाना या बड़े-बड़े वादे करना नहीं है।</p>
-    <p>मैं मानता हूँ कि हर प्रश्न का उत्तर जल्दबाजी में नहीं दिया जा सकता और हर परिस्थिति को एक ही उपाय से नहीं समझा जा सकता।</p>
-    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
-        मेरी कोशिश रहती है कि जो बात कुंडली और ज्योतिषीय सिद्धांतों के आधार पर समझ में आती है, उसे ईमानदारी से बताया जाए और जहाँ किसी बात को लेकर निश्चितता न हो, वहाँ उसे भी स्पष्ट रखा जाए।
-    </div>
-    <p>क्योंकि मेरा विश्वास है कि ज्योतिष का वास्तविक सम्मान तभी है, जब उसे पूरी गंभीरता, श्रद्धा और जिम्मेदारी के साथ समझा और समझाया जाए।</p>
-    <p class="text-gold-300 font-bold">The Kaalgya इसी सोच का एक प्रयास है।</p>
-`,
-visionUddeshyaHtml: `
-    <h2 class="text-xl sm:text-2xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">हमारा उद्देश्य</h2>
-    <p>हमारा सपना केवल ज्योतिषीय सेवाएँ उपलब्ध कराना नहीं है।</p>
-    <p>हम चाहते हैं कि ज्योतिष का ज्ञान उन लोगों तक भी पहुँचे, जो इसे समझना चाहते हैं, लेकिन इसकी कठिन भाषा और जटिल सिद्धांतों के कारण इससे दूर रह जाते हैं।</p>
-    <p>हमारा प्रयास है कि ज्योतिष केवल कुछ विशेष लोगों तक सीमित न रहे, बल्कि हर वह व्यक्ति इसके सिद्धांतों को समझ सके, जिसके मन में अपने जीवन, परिवार और भविष्य को लेकर प्रश्न हैं।</p>
-    <p>हम मानते हैं कि ज्योतिष एक गंभीर और विस्तृत विद्या है। इसे समझने के लिए वर्षों का अध्ययन, निरंतर अभ्यास, सूक्ष्म गणना और धैर्य की आवश्यकता होती है।</p>
-    <p>इसीलिए हम इसे जल्दबाजी में दिए जाने वाले उत्तरों या तैयार उपायों तक सीमित नहीं करना चाहते।</p>
-    <p>हमारा प्रयास है कि प्रत्येक व्यक्ति को उसकी परिस्थिति के अनुसार समझाया जाए, ताकि वह अपनी स्थिति को बेहतर तरीके से समझ सके और सोच-समझकर आगे बढ़ने का निर्णय ले सके।</p>
-    <p>हम ज्योतिष को डर का कारण नहीं, बल्कि समझ, आत्मचिंतन और सही दिशा में प्रयास करने का माध्यम मानते हैं।</p>
-    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
-        हमारी दृष्टि में ज्योतिष का ज्ञान तभी सार्थक है, जब वह केवल सुनने तक सीमित न रहे, बल्कि व्यक्ति के जीवन को समझने में उसकी सहायता करे।
-    </div>
-`,
-visionProcessHtml: `
-    <h2 class="text-xl sm:text-2xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">ज्योतिष को समझना जितना सरल दिखता है, वास्तव में उतना है नहीं।</h2>
-    <p>कभी-कभी एक छोटे से प्रश्न का उत्तर समझने के लिए पूरी कुंडली का अध्ययन करना पड़ता है।</p>
-    <p>विवाह का प्रश्न हो तो केवल सप्तम भाव देख लेना पर्याप्त नहीं होता। करियर का प्रश्न हो तो केवल दशम भाव से निष्कर्ष निकालना उचित नहीं होता। इसी प्रकार किसी ग्रह की दशा या किसी योग का फल समझने के लिए उसके साथ जुड़े अनेक ज्योतिषीय पहलुओं को देखना आवश्यक होता है।</p>
-    <p>इसीलिए हम मानते हैं कि ज्योतिष में जल्दबाजी की जगह गहराई और सतही निष्कर्षों की जगह समग्र अध्ययन होना चाहिए।</p>
-    <p>एक सही ज्योतिषीय परामर्श के पीछे केवल कुछ मिनटों की बातचीत नहीं, बल्कि उससे पहले किया गया अध्ययन, गणना और विचार भी शामिल होता है।</p>
-    <p>हमारा प्रयास रहता है कि आपको केवल कोई उत्तर न मिले, बल्कि उस उत्तर के पीछे का ज्योतिषीय आधार भी समझ आए।</p>
-    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
-        क्योंकि हमारा मानना है कि आपका प्रश्न छोटा हो सकता है, लेकिन उसका उत्तर देने की जिम्मेदारी छोटी नहीं होती।
-    </div>
-    <h3 class="text-lg sm:text-xl font-cinzel font-bold text-gold-300 pt-2">एक परामर्श के पीछे कितना काम होता है?</h3>
-    <p>जब कोई व्यक्ति हमसे परामर्श के लिए जुड़ता है, तो हमारे लिए उसका प्रश्न केवल एक प्रश्न नहीं होता। उसके पीछे उसकी परिस्थितियाँ, अपेक्षाएँ, चिंताएँ और कई बार जीवन के महत्वपूर्ण निर्णय जुड़े होते हैं। इसीलिए ज्योतिषीय परामर्श को हम केवल बातचीत तक सीमित नहीं रखते।</p>
-    <p class="font-semibold text-white">एक गंभीर परामर्श में आवश्यकता के अनुसार निम्न पहलुओं का अध्ययन किया जाता है:</p>
-    <ul class="list-disc list-inside space-y-1.5 text-gray-300 pl-1">
-        <li>जन्म विवरण और कुंडली की शुद्धता को समझना।</li>
-        <li>लग्न, भाव, राशि और ग्रहों की स्थिति का अध्ययन।</li>
-        <li>संबंधित योगों और उनके वास्तविक प्रभाव का विश्लेषण।</li>
-        <li>महादशा, अंतर्दशा और गोचर का विचार।</li>
-        <li>प्रश्न के अनुसार संबंधित वर्ग कुंडलियों का अध्ययन।</li>
-        <li>उपलब्ध परिस्थितियों के साथ ज्योतिषीय संकेतों का मिलान।</li>
-        <li>आवश्यक होने पर पारंपरिक ज्योतिषीय उपायों पर विचार।</li>
-    </ul>
-    <p>हर व्यक्ति की कुंडली और परिस्थिति अलग होती है। इसलिए प्रत्येक प्रश्न पर समान समय या समान पद्धति लागू नहीं की जा सकती।</p>
-    <p>हमारे परामर्श का शुल्क केवल बातचीत के समय का मूल्य नहीं है। इसमें उस अध्ययन, गणना, तैयारी और विशेषज्ञता का भी मूल्य शामिल है, जो एक जिम्मेदार ज्योतिषीय विश्लेषण के लिए आवश्यक है।</p>
-    <p>हमारा प्रयास है कि आपको अपने प्रश्न के अनुरूप गंभीरता से किया गया परामर्श मिले और आपके द्वारा दिए गए समय तथा शुल्क का उचित सम्मान हो।</p>
-    <p>हम कम समय में अधिक वादे करने की अपेक्षा, उचित समय लेकर जिम्मेदारी से बात समझाना बेहतर मानते हैं।</p>
-    <p>हमारा विश्वास है कि ज्ञान का मूल्य केवल उसके शब्दों में नहीं, बल्कि उसे प्राप्त करने के लिए किए गए अध्ययन और परिश्रम में भी होता है।</p>
-`,
-kaalgyaSealHtml: `
-    <div class="font-cinzel font-black text-lg gold-text">THE KAALGYA</div>
-    <p class="text-xs sm:text-sm text-gray-200">ज्योतिष केवल भविष्य बताने का विषय नहीं है। इसे समझने के लिए भी उतना ही धैर्य चाहिए, जितना जीवन को समझने के लिए।</p>
-    <p class="text-[11px] text-gold-300/90">ज्ञान, अध्ययन, गणना और श्रद्धा के साथ ज्योतिष को समझने का एक प्रयास।</p>
-`
+                    <h1 class="text-2xl sm:text-3xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">मेरे बारे में</h1>
+                    <p class="text-white font-bold text-base">नमस्कार!</p>
+                    <p>मेरा मानना है कि जीवन में हर व्यक्ति कभी न कभी ऐसे दौर से गुजरता है, जब उसके मन में कई प्रश्न होते हैं। कुछ प्रश्न भविष्य को लेकर होते हैं, कुछ परिवार और विवाह को लेकर, कुछ करियर और व्यवसाय को लेकर, तो कुछ ऐसे होते हैं जिन्हें व्यक्ति किसी से कह भी नहीं पाता।</p>
+                    <p>ऐसे समय में व्यक्ति केवल भविष्य जानना नहीं चाहता, बल्कि यह समझना चाहता है कि उसकी परिस्थितियाँ ऐसी क्यों हैं और उसे आगे किस दिशा में बढ़ना चाहिए।</p>
+                    <p class="text-gold-200 font-medium">यहीं से ज्योतिष की भूमिका शुरू होती है।</p>
+                    <p>मेरे लिए ज्योतिष केवल यह बता देना नहीं है कि आगे क्या होने वाला है। यह एक ऐसा गहन विषय है, जिसमें ग्रहों की स्थिति, भाव, राशि, दशा, अंतर्दशा, गोचर और अनेक दूसरे सिद्धांतों को एक साथ समझना पड़ता है।</p>
+                    <p>एक कुंडली को ठीक से समझने के लिए केवल कुछ योग देख लेना पर्याप्त नहीं होता। उसके पीछे बहुत अध्ययन, गणना, अनुभव, धैर्य और समय देना पड़ता है।</p>
+                    <p>मैं हमेशा यही प्रयास करता हूँ कि ज्योतिष के इस गहरे ज्ञान को सरल भाषा में समझ सकूँ, ताकि सामान्य से सामान्य व्यक्ति भी अपनी परिस्थितियों को बेहतर ढंग से समझ पाए।</p>
+                    <p>मेरा उद्देश्य किसी के मन में भय पैदा करना, भविष्य को लेकर अनावश्यक चिंता बढ़ाना या बड़े-बड़े वादे करना नहीं है।</p>
+                    <p>मैं मानता हूँ कि हर प्रश्न का उत्तर जल्दबाजी में नहीं दिया जा सकता और हर परिस्थिति को एक ही उपाय से नहीं समझा जा सकता।</p>
+                    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
+                        मेरी कोशिश रहती है कि जो बात कुंडली और ज्योतिषीय सिद्धांतों के आधार पर समझ में आती है, उसे ईमानदारी से बताया जाए और जहाँ किसी बात को लेकर निश्चितता न हो, वहाँ उसे भी स्पष्ट रखा जाए।
+                    </div>
+                    <p>क्योंकि मेरा विश्वास है कि ज्योतिष का वास्तविक सम्मान तभी है, जब उसे पूरी गंभीरता, श्रद्धा और जिम्मेदारी के साथ समझा और समझाया जाए।</p>
+                    <p class="text-gold-300 font-bold">The Kaalgya इसी सोच का एक प्रयास है।</p>
+                `,
+                visionUddeshyaHtml: `
+                    <h2 class="text-xl sm:text-2xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">हमारा उद्देश्य</h2>
+                    <p>हमारा सपना केवल ज्योतिषीय सेवाएँ उपलब्ध कराना नहीं है।</p>
+                    <p>हम चाहते हैं कि ज्योतिष का ज्ञान उन लोगों तक भी पहुँचे, जो इसे समझना चाहते हैं, लेकिन इसकी कठिन भाषा और जटिल सिद्धांतों के कारण इससे दूर रह जाते हैं।</p>
+                    <p>हमारा प्रयास है कि ज्योतिष केवल कुछ विशेष लोगों तक सीमित न रहे, बल्कि हर वह व्यक्ति इसके सिद्धांतों को समझ सके, जिसके मन में अपने जीवन, परिवार और भविष्य को लेकर प्रश्न हैं।</p>
+                    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
+                        हमारी दृष्टि में ज्योतिष का ज्ञान तभी सार्थक है, जब वह केवल सुनने तक सीमित न रहे, बल्कि व्यक्ति के जीवन को समझने में उसकी सहायता करे।
+                    </div>
+                `,
+                visionProcessHtml: `
+                    <h2 class="text-xl sm:text-2xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">ज्योतिष को समझना जितना सरल दिखता है, वास्तव में उतना है नहीं।</h2>
+                    <p>एक सही ज्योतिषीय परामर्श के पीछे केवल कुछ मिनटों की बातचीत नहीं, बल्कि उससे पहले किया गया अध्ययन, गणना और विचार भी शामिल होता है।</p>
+                    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
+                        क्योंकि हमारा मानना है कि आपका प्रश्न छोटा हो सकता है, लेकिन उसका उत्तर देने की जिम्मेदारी छोटी नहीं होती।
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-cinzel font-bold text-gold-300 pt-2">एक परामर्श के पीछे कितना काम होता है?</h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-gray-300 pl-1">
+                        <li>जन्म विवरण और कुंडली की शुद्धता को समझना।</li>
+                        <li>लग्न, भाव, राशि और ग्रहों की स्थिति का अध्ययन।</li>
+                        <li>संबंधित योगों और उनके वास्तविक प्रभाव का विश्लेषण।</li>
+                        <li>महादशा, अंतर्दशा और गोचर का विचार।</li>
+                        <li>प्रश्न के अनुसार संबंधित वर्ग कुंडलियों का अध्ययन।</li>
+                        <li>उपलब्ध परिस्थितियों के साथ ज्योतिषीय संकेतों का मिलान।</li>
+                        <li>आवश्यक होने पर पारंपरिक ज्योतिषीय उपायों पर विचार।</li>
+                    </ul>
+                `,
+                kaalgyaSealHtml: `
+                    <div class="font-cinzel font-black text-lg gold-text">THE KAALGYA</div>
+                    <p class="text-xs sm:text-sm text-gray-200">ज्योतिष केवल भविष्य बताने का विषय नहीं है। इसे समझने के लिए भी उतना ही धैर्य चाहिए, जितना जीवन को समझने के लिए।</p>
+                    <p class="text-[11px] text-gold-300/90">ज्ञान, अध्ययन, गणना और श्रद्धा के साथ ज्योतिष को समझने का एक प्रयास।</p>
+                `,
                 footerText: "© 2026 KAALGYA • kaalgya@gmail.com • +91 95067 95756"
             },
             en: {
@@ -979,7 +978,9 @@ kaalgyaSealHtml: `
                 bannerReviews: "Review Vault (9 Verified Stories)", faqHeading: "Frequently Asked Questions",
                 btnMoreFaq: "For more questions & solutions, visit Samadhan Vishwakosh →",
                 aboutFullHtml: '<h1 class="text-3xl font-cinzel font-bold text-white">About Me</h1><p class="text-gold-300 font-medium">It is no coincidence you found this space — after years of searching, people deserve guidance that steadies rather than scares.</p><p>I am Arambh Nath. Across 15+ years and 5,000+ charts, KAALGYA turns overwhelm into clarity.</p>',
-                visionFullHtml: '<h1 class="text-3xl font-cinzel font-bold text-white">My Vision</h1><p class="text-gold-300 font-medium">Our true fortune is when our path crosses yours and brings peace back to your home.</p><p>My vision is to keep Vedic astrology, Vastu, and Sadhana rooted in truth and warmth.</p>',
+                visionUddeshyaHtml: '<h2 class="text-2xl font-cinzel font-bold text-gold-300">Our Purpose</h2><p>Our goal is not merely delivering readings, but making classical Jyotish understandable without fear.</p>',
+                visionProcessHtml: '<h2 class="text-xl font-cinzel font-bold text-gold-300">What Goes Into One Audit</h2><p>Chart verification, Dasha/transit audit, Vargas, and actionable guidance.</p>',
+                kaalgyaSealHtml: '<div class="font-cinzel font-black text-lg gold-text">THE KAALGYA</div><p class="text-xs text-gray-200">Patience, study, and responsibility.</p>',
                 footerText: "© 2026 KAALGYA • kaalgya@gmail.com • +91 95067 95756"
             }
         };
@@ -988,6 +989,7 @@ kaalgyaSealHtml: `
         function toggleIntroMenu(e) { e.stopPropagation(); document.getElementById("intro-dropdown")?.classList.toggle("hidden"); }
         document.addEventListener("click", () => document.getElementById("intro-dropdown")?.classList.add("hidden"));
         function toggleMobileMenu() { document.getElementById("mobile-menu-drawer")?.classList.toggle("hidden"); }
+
         function navigateToPage(id) {
             document.getElementById("mobile-menu-drawer")?.classList.add("hidden");
             document.querySelectorAll(".page-view").forEach(el => { el.classList.remove("active"); el.style.display = "none"; });
@@ -995,13 +997,23 @@ kaalgyaSealHtml: `
             if (v) { v.classList.add("active"); v.style.display = "block"; }
             window.scrollTo({ top: 0, behavior: "instant" });
         }
+
         function switchPricingTrack(track) {
             document.getElementById("track-onetime")?.classList.toggle("hidden", track === "retainer");
             document.getElementById("track-retainer")?.classList.toggle("hidden", track === "onetime");
+            ["all", "onetime", "retainer"].forEach(id => {
+                const btn = document.getElementById(`tab-${id}`);
+                if (!btn) return;
+                btn.className = id === track
+                    ? "pricing-tab px-4 py-2 rounded-xl bg-gold-500 text-black font-extrabold text-xs cursor-pointer"
+                    : "pricing-tab px-4 py-2 rounded-xl text-gray-300 hover:text-white font-semibold text-xs cursor-pointer";
+            });
         }
+
         function selectProblem(key) {
-            document.querySelectorAll(".problem-btn").forEach(b => b.classList.remove("border-gold-500", "text-gold-300"));
-            document.getElementById(`btn-${key}`)?.classList.add("border-gold-500", "text-gold-300");
+            document.querySelectorAll(".problem-btn").forEach(b => { b.classList.remove("border-gold-500", "text-gold-300"); b.classList.add("border-gold-500/30", "text-gray-300"); });
+            const active = document.getElementById(`btn-${key}`);
+            if (active) { active.classList.remove("border-gold-500/30", "text-gray-300"); active.classList.add("border-gold-500", "text-gold-300"); }
             const d = sukoonData[key];
             if (!d) return;
             document.getElementById("console-title").innerText = isHindi ? d.tHi : d.tEn;
@@ -1011,8 +1023,9 @@ kaalgyaSealHtml: `
             document.getElementById("console-kab-tak").innerText = isHindi ? d.kHi : d.kEn;
             document.getElementById("console-note").innerText = isHindi ? d.rHi : d.rEn;
         }
-        function openBookingModal(formatKey, packageTitle, dealValue) {
-            currentBookingMeta = { formatKey, packageTitle, dealValue };
+
+        function openBookingModal(formatKey, packageTitle, dealValue = "0") {
+            currentBookingMeta = { formatKey, packageTitle, dealValue: String(dealValue), pricingMode: dealValue !== "0" ? `₹${dealValue}` : "Retainer" };
             document.getElementById("kg-modal-title").innerText = packageTitle;
             const selWrap = document.getElementById("kg-dyn-select-wrap"), sel = document.getElementById("kg-dyn-select"), loc = document.getElementById("kg-vastu-loc-wrap"), note = document.getElementById("kg-dyn-note-box");
             selWrap.classList.add("hidden"); loc.classList.add("hidden"); note.classList.add("hidden");
@@ -1027,29 +1040,48 @@ kaalgyaSealHtml: `
             const m = document.getElementById("kaalgya-smart-modal");
             m.classList.remove("hidden"); m.classList.add("flex");
         }
+
         function onDynamicSelectChange() {
             const v = document.getElementById("kg-dyn-select")?.value;
             const note = document.getElementById("kg-dyn-note-box");
             if (VASTU_TIER_MAP[v] && note) { note.innerText = VASTU_TIER_MAP[v].note; note.classList.remove("hidden"); }
         }
+
         function closeKaalgyaModal() { const m = document.getElementById("kaalgya-smart-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+
         async function submitKaalgyaBooking(e) {
             e.preventDefault();
             const status = document.getElementById("kg-form-status");
             try {
-                await fetch(KAALGYA_BACKEND_URL, { method: "POST", body: JSON.stringify({ type: "booking_lead", ...currentBookingMeta, name: document.getElementById("kg-f-name").value, phone: document.getElementById("kg-f-phone").value, email: document.getElementById("kg-f-email").value, message: document.getElementById("kg-f-message").value }) });
+                await fetch(KAALGYA_BACKEND_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        type: "booking_lead",
+                        ...currentBookingMeta,
+                        name: document.getElementById("kg-f-name").value,
+                        phone: document.getElementById("kg-f-phone").value,
+                        email: document.getElementById("kg-f-email").value,
+                        message: document.getElementById("kg-f-message").value
+                    })
+                });
                 status.className = "rounded-xl p-2.5 font-semibold bg-emerald-500/15 text-emerald-300";
                 status.innerText = isHindi ? "✓ आपका अनुरोध दर्ज हो गया है।" : "✓ Request recorded.";
                 setTimeout(closeKaalgyaModal, 1200);
-            } catch { status.className = "rounded-xl p-2.5 font-semibold bg-amber-500/15 text-amber-300"; status.innerText = "WhatsApp: +91 95067 95756"; }
+            } catch {
+                status.className = "rounded-xl p-2.5 font-semibold bg-amber-500/15 text-amber-300";
+                status.innerText = "WhatsApp: +91 95067 95756";
+            }
         }
+
         function openPolicyModal(type) {
             const m = document.getElementById("kaalgya-policy-modal");
             document.getElementById("kg-policy-title").innerText = type === "terms" ? "Terms & Conditions — KAALGYA" : "Privacy Policy — KAALGYA";
             document.getElementById("kg-policy-body").innerHTML = "<p>संपर्क: <strong>kaalgya@gmail.com</strong> • WhatsApp: <strong>+91 95067 95756</strong></p>";
             m.classList.remove("hidden"); m.classList.add("flex");
         }
+
         function closePolicyModal() { const m = document.getElementById("kaalgya-policy-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+
         async function fetchDatePanchang(date = "") {
             try {
                 const data = await (await fetch(`${KAALGYA_BACKEND_URL}?action=getPanchang${date ? `&date=${date}` : ""}`)).json();
@@ -1070,42 +1102,43 @@ kaalgyaSealHtml: `
                 if (eb) { eb.style.display = ek.trim() ? "inline-block" : "none"; eb.innerText = isHindi ? `★ पावन व्रत: ${ek} ★` : `★ Observance: ${ek} ★`; }
             } catch {}
         }
-        function renderDynamicSections() {
-    const reviewsEl = document.getElementById("reviewsGrid");
-    if (reviewsEl && Array.isArray(laymanReviews)) {
-        reviewsEl.innerHTML = laymanReviews.map(r => `
-            <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between text-[10px] text-gold-400 font-mono mb-2">
-                        <span>${r.tag}</span>
-                        <span>★★★★★</span>
-                    </div>
-                    <p class="text-xs text-gray-200 leading-relaxed mb-4">"${r.text}"</p>
-                </div>
-                <div class="pt-3 border-t border-gold-500/20 text-xs">
-                    <strong class="text-white block">${r.name}</strong>
-                    <span class="text-gray-400">${r.city}</span>
-                </div>
-            </div>
-        `).join("");
-    }
 
-    const faqEl = document.getElementById("faqContainer");
-    if (faqEl && Array.isArray(exactFaqs)) {
-        faqEl.innerHTML = exactFaqs.map(f => `
-            <details class="glass-panel rounded-2xl p-5 group transition-all duration-300 open:border-gold-400">
-                <summary class="flex justify-between items-center gap-3 font-bold text-sm sm:text-base text-gold-200 cursor-pointer list-none select-none">
-                    <span>${isHindi ? f.qHi : f.qEn}</span>
-                    <span class="text-gold-400 text-xl font-bold transition-transform duration-300 group-open:rotate-45">+</span>
-                </summary>
-                <div class="mt-4 pt-4 border-t border-gold-500/20">
-                    ${isHindi ? f.aHi : f.aEn}
-                </div>
-            </details>
-        `).join("");
-    }
-}
-        
+        function renderDynamicSections() {
+            const reviewsEl = document.getElementById("reviewsGrid");
+            if (reviewsEl && Array.isArray(laymanReviews)) {
+                reviewsEl.innerHTML = laymanReviews.map(r => `
+                    <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between text-[10px] text-gold-400 font-mono mb-2">
+                                <span>${r.tag}</span>
+                                <span>★★★★★</span>
+                            </div>
+                            <p class="text-xs text-gray-200 leading-relaxed mb-4">"${r.text}"</p>
+                        </div>
+                        <div class="pt-3 border-t border-gold-500/20 text-xs">
+                            <strong class="text-white block">${r.name}</strong>
+                            <span class="text-gray-400">${r.city}</span>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            const faqEl = document.getElementById("faqContainer");
+            if (faqEl && Array.isArray(exactFaqs)) {
+                faqEl.innerHTML = exactFaqs.map(f => `
+                    <details class="glass-panel rounded-2xl p-5 group transition-all duration-300 open:border-gold-400">
+                        <summary class="flex justify-between items-center gap-3 font-bold text-sm sm:text-base text-gold-200 cursor-pointer list-none select-none">
+                            <span>${isHindi ? f.qHi : f.qEn}</span>
+                            <span class="text-gold-400 text-xl font-bold transition-transform duration-300 group-open:rotate-45">+</span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gold-500/20">
+                            ${isHindi ? f.aHi : f.aEn}
+                        </div>
+                    </details>
+                `).join("");
+            }
+        }
+
         function toggleAudio() {
             const a = document.getElementById("bgMusic"), i = document.getElementById("musicIcon"), t = document.getElementById("musicText");
             if (!a) return;
@@ -1113,21 +1146,25 @@ kaalgyaSealHtml: `
             else { a.pause(); i.innerHTML = "✦"; t.innerText = "Sukoon 432Hz"; }
         }
         function changeVolume(v) { const a = document.getElementById("bgMusic"); if (a) a.volume = parseFloat(v); }
+
         function applyLang() {
             document.documentElement.lang = isHindi ? "hi" : "en";
-            document.getElementById("lang-switch-btn").innerText = isHindi ? "English" : "हिन्दी";
+            const btn = document.getElementById("lang-switch-btn");
+            if (btn) btn.innerText = isHindi ? "English" : "हिन्दी";
             const dict = i18n[isHindi ? "hi" : "en"];
             document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.innerHTML = dict[k]; });
             selectProblem("karz");
             renderDynamicSections();
             if (typeof lucide !== "undefined") lucide.createIcons();
         }
+
         function toggleSiteLanguage() {
             isHindi = !isHindi;
             localStorage.setItem("kaalgya_lang", isHindi ? "hi" : "en");
             applyLang();
             if (lastCachedPanchangData) fetchDatePanchang(document.getElementById("kgDatePicker")?.value || "");
         }
+
         document.addEventListener("DOMContentLoaded", () => { applyLang(); fetchDatePanchang(); });
     </script>
 </body>
