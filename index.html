@@ -533,16 +533,51 @@
         </section>
     </div>
 
-    <!-- ABOUT & VISION VIEWS -->
-    <div id="view-about" class="page-view pt-36 pb-20 px-4 max-w-4xl mx-auto">
-        <button type="button" onclick="navigateToPage('home')" class="mb-5 px-4 py-2 rounded-xl glass-panel text-xs text-gold-300 cursor-pointer" data-i18n="btnBackHome"></button>
-        <div class="glass-panel-gold rounded-3xl p-8 space-y-4 text-sm text-gray-200 leading-relaxed" data-i18n="aboutFullHtml"></div>
-    </div>
-    <div id="view-vision" class="page-view pt-36 pb-20 px-4 max-w-4xl mx-auto">
-        <button type="button" onclick="navigateToPage('home')" class="mb-5 px-4 py-2 rounded-xl glass-panel text-xs text-gold-300 cursor-pointer" data-i18n="btnBackHome"></button>
-        <div class="glass-panel-gold rounded-3xl p-8 space-y-4 text-sm text-gray-200 leading-relaxed" data-i18n="visionFullHtml"></div>
+    <!-- LOADED ABOUT ME -->
+    <div id="view-about" class="page-view pt-36 pb-24 px-4 max-w-5xl mx-auto space-y-6">
+        <button type="button" onclick="navigateToPage('home')" class="px-4 py-2 rounded-xl glass-panel text-xs text-gold-300 cursor-pointer" data-i18n="btnBackHome">← मुख्य पृष्ठ</button>
+
+        <div class="glass-panel-gold rounded-3xl p-6 sm:p-10 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-4 flex flex-col items-center text-center md:sticky md:top-28">
+                    <div class="w-56 h-68 rounded-3xl overflow-hidden border-2 border-gold-400/80 bg-obsidian-950 shadow-[0_0_30px_rgba(212,175,55,0.28)]">
+                        <img src="guruji.jpg" onerror="this.src='guruji.JPG'" alt="Arambh Nath - KAALGYA" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="mt-3 text-xs font-mono text-gold-300 font-bold">Arambh Nath • KAALGYA</div>
+                    <div class="text-[11px] text-gray-400 mt-0.5">15+ Years • 5,000+ Charts</div>
+                </div>
+
+                <div class="md:col-span-8 glass-panel rounded-3xl p-6 sm:p-8 space-y-4 text-sm text-gray-200 leading-relaxed" data-i18n="aboutFullHtml"></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 border border-gold-500/40 text-center space-y-1.5" data-i18n="kaalgyaSealHtml"></div>
+        </div>
     </div>
 
+    <!-- LOADED MY VISION -->
+    <div id="view-vision" class="page-view pt-36 pb-24 px-4 max-w-5xl mx-auto space-y-6">
+        <button type="button" onclick="navigateToPage('home')" class="px-4 py-2 rounded-xl glass-panel text-xs text-gold-300 cursor-pointer" data-i18n="btnBackHome">← मुख्य पृष्ठ</button>
+
+        <div class="glass-panel-gold rounded-3xl p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-gold-500/25">
+                <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-gold-400/80 bg-obsidian-950 shrink-0">
+                    <img src="guruji.jpg" onerror="this.src='guruji.JPG'" alt="Arambh Nath - KAALGYA" class="w-full h-full object-cover object-top">
+                </div>
+                <div class="text-center sm:text-left space-y-1">
+                    <div class="text-[11px] font-mono text-gold-400 uppercase tracking-widest">KAALGYA • VISION &amp; DEPTH</div>
+                    <h1 class="text-2xl sm:text-3xl font-cinzel font-bold text-white">हमारा उद्देश्य एवं दृष्टि</h1>
+                    <p class="text-xs text-gold-200/90">भय नहीं — समझ, आत्मचिंतन और जिम्मेदार अध्ययन।</p>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4 text-sm text-gray-200 leading-relaxed" data-i18n="visionUddeshyaHtml"></div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5 text-sm text-gray-200 leading-relaxed" data-i18n="visionProcessHtml"></div>
+
+            <div class="glass-panel rounded-2xl p-6 border border-gold-500/40 text-center space-y-1.5" data-i18n="kaalgyaSealHtml"></div>
+        </div>
+    </div>
+    
     <!-- Footer -->
     <footer class="glass-panel border-t border-gold-500/20 py-10 px-4 text-center text-xs text-gray-400 space-y-3">
         <div class="font-cinzel font-black text-lg gold-text">KAALGYA</div>
@@ -847,8 +882,69 @@
                 bannerVideo: "ज्ञान धारा एवं आधिकारिक वीडियो श्रृंखला", btnSubscribe: "Subscribe & Play",
                 bannerReviews: "समीक्षा कोष (9 प्रमाणित अनुभव)", faqHeading: "अक्सर पूछे जाने वाले गूढ़ प्रश्न",
                 btnMoreFaq: "और प्रश्नों के समाधान के लिए समाधान विश्वकोश देखें →",
-                aboutFullHtml: '<h1 class="text-3xl font-cinzel font-bold text-white">मेरे बारे में</h1><p class="text-gold-300 font-medium">यह संयोग नहीं है कि आप यहाँ हैं — कई बार इंसान बरसों भटकता है, तब जाकर उसे ऐसा सहारा मिलता है जो डराता नहीं, थामता है।</p><p>मैं आरंभ नाथ हूँ। 15+ वर्षों और 5,000+ कुंडलियों के अनुभव में मैंने देखा है कि हर आँसू के पीछे एक कहानी होती है।</p>',
-                visionFullHtml: '<h1 class="text-3xl font-cinzel font-bold text-white">मेरा सपना</h1><p class="text-gold-300 font-medium">सच्चा सौभाग्य यह है कि जब कोई आपसे जुड़े या आप किसी तक पहुँचें, तो जीवन में ठहराव और उम्मीद लौटे।</p><p>मेरा सपना है कि सनातन ज्योतिष, वास्तु और साधना को भय से मुक्त कर हर घर के लिए एक भरोसेमंद मार्गदर्शक बनाया जाए।</p>',
+                aboutFullHtml: `
+    <h1 class="text-2xl sm:text-3xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">मेरे बारे में</h1>
+    <p class="text-white font-bold text-base">नमस्कार!</p>
+    <p>मेरा मानना है कि जीवन में हर व्यक्ति कभी न कभी ऐसे दौर से गुजरता है, जब उसके मन में कई प्रश्न होते हैं। कुछ प्रश्न भविष्य को लेकर होते हैं, कुछ परिवार और विवाह को लेकर, कुछ करियर और व्यवसाय को लेकर, तो कुछ ऐसे होते हैं जिन्हें व्यक्ति किसी से कह भी नहीं पाता।</p>
+    <p>ऐसे समय में व्यक्ति केवल भविष्य जानना नहीं चाहता, बल्कि यह समझना चाहता है कि उसकी परिस्थितियाँ ऐसी क्यों हैं और उसे आगे किस दिशा में बढ़ना चाहिए।</p>
+    <p class="text-gold-200 font-medium">यहीं से ज्योतिष की भूमिका शुरू होती है।</p>
+    <p>मेरे लिए ज्योतिष केवल यह बता देना नहीं है कि आगे क्या होने वाला है। यह एक ऐसा गहन विषय है, जिसमें ग्रहों की स्थिति, भाव, राशि, दशा, अंतर्दशा, गोचर और अनेक दूसरे सिद्धांतों को एक साथ समझना पड़ता है।</p>
+    <p>एक कुंडली को ठीक से समझने के लिए केवल कुछ योग देख लेना पर्याप्त नहीं होता। उसके पीछे बहुत अध्ययन, गणना, अनुभव, धैर्य और समय देना पड़ता है।</p>
+    <p>मैं हमेशा यही प्रयास करता हूँ कि ज्योतिष के इस गहरे ज्ञान को सरल भाषा में समझ सकूँ, ताकि सामान्य से सामान्य व्यक्ति भी अपनी परिस्थितियों को बेहतर ढंग से समझ पाए।</p>
+    <p>मेरा उद्देश्य किसी के मन में भय पैदा करना, भविष्य को लेकर अनावश्यक चिंता बढ़ाना या बड़े-बड़े वादे करना नहीं है।</p>
+    <p>मैं मानता हूँ कि हर प्रश्न का उत्तर जल्दबाजी में नहीं दिया जा सकता और हर परिस्थिति को एक ही उपाय से नहीं समझा जा सकता।</p>
+    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
+        मेरी कोशिश रहती है कि जो बात कुंडली और ज्योतिषीय सिद्धांतों के आधार पर समझ में आती है, उसे ईमानदारी से बताया जाए और जहाँ किसी बात को लेकर निश्चितता न हो, वहाँ उसे भी स्पष्ट रखा जाए।
+    </div>
+    <p>क्योंकि मेरा विश्वास है कि ज्योतिष का वास्तविक सम्मान तभी है, जब उसे पूरी गंभीरता, श्रद्धा और जिम्मेदारी के साथ समझा और समझाया जाए।</p>
+    <p class="text-gold-300 font-bold">The Kaalgya इसी सोच का एक प्रयास है।</p>
+`,
+visionUddeshyaHtml: `
+    <h2 class="text-xl sm:text-2xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">हमारा उद्देश्य</h2>
+    <p>हमारा सपना केवल ज्योतिषीय सेवाएँ उपलब्ध कराना नहीं है।</p>
+    <p>हम चाहते हैं कि ज्योतिष का ज्ञान उन लोगों तक भी पहुँचे, जो इसे समझना चाहते हैं, लेकिन इसकी कठिन भाषा और जटिल सिद्धांतों के कारण इससे दूर रह जाते हैं।</p>
+    <p>हमारा प्रयास है कि ज्योतिष केवल कुछ विशेष लोगों तक सीमित न रहे, बल्कि हर वह व्यक्ति इसके सिद्धांतों को समझ सके, जिसके मन में अपने जीवन, परिवार और भविष्य को लेकर प्रश्न हैं।</p>
+    <p>हम मानते हैं कि ज्योतिष एक गंभीर और विस्तृत विद्या है। इसे समझने के लिए वर्षों का अध्ययन, निरंतर अभ्यास, सूक्ष्म गणना और धैर्य की आवश्यकता होती है।</p>
+    <p>इसीलिए हम इसे जल्दबाजी में दिए जाने वाले उत्तरों या तैयार उपायों तक सीमित नहीं करना चाहते।</p>
+    <p>हमारा प्रयास है कि प्रत्येक व्यक्ति को उसकी परिस्थिति के अनुसार समझाया जाए, ताकि वह अपनी स्थिति को बेहतर तरीके से समझ सके और सोच-समझकर आगे बढ़ने का निर्णय ले सके।</p>
+    <p>हम ज्योतिष को डर का कारण नहीं, बल्कि समझ, आत्मचिंतन और सही दिशा में प्रयास करने का माध्यम मानते हैं।</p>
+    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
+        हमारी दृष्टि में ज्योतिष का ज्ञान तभी सार्थक है, जब वह केवल सुनने तक सीमित न रहे, बल्कि व्यक्ति के जीवन को समझने में उसकी सहायता करे।
+    </div>
+`,
+visionProcessHtml: `
+    <h2 class="text-xl sm:text-2xl font-cinzel font-bold text-gold-300 border-b border-gold-500/25 pb-3">ज्योतिष को समझना जितना सरल दिखता है, वास्तव में उतना है नहीं।</h2>
+    <p>कभी-कभी एक छोटे से प्रश्न का उत्तर समझने के लिए पूरी कुंडली का अध्ययन करना पड़ता है।</p>
+    <p>विवाह का प्रश्न हो तो केवल सप्तम भाव देख लेना पर्याप्त नहीं होता। करियर का प्रश्न हो तो केवल दशम भाव से निष्कर्ष निकालना उचित नहीं होता। इसी प्रकार किसी ग्रह की दशा या किसी योग का फल समझने के लिए उसके साथ जुड़े अनेक ज्योतिषीय पहलुओं को देखना आवश्यक होता है।</p>
+    <p>इसीलिए हम मानते हैं कि ज्योतिष में जल्दबाजी की जगह गहराई और सतही निष्कर्षों की जगह समग्र अध्ययन होना चाहिए।</p>
+    <p>एक सही ज्योतिषीय परामर्श के पीछे केवल कुछ मिनटों की बातचीत नहीं, बल्कि उससे पहले किया गया अध्ययन, गणना और विचार भी शामिल होता है।</p>
+    <p>हमारा प्रयास रहता है कि आपको केवल कोई उत्तर न मिले, बल्कि उस उत्तर के पीछे का ज्योतिषीय आधार भी समझ आए।</p>
+    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-500/35 text-gold-200 font-semibold">
+        क्योंकि हमारा मानना है कि आपका प्रश्न छोटा हो सकता है, लेकिन उसका उत्तर देने की जिम्मेदारी छोटी नहीं होती।
+    </div>
+    <h3 class="text-lg sm:text-xl font-cinzel font-bold text-gold-300 pt-2">एक परामर्श के पीछे कितना काम होता है?</h3>
+    <p>जब कोई व्यक्ति हमसे परामर्श के लिए जुड़ता है, तो हमारे लिए उसका प्रश्न केवल एक प्रश्न नहीं होता। उसके पीछे उसकी परिस्थितियाँ, अपेक्षाएँ, चिंताएँ और कई बार जीवन के महत्वपूर्ण निर्णय जुड़े होते हैं। इसीलिए ज्योतिषीय परामर्श को हम केवल बातचीत तक सीमित नहीं रखते।</p>
+    <p class="font-semibold text-white">एक गंभीर परामर्श में आवश्यकता के अनुसार निम्न पहलुओं का अध्ययन किया जाता है:</p>
+    <ul class="list-disc list-inside space-y-1.5 text-gray-300 pl-1">
+        <li>जन्म विवरण और कुंडली की शुद्धता को समझना।</li>
+        <li>लग्न, भाव, राशि और ग्रहों की स्थिति का अध्ययन।</li>
+        <li>संबंधित योगों और उनके वास्तविक प्रभाव का विश्लेषण।</li>
+        <li>महादशा, अंतर्दशा और गोचर का विचार।</li>
+        <li>प्रश्न के अनुसार संबंधित वर्ग कुंडलियों का अध्ययन।</li>
+        <li>उपलब्ध परिस्थितियों के साथ ज्योतिषीय संकेतों का मिलान।</li>
+        <li>आवश्यक होने पर पारंपरिक ज्योतिषीय उपायों पर विचार।</li>
+    </ul>
+    <p>हर व्यक्ति की कुंडली और परिस्थिति अलग होती है। इसलिए प्रत्येक प्रश्न पर समान समय या समान पद्धति लागू नहीं की जा सकती।</p>
+    <p>हमारे परामर्श का शुल्क केवल बातचीत के समय का मूल्य नहीं है। इसमें उस अध्ययन, गणना, तैयारी और विशेषज्ञता का भी मूल्य शामिल है, जो एक जिम्मेदार ज्योतिषीय विश्लेषण के लिए आवश्यक है।</p>
+    <p>हमारा प्रयास है कि आपको अपने प्रश्न के अनुरूप गंभीरता से किया गया परामर्श मिले और आपके द्वारा दिए गए समय तथा शुल्क का उचित सम्मान हो।</p>
+    <p>हम कम समय में अधिक वादे करने की अपेक्षा, उचित समय लेकर जिम्मेदारी से बात समझाना बेहतर मानते हैं।</p>
+    <p>हमारा विश्वास है कि ज्ञान का मूल्य केवल उसके शब्दों में नहीं, बल्कि उसे प्राप्त करने के लिए किए गए अध्ययन और परिश्रम में भी होता है।</p>
+`,
+kaalgyaSealHtml: `
+    <div class="font-cinzel font-black text-lg gold-text">THE KAALGYA</div>
+    <p class="text-xs sm:text-sm text-gray-200">ज्योतिष केवल भविष्य बताने का विषय नहीं है। इसे समझने के लिए भी उतना ही धैर्य चाहिए, जितना जीवन को समझने के लिए।</p>
+    <p class="text-[11px] text-gold-300/90">ज्ञान, अध्ययन, गणना और श्रद्धा के साथ ज्योतिष को समझने का एक प्रयास।</p>
+`
                 footerText: "© 2026 KAALGYA • kaalgya@gmail.com • +91 95067 95756"
             },
             en: {
