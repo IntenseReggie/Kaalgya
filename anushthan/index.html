@@ -184,6 +184,48 @@
             </div>
         </section>
 
+        <!-- Shastriya Philosophy & Banner (Top of /anushthan/) -->
+        <section id="anushthan-philosophy-box" class="space-y-6">
+            <div class="master-banner-slot">
+                <img src="https://kaalgya.com/banner-anushthan.jpg" onerror="this.src='https://kaalgya.com/banner-brahmastra.jpg'" alt="पूजा एवं अनुष्ठान">
+                <div class="master-banner-badge">
+                    <h2 id="philo-banner-title">पूजा एवं अनुष्ठान</h2>
+                </div>
+            </div>
+
+            <div class="cosmic-glass gold-border-glow rounded-3xl p-6 md:p-12 relative overflow-hidden space-y-8 shadow-2xl">
+                <div class="text-center pb-6 border-b border-gold-500/25">
+                    <span id="philo-sub" class="text-xs font-mono text-gold-400 uppercase tracking-widest block mb-2">✦ वैदिक परम्परा • शास्त्रीय अनुसंधान • आत्मिक संबल ✦</span>
+                    <h2 id="philo-heading" class="text-xl md:text-3xl font-bold font-serif italic text-gold-200 mb-3">केवल परंपरा नहीं, शास्त्र और साधना का विषय</h2>
+                    <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-4"></div>
+                </div>
+
+                <div class="space-y-5 text-sm md:text-base text-gray-200 leading-relaxed font-sans max-w-3xl mx-auto">
+                    <p id="philo-quote" class="text-base md:text-lg text-gold-300 font-medium text-center italic">
+                        “अनुष्ठान संपन्न कराना एक प्रक्रिया है, लेकिन उसके शास्त्रीय आधार, उद्देश्य और विधान को समझना ही वास्तविक विशेषज्ञता है।”
+                    </p>
+                    <p id="philo-p1">
+                        पूजा करवाना एक बात है, पूजा को समझना दूसरी। <strong class="text-white font-cinzel tracking-wider">KAALGYA</strong> इसी दूसरी योग्यता को महत्व देता है।
+                    </p>
+                    <p id="philo-p2" class="text-gray-300">
+                        जहाँ कर्मकांड समाप्त होता है, वहीं से उसके शास्त्रीय औचित्य को समझने की आवश्यकता शुरू होती है।
+                    </p>
+                    <div class="p-5 rounded-2xl bg-obsidian-900 border border-gold-500/30 text-gold-200 shadow-inner">
+                        <p id="philo-q" class="font-medium">
+                            क्या आपने अब तक केवल पूजा करवाई है, या कभी यह भी जाना है कि वह पूजा आपके लिए क्यों निर्धारित की गई थी?
+                        </p>
+                    </div>
+                    <p id="philo-p3">
+                        हमारा उद्देश्य कर्मकांड की संख्या बढ़ाना नहीं, अनुष्ठान के चयन से लेकर उसके विधान तक हर पहलू को समझना है।
+                    </p>
+                    <p id="philo-p4" class="text-amber-200/90 font-medium border-l-2 border-gold-400 pl-4 py-1">
+                        आपकी श्रद्धा केवल आश्वासनों की नहीं, शास्त्रीय समझ और उत्तरदायी मार्गदर्शन की अधिकारी है।
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+
         <!-- All 15 Anushthans Full Detailed List -->
         <section id="allAnushthansFullList" class="space-y-12"></section>
 
@@ -1095,6 +1137,32 @@
             document.getElementById("anushthan-return-top").innerText = isAnushthanHindi ? "← मुख्य पृष्ठ" : "← Main Page";
             document.getElementById("anushthan-return-bottom").innerText = isAnushthanHindi ? "← मुख्य पृष्ठ पर वापस जाएं" : "← Back to Main Page";
             document.getElementById("anushthan-consult-top").innerText = isAnushthanHindi ? "परामर्श लें" : "Consult Now";
+
+            document.getElementById("philo-banner-title").innerText = isAnushthanHindi ? "पूजा एवं अनुष्ठान" : "Puja & Sacred Anushthan";
+            document.getElementById("philo-sub").innerText = isAnushthanHindi
+                ? "✦ वैदिक परम्परा • शास्त्रीय अनुसंधान • आत्मिक संबल ✦"
+                : "✦ Vedic Tradition • Classical Research • Spiritual Fortitude ✦";
+            document.getElementById("philo-heading").innerText = isAnushthanHindi
+                ? "केवल परंपरा नहीं, शास्त्र और साधना का विषय"
+                : "Beyond Routine Rituals: Classical Shastra & Discipline";
+            document.getElementById("philo-quote").innerText = isAnushthanHindi
+                ? "“अनुष्ठान संपन्न कराना एक प्रक्रिया है, लेकिन उसके शास्त्रीय आधार, उद्देश्य और विधान को समझना ही वास्तविक विशेषज्ञता है।”"
+                : "“Conducting a ritual is a mechanical process; understanding its Shastric authority, purpose, and exact mechanics is true expertise.”";
+            document.getElementById("philo-p1").innerHTML = isAnushthanHindi
+                ? 'पूजा करवाना एक बात है, पूजा को समझना दूसरी। <strong class="text-white font-cinzel tracking-wider">KAALGYA</strong> इसी दूसरी योग्यता को महत्व देता है।'
+                : 'Performing a puja is one thing; comprehending its metaphysical mechanics is another. <strong class="text-white font-cinzel tracking-wider">KAALGYA</strong> values this distinction.';
+            document.getElementById("philo-p2").innerText = isAnushthanHindi
+                ? "जहाँ कर्मकांड समाप्त होता है, वहीं से उसके शास्त्रीय औचित्य को समझने की आवश्यकता शुरू होती है।"
+                : "Where mechanical ceremonialism concludes, the necessity for genuine Shastric inquiry begins.";
+            document.getElementById("philo-q").innerText = isAnushthanHindi
+                ? "क्या आपने अब तक केवल पूजा करवाई है, या कभी यह भी जाना है कि वह पूजा आपके लिए क्यों निर्धारित की गई थी?"
+                : "Have you merely funded rituals until now, or have you ever understood why a specific rite was ordained for your chart?";
+            document.getElementById("philo-p3").innerText = isAnushthanHindi
+                ? "हमारा उद्देश्य कर्मकांड की संख्या बढ़ाना नहीं, अनुष्ठान के चयन से लेकर उसके विधान तक हर पहलू को समझना है।"
+                : "Our aim is not multiplying ritual numbers, but ensuring conscious precision from selection to execution.";
+            document.getElementById("philo-p4").innerText = isAnushthanHindi
+                ? "आपकी श्रद्धा केवल आश्वासनों की नहीं, शास्त्रीय समझ और उत्तरदायी मार्गदर्शन की अधिकारी है।"
+                : "Your faith deserves more than generic assurances—it warrants technical rigor and responsible stewardship.";
 
             document.getElementById("dir-kosh-badge").innerText = isAnushthanHindi
                 ? "KAALGYA VAIDIK ANUSHTHAN KOSH"
